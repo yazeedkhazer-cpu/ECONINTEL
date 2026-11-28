@@ -4,9 +4,6 @@ on:
     branches: [feature/cpi-point-in-time-backtest]
     paths:
       - ".github/workflows/cpi-macro-dynamic.yml"
-  pull_request:
-    paths:
-      - ".github/workflows/cpi-macro-dynamic.yml"
       - "research/cpi_macro_dynamic.py"
       - "tests/test_cpi_macro_dynamic.py"
   workflow_dispatch:
