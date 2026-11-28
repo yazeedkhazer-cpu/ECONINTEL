@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - feature/cpi-point-in-time-backtest
-  pull_request:
     paths:
       - "research/bls_cpi_accounting.py"
       - "tests/test_bls_cpi_accounting.py"
