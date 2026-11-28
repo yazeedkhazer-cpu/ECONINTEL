@@ -4,6 +4,13 @@ on:
     branches: [feature/cpi-point-in-time-backtest]
     paths:
       - ".github/workflows/cpi-blind-sep2025-audit.yml"
+  pull_request:
+    paths:
+      - ".github/workflows/cpi-blind-sep2025-audit.yml"
+      - "research/cpi_blind_release_audit.py"
+      - "tests/test_cpi_blind_release_audit.py"
+      - "research/data/cpi_2025_09_frozen_alFRED_asof_2025_09_30.json"
+      - "research/data/cpi_2025_09_bls_first_print_2025_10_24.json"
   workflow_dispatch:
 permissions:
   contents: read
