@@ -10,6 +10,8 @@ on:
       - "tests/test_bls_cpi_accounting.py"
       - "research/cpi_macro_factor_ablation.py"
       - "tests/test_cpi_macro_factor_ablation.py"
+      - "research/cpi_calendar_market_signals.py"
+      - "tests/test_cpi_calendar_market_signals.py"
       - "research/cpi_macro_dynamic.py"
       - "tests/test_cpi_macro_dynamic.py"
       - "research/data/cpi_official_method_and_leading_drivers.json"
@@ -73,6 +75,8 @@ jobs:
           python -m unittest discover -s tests -p "test_bls_cpi_accounting.py" -v
           python -m py_compile research/cpi_macro_dynamic.py tests/test_cpi_macro_dynamic.py
           python -m unittest discover -s tests -p "test_cpi_macro_dynamic.py" -v
+          python -m py_compile research/cpi_calendar_market_signals.py tests/test_cpi_calendar_market_signals.py
+          python -m unittest discover -s tests -p "test_cpi_calendar_market_signals.py" -v
           python -m py_compile research/cpi_macro_factor_ablation.py tests/test_cpi_macro_factor_ablation.py
           python -m unittest discover -s tests -p "test_cpi_macro_factor_ablation.py" -v
           python -m py_compile research/inflation_releases.py tests/test_inflation_releases.py
