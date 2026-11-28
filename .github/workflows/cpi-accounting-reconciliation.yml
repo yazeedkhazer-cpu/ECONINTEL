@@ -4,9 +4,6 @@ on:
     branches: [feature/cpi-point-in-time-backtest]
     paths:
       - ".github/workflows/cpi-accounting-reconciliation.yml"
-  pull_request:
-    paths:
-      - ".github/workflows/cpi-accounting-reconciliation.yml"
       - "research/cpi_basket_reconciliation.py"
       - "tests/test_cpi_basket_reconciliation.py"
   workflow_dispatch:
