@@ -39,5 +39,12 @@
     "The original frozen view is a retrospective reconstruction performed in November 2026, not a real September 2025 public forecast",
     "Original ZIP and its full raw model coefficients/provenance remain the canonical archived evidence",
     "No 2025-10-24 target actual enters this before-release record"
-  ]
+  ],
+  "macroeconomicFeatures": {
+    "gas_target": 1.0566640063846888,
+    "brent_target": -0.6436938264328895,
+    "dollar_target": -0.44746093900268624,
+    "claims_target": 3.4782608695652195
+  },
+  "featureValuesSource": "Same full original ZIP artifact, recorded independently before official BLS September data"
 }
