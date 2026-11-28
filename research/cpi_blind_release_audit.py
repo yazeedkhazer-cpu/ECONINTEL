@@ -58,15 +58,15 @@ def compare_month(frozen, print_):
             "exactOneDecimalPublishedPrintMatch":rounded_print(estimate)==actual,
         }
     baselines={}
-    for target in ("headline","core"):
-        val=frozen["previousThreeMonthBaselineMoMSA"][target]
-        actual=official[target]
-        baselines[target]={
+    for metric in ("headline","core"):
+        val=frozen["previousThreeMonthBaselineMoMSA"][metric]
+        actual=official[metric]
+        baselines[metric]={
             "baselineMoMPct":val,
             "baselineAbsoluteErrorPp":round(abs(val-actual),5),
-            "modelAbsoluteErrorPp":results[target]["absoluteErrorPp"],
+            "modelAbsoluteErrorPp":results[metric]["absoluteErrorPp"],
             "modelImprovementVs3MonthBaselinePp":round(abs(val-actual)-
-                results[target]["absoluteErrorPp"],5),
+                results[metric]["absoluteErrorPp"],5),
             "baselineBlsPrintedTenthHit":rounded_print(val)==actual,
         }
     signed_component_errors={
