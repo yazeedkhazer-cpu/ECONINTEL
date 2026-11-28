@@ -4,6 +4,9 @@ on:
     branches: [feature/cpi-point-in-time-backtest]
     paths:
       - ".github/workflows/cpi-2025-september-blind.yml"
+  pull_request:
+    paths:
+      - ".github/workflows/cpi-2025-september-blind.yml"
   workflow_dispatch:
 permissions:
   contents: read
