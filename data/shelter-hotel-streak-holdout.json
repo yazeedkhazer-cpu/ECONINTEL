@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "evaluated_holdout",
-  "generatedAt": "2026-11-28T17:26:37.059220+00:00",
+  "generatedAt": "2026-11-28T18:49:13.207908+00:00",
   "study": "pre-registered 3 same-sign months of lodging index => elevated Shelter CPI nowcast error",
   "discoveryRange": "2023-01 through 2024-02, excluded",
   "heldoutReleaseRange": [
