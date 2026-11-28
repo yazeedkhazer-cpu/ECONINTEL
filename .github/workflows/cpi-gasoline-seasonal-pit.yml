@@ -1,0 +1,49 @@
+name: "CPI gasoline seasonality known in Sept 2025 -- pre-news factor"
+on:
+  push:
+    branches: [feature/cpi-point-in-time-backtest]
+    paths:
+      - ".github/workflows/cpi-gasoline-seasonal-pit.yml"
+  pull_request:
+    paths:
+      - ".github/workflows/cpi-gasoline-seasonal-pit.yml"
+      - "research/cpi_2025_gasoline_seasonal_pit.py"
+      - "tests/test_cpi_2025_gasoline_seasonal_pit.py"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prepublished-gasoline-factors:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Confirm no CPI gasoline September 2025 actual enters estimate
+        run: |
+          python -m py_compile research/cpi_2025_gasoline_seasonal_pit.py
+          python -m unittest discover -s tests -p "test_cpi_2025_gasoline_seasonal_pit.py" -v
+      - name: Require historical BLS SA and NSA source
+        run: |
+          test -n "$FRED_API_KEY" || { echo "FRED_API_KEY not connected"; exit 1; }
+      - uses: actions/cache@v4
+        with:
+          path: .cache/econintel-alfred
+          key: ${{ runner.os }}-2025-09-because-BLS-seasonal-known-prior-v1
+      - name: Reconstruct Sep 2025 EIA gasoline forward seasonal adjustment from Aug/Sep 2024 vintage
+        run: |
+          python research/cpi_2025_gasoline_seasonal_pit.py \
+            --frozen research/data/cpi_2025_09_frozen_alFRED_asof_2025_09_30.json \
+            --output data/cpi-2025-09-gasoline-seasonal-known-before-news.json
+      - name: Preserve as-of seasonal gas proxy separate from original CPI forecast
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: econintel-preknown-sep-2025-gasoline-seasonal-factor
+          path: data/cpi-2025-09-gasoline-seasonal-known-before-news.json
+          if-no-files-found: warn
+          retention-days: 90
