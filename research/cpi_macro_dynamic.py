@@ -25,6 +25,7 @@ from pathlib import Path
 
 from cpi_backtest import Fred, solve, market_change, monthly_changes, change
 from shelter_v2_pit import ix, month, rate
+from cpi_calendar_market_signals import calendar_signals
 
 SOURCE = {
     "cpi": "CPIAUCSL",
@@ -170,10 +171,17 @@ def event(client,row):
             raise ValueError("Missing recent CPI control baseline")
         baselines[name]=statistics.mean(v)
     x=extract(snap,cutoff)
+    # CPI-target-month gasoline, crude and FX changes are a separate model
+    # candidate from the arbitrary rolling-window original. Every source
+    # observation must be in the ALFRED cutoff vintage and have coverage.
+    aligned=calendar_signals(snap,row["target"],cutoff,x)
     actual=first_release(client,release,target,cutoff)
     return {
       "release":release,"cutoff":cutoff,"target":row["target"],
       "features":x,"baseline":baselines,"actual":actual,
+      "calendarFeatures":aligned["features"],
+      "calendarCoverage":aligned["marketCoverage"],
+      "calendarUnavailable":aligned["missing"],
       "marketSourceLatest":{
          k:max(snap[k],default=None) for k in SOURCE
       }
@@ -232,10 +240,22 @@ def replay(client,event_rows):
             raw=event(client,row)
             train=[r for r in cases if r["release"]<raw["cutoff"]]
             pr={}
+            calendar_train=[{**r,"features":r["calendarFeatures"]}
+                for r in train if r.get("calendarFeatures") is not None]
+            calendar_now=raw.get("calendarFeatures")
             for target in ("cpi","core"):
                 baseline=raw["baseline"][target]
-                pr[target]={"baseline":baseline,
-                             **forecast_one(train,raw["features"],target,baseline)}
+                old=forecast_one(train,raw["features"],target,baseline)
+                newer=(forecast_one(calendar_train,calendar_now,target,baseline)
+                       if calendar_now is not None else
+                       {"macro_only":None,"regime_adjusted":None})
+                pr[target]={
+                    "baseline":baseline,
+                    **old,
+                    "calendar_macro_only":newer["macro_only"],
+                    "calendar_regime_adjusted":newer["regime_adjusted"],
+                }
+            raw["calendarTrainingN"]=len(calendar_train)
             raw["predictions"]=pr
             raw["trainingN"]=len(train)
             raw["lastKnownTrainingRelease"]=max((r["release"] for r in train),default=None)
@@ -248,7 +268,8 @@ def replay(client,event_rows):
                             "reason":str(exc)})
     train_set=[r for r in cases if r["target"]<HOLDOUT_START]
     holdout=[r for r in cases if r["target"]>=HOLDOUT_START]
-    methods=("baseline","macro_only","regime_adjusted")
+    methods=("baseline","macro_only","regime_adjusted",
+             "calendar_macro_only","calendar_regime_adjusted")
     return {
        "schemaVersion":1,
        "status":"unvalidated_macro_factor_research",
@@ -260,14 +281,20 @@ def replay(client,event_rows):
        "holdoutPeriod":"2026 separate from earlier months",
        "methods":{"baseline":"trailing 3 CPI months (BENCHMARK ONLY)",
                   "macro_only":"regularized regression on upstream market variables",
-                  "regime_adjusted":"macroeconomic similarity and recency conditioned residual model"},
+                  "regime_adjusted":"macroeconomic similarity and recency conditioned residual model",
+                  "calendar_macro_only":"separate training-only macro regression of entire observed CPI reference month gasoline, crude and FX vs previous month",
+                  "calendar_regime_adjusted":"calendar-aligned energy/FX market pressures with train-only macro regime distance and CPI residual correction"},
        "trainingN":len(train_set),"holdoutN":len(holdout),
        "scores":{target:{"before2026":{m:mean_abs(train_set,m,target) for m in methods},
                          "heldout2026":{m:mean_abs(holdout,m,target) for m in methods}}
                  for target in ("cpi","core")},
        "pairedHoldoutGates":{target:{model:paired_model_gate(holdout,model,target)
-                 for model in ("macro_only","regime_adjusted")}
+                 for model in ("macro_only","regime_adjusted","calendar_macro_only","calendar_regime_adjusted")}
                  for target in ("cpi","core")},
+       "calendarSignalMinCoverage":{"gas":"3 weekly quotes spread >=15 days in both CPI target and previous month",
+                  "brent":"12 daily quotes spread >=16 days in both CPI target and previous month",
+                  "usd":"12 daily quotes spread >=16 days in both CPI target and previous month"},
+       "calendarAlignedEventCount":sum(r.get("calendarFeatures") is not None for r in cases),
        "modelDeploymentAuthorized":False,
        "evaluated":len(cases),"skipped":skipped,"cases":cases,
        "limitations":[
