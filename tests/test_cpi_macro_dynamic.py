@@ -71,6 +71,28 @@ class Tests(unittest.TestCase):
                             c["lastKnownTrainingRelease"]<c["cutoff"] for c in result["cases"]))
         self.assertIsNone(result["cases"][0]["predictions"]["cpi"]["regime_adjusted"])
 
+    def test_first_release_one_decimal_and_matched_holdout_gate(self):
+        self.assertEqual(m.round_to_first_release_tenth(.25),.3)
+        self.assertEqual(m.round_to_first_release_tenth(.249),.2)
+        self.assertEqual(m.round_to_first_release_tenth(-.25),-.3)
+        rows=[]
+        for period,(baseline,model,actual) in enumerate([
+            (.30,.29,.25),(.29,.31,.30),(.33,.29,.28),
+            (.40,.32,.30),(.25,.23,.20),(.30,.35,.33),
+            (.36,.31,.30),(.31,.28,.25)]):
+            rows.append({"actual":{"cpi":actual,"core":actual},
+                "predictions":{"cpi":{"baseline":baseline,"macro_only":model},
+                    "core":{"baseline":baseline,"macro_only":model}}})
+        gate=m.paired_model_gate(rows,"macro_only","cpi")
+        self.assertEqual(gate["n"],8)
+        self.assertFalse(gate["eligibleForPromotion"])
+        self.assertTrue(m.is_number(gate["meanAbsoluteErrorImprovementPp"]))
+        self.assertEqual(gate["modelBeatsBaselineEventCount"]+
+                         gate["modelWorseEventCount"]+gate["ties"],8)
+        score=m.mean_abs(rows,"macro_only","cpi")
+        self.assertEqual(score["n"],8)
+        self.assertIn("first_vintage_rounded_tenth_hits",score)
+
     def test_weighted_ridge_does_not_reuse_future_scaling(self):
         r=[case(i) for i in range(12)]
         current=features(.2)
