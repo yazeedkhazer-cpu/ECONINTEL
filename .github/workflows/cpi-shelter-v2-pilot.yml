@@ -1,6 +1,7 @@
 name: CPI V2 shelter historical pilot
 on:
-  pull_request:
+  push:
+    branches: [feature/cpi-point-in-time-backtest]
     paths:
       - ".github/workflows/cpi-shelter-v2-pilot.yml"
       - "research/shelter_v2_pit.py"
