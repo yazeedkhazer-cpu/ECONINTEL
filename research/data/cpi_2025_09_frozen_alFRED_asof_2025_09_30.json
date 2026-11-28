@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "status": "frozen_original_alFRED_asof_reconstructed_2026",
+  "forecastTarget": "2025-09",
+  "forecastAsOf": "2025-09-30",
+  "forecastReconstructedOn": "2026-11-28T18:52:42.107204+00:00",
+  "model": "macro causes -> separate energy food core Ridge regression -> 2024 BLS weights",
+  "modelSpecificationsRetrospectivelySelected": true,
+  "source": "GitHub Actions original as-of ALFRED/2025-09-30 research workflow",
+  "originalWorkflowRunId": 46177039911,
+  "originalArtifactId": 15276273819,
+  "originalArtifactUrl": "https://github.com/yazeedkhazer-cpu/ECONINTEL/actions/runs/46177039911/artifacts/15276273819",
+  "originalArtifactZipDigest": "sha256:730d654d7a21c2a1132254834879168f42d27f62aefab03524902df7397c9f01",
+  "inputVintageFingerprintSha256": "bce218875fa0d632c71810f3525750755beb837af8285ddc12b22308fc6e9cdf",
+  "trainingSamplesPerPart": 44,
+  "forecastMoMSA": {
+    "headline": 0.2885,
+    "core": 0.25929,
+    "food": 0.33427,
+    "energy": 0.56407
+  },
+  "previousThreeMonthBaselineMoMSA": {
+    "headline": 0.28867,
+    "core": 0.29885
+  },
+  "weights": {
+    "food": 13.691,
+    "energy": 6.216,
+    "core": 80.093,
+    "publishedOn": "2025-01-15"
+  },
+  "partSourceLatest": {
+    "retailGasoline": "2025-09-29",
+    "brent": "2025-09-22",
+    "dollar": "2025-09-26",
+    "initialClaims": "2025-09-20"
+  },
+  "warnings": [
+    "The original frozen view is a retrospective reconstruction performed in November 2026, not a real September 2025 public forecast",
+    "Original ZIP and its full raw model coefficients/provenance remain the canonical archived evidence",
+    "No 2025-10-24 target actual enters this before-release record"
+  ],
+  "macroeconomicFeatures": {
+    "gas_target": 1.0566640063846888,
+    "brent_target": -0.6436938264328895,
+    "dollar_target": -0.44746093900268624,
+    "claims_target": 3.4782608695652195
+  },
+  "featureValuesSource": "Same full original ZIP artifact, recorded independently before official BLS September data"
+}

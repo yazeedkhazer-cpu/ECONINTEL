@@ -1,0 +1,49 @@
+name: "Blind CPI September 2025 -- as known September 30"
+on:
+  push:
+    branches: [feature/cpi-point-in-time-backtest]
+    paths:
+      - ".github/workflows/cpi-2025-september-blind.yml"
+  pull_request:
+    paths:
+      - ".github/workflows/cpi-2025-september-blind.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: econintel-blind-september-2025
+  cancel-in-progress: true
+jobs:
+  time-machine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify Sept 30 boundary, prices and fixed BLS cost weights
+        run: |
+          python -m py_compile research/cpi_2025_september_time_machine.py
+          python -m unittest discover -s tests -p "test_cpi_2025_september_time_machine.py" -v
+      - name: Ensure FRED vintage source available
+        run: |
+          test -n "$FRED_API_KEY" || { echo "FRED_API_KEY missing"; exit 1; }
+      - uses: actions/cache@v4
+        with:
+          path: .cache/econintel-alfred
+          key: ${{ runner.os }}-sept2025-fred-historical-blind-v1
+      - name: Create original Sep 30 2025 as-of model forecast (without actual)
+        run: |
+          python research/cpi_2025_september_time_machine.py \
+            --output data/cpi-september-2025-asof-2025-09-30-blind.json
+      - name: Preserve independently audit-able frozen forecast
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: econintel-sep2025-blind-asof-sep30
+          path: data/cpi-september-2025-asof-2025-09-30-blind.json
+          retention-days: 90
+          if-no-files-found: error

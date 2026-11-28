@@ -1,0 +1,47 @@
+name: "Official CPI first-release component accounting reconciliation"
+on:
+  push:
+    branches: [feature/cpi-point-in-time-backtest]
+    paths:
+      - ".github/workflows/cpi-accounting-reconciliation.yml"
+      - "research/cpi_basket_reconciliation.py"
+      - "tests/test_cpi_basket_reconciliation.py"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bls-basket-reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Ensure latest basket backtest has no future data
+        run: |
+          python -m py_compile research/cpi_basket_reconciliation.py
+          python -m unittest discover -s tests -p "test_cpi_basket_reconciliation.py" -v
+      - name: Verify FRED historical vintage authentication
+        run: |
+          test -n "$FRED_API_KEY" || { echo "Missing FRED historical source key"; exit 1; }
+      - uses: actions/cache@v4
+        with:
+          path: .cache/econintel-alfred
+          key: ${{ runner.os }}-cpi-bls-accounting-first-vintage-gap-nov-2026
+      - name: Compare real first-release CPI index with 5 component sums, month by month
+        run: |
+          python research/cpi_basket_reconciliation.py \
+            --events data/shelter-hotel-streak-holdout.json \
+            --weights research/data/cpi_annual_weights_pit.json \
+            --output data/cpi-basket-reconstruction-gap.json
+      - name: Preserve every original component print and accounting error
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cpi-first-release-five-basket-accounting-gap
+          path: data/cpi-basket-reconstruction-gap.json
+          retention-days: 90
+          if-no-files-found: warn

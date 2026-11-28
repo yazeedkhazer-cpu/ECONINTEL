@@ -1,0 +1,54 @@
+name: "CPI macro 2018-2026 full economic regimes PIT"
+on:
+  push:
+    branches: [feature/cpi-point-in-time-backtest]
+    paths:
+      - ".github/workflows/cpi-macro-long-vintage.yml"
+  pull_request:
+    paths:
+      - ".github/workflows/cpi-macro-long-vintage.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: econintel-long-market-regime-2018-2026
+  cancel-in-progress: false
+jobs:
+  full-calendar-history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Audit CPI calendar-month factors and long-run release chronology
+        run: |
+          python -m py_compile research/cpi_macro_dynamic.py research/cpi_macro_long_vintage.py research/cpi_calendar_market_signals.py
+          python -m unittest discover -s tests -p "test_cpi_calendar_market_signals.py" -v
+          python -m unittest discover -s tests -p "test_cpi_macro_long_vintage.py" -v
+          python -m unittest discover -s tests -p "test_cpi_macro_dynamic.py" -v
+      - name: Require genuine original ALFRED source access
+        run: |
+          test -n "$FRED_API_KEY" || { echo "FRED secret absent"; exit 1; }
+      - uses: actions/cache@v4
+        with:
+          path: .cache/econintel-alfred
+          key: ${{ runner.os }}-cpi-2018-2026-macro-calendar-month-v1
+          restore-keys: |
+            ${{ runner.os }}-cpi-macro-vintage-market-research-
+      - name: Replay all historical CPI releases; no ex-post data
+        run: |
+          python research/cpi_macro_long_vintage.py \
+            --start 2018-01-01 --end 2026-11-28 --lead 7 \
+            --output data/cpi-macro-long-vintage-2018-2026.json
+      - name: Preserve full release-level predictions for independent review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cpi-2018-2026-market-regime-original-vintages
+          path: data/cpi-macro-long-vintage-2018-2026.json
+          retention-days: 90
+          if-no-files-found: warn

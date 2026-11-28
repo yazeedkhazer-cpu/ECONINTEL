@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "type": "official_initial_BLS_prints_AFTER_frozen_date",
+  "referenceMonth": "2025-09",
+  "releasedOn": "2025-10-24",
+  "issuedAtEastern": "08:30",
+  "officialSource": "https://www.bls.gov/news.release/archives/cpi_10242025.htm",
+  "measurement": "seasonally adjusted month over month percent, rounded to one decimal as printed",
+  "published": {
+    "headline": 0.3,
+    "core": 0.2,
+    "food": 0.2,
+    "energy": 1.5,
+    "gasoline": 4.1,
+    "shelter": 0.2,
+    "rent": 0.2,
+    "oer": 0.1
+  },
+  "warning": "BLS printed one-decimal rates, not unrounded ALFRED index-derived MoM; evaluate 0.1pp hits as prints"
+}
