@@ -4,6 +4,9 @@ on:
     branches: [feature/cpi-point-in-time-backtest]
     paths:
       - ".github/workflows/cpi-macro-long-vintage.yml"
+  pull_request:
+    paths:
+      - ".github/workflows/cpi-macro-long-vintage.yml"
   workflow_dispatch:
 permissions:
   contents: read
