@@ -1,6 +1,7 @@
 name: Shelter CPI surprise error investigation
 on:
-  pull_request:
+  push:
+    branches: [feature/cpi-point-in-time-backtest]
     paths:
       - ".github/workflows/shelter-surprise-investigation.yml"
       - "research/shelter_error_forensics.py"
