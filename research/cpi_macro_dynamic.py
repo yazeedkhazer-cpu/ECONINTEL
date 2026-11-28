@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 from datetime import date, datetime, timezone
+from decimal import Decimal, ROUND_HALF_UP
 import json, math, os, statistics
 from pathlib import Path
 
@@ -178,6 +179,10 @@ def event(client,row):
       }
     }
 
+def round_to_first_release_tenth(value):
+    """Numeric index-derived rounding; original BLS news text unverified."""
+    return float(Decimal(str(value)).quantize(Decimal("0.1"),rounding=ROUND_HALF_UP))
+
 def mean_abs(rows,model,target):
     items=[(r["predictions"][target][model],r["actual"][target])
            for r in rows if r["predictions"][target][model] is not None]
@@ -189,6 +194,33 @@ def mean_abs(rows,model,target):
       "RMSE_pp":round(math.sqrt(statistics.mean(e*e for e in errors)),5),
       "within_0_05pp":sum(abs(e)<0.05 for e in errors),
       "within_0_10pp":sum(abs(e)<0.10 for e in errors),
+      "first_vintage_rounded_tenth_hits":sum(
+        round_to_first_release_tenth(p)==round_to_first_release_tenth(y)
+        for p,y in items),
+    }
+
+def paired_model_gate(rows,model,target):
+    """Forecast vs baseline on exactly matching first-release 2026 months."""
+    matched=[r for r in rows if is_number(r["predictions"][target].get(model))
+              and is_number(r["predictions"][target].get("baseline"))]
+    if not matched:
+        return {"n":0,"eligibleForPromotion":False,"reason":"No matched CPI events"}
+    b=[abs(r["predictions"][target]["baseline"]-r["actual"][target]) for r in matched]
+    m=[abs(r["predictions"][target][model]-r["actual"][target]) for r in matched]
+    gains=[prior-new for prior,new in zip(b,m)]
+    gain=statistics.mean(gains)
+    return {
+      "n":len(matched),
+      "baselineMAEpp":round(statistics.mean(b),5),
+      "modelMAEpp":round(statistics.mean(m),5),
+      "meanAbsoluteErrorImprovementPp":round(gain,5),
+      "modelBeatsBaselineEventCount":sum(x>0 for x in gains),
+      "modelWorseEventCount":sum(x<0 for x in gains),
+      "ties":sum(x==0 for x in gains),
+      "eligibleForPromotion":False,
+      "reason":("Fewer than 8 matched releases; no deployment" if len(matched)<8
+                 else "Did not beat baseline" if gain<=0
+                 else "Exploratory small holdout; require future independent proof"),
     }
 
 def replay(client,event_rows):
@@ -233,6 +265,10 @@ def replay(client,event_rows):
        "scores":{target:{"before2026":{m:mean_abs(train_set,m,target) for m in methods},
                          "heldout2026":{m:mean_abs(holdout,m,target) for m in methods}}
                  for target in ("cpi","core")},
+       "pairedHoldoutGates":{target:{model:paired_model_gate(holdout,model,target)
+                 for model in ("macro_only","regime_adjusted")}
+                 for target in ("cpi","core")},
+       "modelDeploymentAuthorized":False,
        "evaluated":len(cases),"skipped":skipped,"cases":cases,
        "limitations":[
           "External market signals do not determine the published CPI exactly",
