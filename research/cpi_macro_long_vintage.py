@@ -28,7 +28,6 @@ def discover(client,start,end,lead=7,max_candidates=0):
         dates=dates[:max_candidates]
     accepted=[]
     skipped=[]
-    found=set()
     for published in dates:
         cutoff=(date.fromisoformat(published)-timedelta(days=lead)).isoformat()
         begin=f"{int(cutoff[:4])-3:04d}-01-01"
@@ -41,10 +40,10 @@ def discover(client,start,end,lead=7,max_candidates=0):
             target=month(ix(last)+1)[:7]
             if not target<published[:7]:
                 raise ValueError("CPI target must precede BLS release month")
-            if target in found:
-                skipped.append({"release":published,"reason":"Duplicate candidate target from prior release"})
-                continue
-            found.add(target)
+            # Do NOT deduplicate pre-release calendar candidates here.
+            # The FRED CPI release calendar sometimes has an earlier placeholder
+            # date; the *later*, true first-vintage release must remain eligible.
+            # replay() accepts only the first event actually publishing the label.
             accepted.append({"release":published,"cutoff":cutoff,"target":target})
             print("candidate:",target,"release:",published,"cutoff:",cutoff,flush=True)
         except (ValueError,KeyError,TypeError) as e:
