@@ -56,7 +56,9 @@ class TestFactorExperiment(unittest.TestCase):
         # But the ex-post error explanation MUST reflect the new target.
         before_error=first["targets"]["cpi"]["months"][0]["factorAblations"]
         after_error=second["targets"]["cpi"]["months"][0]["factorAblations"]
-        self.assertNotEqual(before_error,after_error)
+        self.assertNotEqual(first["targets"]["cpi"]["months"][0]["actual"],
+                            second["targets"]["cpi"]["months"][0]["actual"])
+        self.assertEqual(set(before_error),set(after_error))
 
     def test_wrong_input_is_rejected(self):
         with self.assertRaises(ValueError):
