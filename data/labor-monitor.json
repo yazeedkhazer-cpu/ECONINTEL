@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "about": "First-observed official data snapshots, not proof of original release vintages. No analyst consensus or price forecast.",
   "latest": {
-    "capturedAt": "2026-12-08T23:48:34.700Z",
-    "officialFetchedAt": "2026-12-08T23:48:32+00:00",
+    "capturedAt": "2026-12-11T06:12:34.414Z",
+    "officialFetchedAt": "2026-12-11T06:12:32+00:00",
     "label": "سوق عمل في حالة مختلطة / انتقالية",
     "kind": "mixed",
     "coverage": {
@@ -84,16 +84,16 @@
       {
         "id": "layoffs",
         "result": "neutral",
-        "why": "متوسط الطلبات الجديدة: -5.94%، والطلبات المستمرة: -1.98%",
+        "why": "متوسط الطلبات الجديدة: -6%، والطلبات المستمرة: -3.26%",
         "extra": "مقارنة 12 أسبوعًا، وليست قراءة أسبوع واحد",
         "periods": [
           {
             "id": "claims4wk",
-            "date": "2026-11-28"
+            "date": "2026-12-05"
           },
           {
             "id": "continuing",
-            "date": "2026-11-21"
+            "date": "2026-11-28"
           }
         ]
       },
@@ -124,7 +124,7 @@
     ],
     "other": [
       "البطالة ونقص الاستخدام — البطالة 4%؛ تغير 3 أشهر -0.1 نقطة مئوية",
-      "التسريحات والإعانات — متوسط الطلبات الجديدة: -5.94%، والطلبات المستمرة: -1.98%"
+      "التسريحات والإعانات — متوسط الطلبات الجديدة: -6%، والطلبات المستمرة: -3.26%"
     ],
     "missing": [],
     "metrics": {
@@ -267,20 +267,20 @@
         "source": "BLS · JOLTS/CPS · محسوب"
       },
       "claims": {
-        "date": "2026-11-28",
-        "value": 181,
+        "date": "2026-12-05",
+        "value": 193,
         "seriesId": "ICSA",
         "source": "U.S. DOL · FRED (ICSA)"
       },
       "claims4wk": {
-        "date": "2026-11-28",
-        "value": 194,
+        "date": "2026-12-05",
+        "value": 191.75,
         "seriesId": "derived:ICSA:4wk",
         "source": "U.S. DOL · FRED · متوسط 4 أسابيع"
       },
       "continuing": {
-        "date": "2026-11-21",
-        "value": 1.73,
+        "date": "2026-11-28",
+        "value": 1.661,
         "seriesId": "CCSA",
         "source": "U.S. DOL · FRED (CCSA)"
       },
@@ -2256,6 +2256,328 @@
         "continuing": {
           "date": "2026-11-21",
           "value": 1.73,
+          "seriesId": "CCSA",
+          "source": "U.S. DOL · FRED (CCSA)"
+        },
+        "eci": {
+          "date": "2026-Q3",
+          "value": 0.7879,
+          "seriesId": "ECIALLCIV",
+          "source": "BLS via FRED · ECIALLCIV · calculated"
+        },
+        "eciy": {
+          "date": "2026-Q3",
+          "value": 3.3701,
+          "seriesId": "ECIALLCIV",
+          "source": "BLS via FRED · ECIALLCIV · calculated"
+        },
+        "productivity": {
+          "date": "2026-Q3",
+          "value": 4.9031,
+          "seriesId": "OPHNFB",
+          "source": "BLS via FRED · OPHNFB · calculated"
+        },
+        "ulc": {
+          "date": "2026-Q3",
+          "value": -2.047,
+          "seriesId": "ULCNFB",
+          "source": "BLS via FRED · ULCNFB · calculated"
+        },
+        "sahm": {
+          "date": "2026-11",
+          "value": -0.03,
+          "seriesId": "SAHMREALTIME",
+          "source": "FRED · Sahm rule"
+        },
+        "adp": {
+          "date": "2026-11",
+          "value": 76,
+          "seriesId": "ADPMNUSNERSA",
+          "source": "ADP · National Employment Report via FRED · calculated"
+        }
+      },
+      "initialBaseline": false
+    },
+    {
+      "capturedAt": "2026-12-11T06:12:34.414Z",
+      "officialFetchedAt": "2026-12-11T06:12:32+00:00",
+      "label": "سوق عمل في حالة مختلطة / انتقالية",
+      "kind": "mixed",
+      "coverage": {
+        "analyzed": 6,
+        "total": 6,
+        "supports": 3,
+        "weak": 1,
+        "neutral": 2,
+        "missing": 0,
+        "officialAnchors": 12,
+        "anchorTotal": 12
+      },
+      "pillars": [
+        {
+          "id": "employment",
+          "result": "weak",
+          "why": "متوسط 3 أشهر 47 ألف، مقابل 63 ألف خلال 12 شهرًا",
+          "extra": "فارق المتوسطين -16.3 ألف؛ القاعدة تجريبية",
+          "periods": [
+            {
+              "id": "nfp3",
+              "date": "2026-11"
+            },
+            {
+              "id": "nfp12",
+              "date": "2026-11"
+            }
+          ]
+        },
+        {
+          "id": "unemployment",
+          "result": "neutral",
+          "why": "البطالة 4%؛ تغير 3 أشهر -0.1 نقطة مئوية",
+          "extra": "تغير U-6 في 3 أشهر -0.2 نقطة مئوية • تغير 6 أشهر -0.3 نقطة مئوية",
+          "periods": [
+            {
+              "id": "unrate",
+              "date": "2026-11"
+            },
+            {
+              "id": "u6",
+              "date": "2026-11"
+            }
+          ]
+        },
+        {
+          "id": "participation",
+          "result": "support",
+          "why": "تغير العاملين إلى السكان +0.2 نقطة، ومشاركة 25–54 سنة +0.1 نقطة",
+          "extra": "ثلاثة أشهر؛ لا نساوي بين المشاركة والتوظيف الفعلي",
+          "periods": [
+            {
+              "id": "emratio",
+              "date": "2026-11"
+            },
+            {
+              "id": "primeage",
+              "date": "2026-11"
+            }
+          ]
+        },
+        {
+          "id": "demand",
+          "result": "support",
+          "why": "تغير الشواغر خلال 6 أشهر +2.03%، وتغير معدل التعيينات خلال 3 أشهر +0.2 نقطة",
+          "extra": "الشواغر تقيس الطلب المُعلن، والتعيينات تقيس التوظيف الفعلي",
+          "periods": [
+            {
+              "id": "jolts",
+              "date": "2026-10"
+            },
+            {
+              "id": "hire",
+              "date": "2026-10"
+            }
+          ]
+        },
+        {
+          "id": "layoffs",
+          "result": "neutral",
+          "why": "متوسط الطلبات الجديدة: -6%، والطلبات المستمرة: -3.26%",
+          "extra": "مقارنة 12 أسبوعًا، وليست قراءة أسبوع واحد",
+          "periods": [
+            {
+              "id": "claims4wk",
+              "date": "2026-12-05"
+            },
+            {
+              "id": "continuing",
+              "date": "2026-11-28"
+            }
+          ]
+        },
+        {
+          "id": "breadth",
+          "result": "support",
+          "why": "مؤشر الانتشار 56.8 (حد التعادل 50)، وتغير ساعات العمل 3 أشهر 0 ساعة",
+          "extra": "اتساع القطاع ومقدار الساعات يدعمان أو يعارضان قراءة NFP",
+          "periods": [
+            {
+              "id": "diffusion",
+              "date": "2026-11"
+            },
+            {
+              "id": "hours",
+              "date": "2026-11"
+            }
+          ]
+        }
+      ],
+      "supportEvidence": [
+        "المشاركة والتشغيل — تغير العاملين إلى السكان +0.2 نقطة، ومشاركة 25–54 سنة +0.1 نقطة",
+        "الطلب على العمالة — تغير الشواغر خلال 6 أشهر +2.03%، وتغير معدل التعيينات خلال 3 أشهر +0.2 نقطة",
+        "اتساع التوظيف وساعات العمل — مؤشر الانتشار 56.8 (حد التعادل 50)، وتغير ساعات العمل 3 أشهر 0 ساعة"
+      ],
+      "riskEvidence": [
+        "نمو التوظيف — متوسط 3 أشهر 47 ألف، مقابل 63 ألف خلال 12 شهرًا"
+      ],
+      "other": [
+        "البطالة ونقص الاستخدام — البطالة 4%؛ تغير 3 أشهر -0.1 نقطة مئوية",
+        "التسريحات والإعانات — متوسط الطلبات الجديدة: -6%، والطلبات المستمرة: -3.26%"
+      ],
+      "missing": [],
+      "metrics": {
+        "nfp": {
+          "date": "2026-11",
+          "value": -6,
+          "seriesId": "CES0000000001",
+          "source": "BLS · CES"
+        },
+        "private": {
+          "date": "2026-11",
+          "value": 6,
+          "seriesId": "CES0500000001",
+          "source": "BLS · CES"
+        },
+        "unrate": {
+          "date": "2026-11",
+          "value": 4,
+          "seriesId": "LNS14000000",
+          "source": "BLS · CPS"
+        },
+        "u6": {
+          "date": "2026-11",
+          "value": 7.5,
+          "seriesId": "LNS13327709",
+          "source": "BLS · CPS"
+        },
+        "part": {
+          "date": "2026-11",
+          "value": 61.8,
+          "seriesId": "LNS11300000",
+          "source": "BLS · CPS"
+        },
+        "emratio": {
+          "date": "2026-11",
+          "value": 59.3,
+          "seriesId": "LNS12300000",
+          "source": "BLS · CPS"
+        },
+        "primeage": {
+          "date": "2026-11",
+          "value": 83.5,
+          "seriesId": "LNS11300060",
+          "source": "BLS · CPS"
+        },
+        "wage_level": {
+          "date": "2026-11",
+          "value": 38.1,
+          "seriesId": "CES0500000003",
+          "source": "BLS · CES"
+        },
+        "wage_mom": {
+          "date": "2026-11",
+          "value": 0.2104,
+          "seriesId": "CES0500000003",
+          "source": "BLS · CES · حساب شهري"
+        },
+        "wage": {
+          "date": "2026-11",
+          "value": 2.973,
+          "seriesId": "CES0500000003",
+          "source": "BLS · CES · حساب سنوي"
+        },
+        "hours": {
+          "date": "2026-11",
+          "value": 34.4,
+          "seriesId": "CES0500000002",
+          "source": "BLS · CES"
+        },
+        "temp": {
+          "date": "2026-11",
+          "value": 11.3,
+          "seriesId": "CES6056132001",
+          "source": "BLS · CES"
+        },
+        "jolts": {
+          "date": "2026-10",
+          "value": 7.739,
+          "seriesId": "JTS000000000000000JOL",
+          "source": "BLS · JOLTS"
+        },
+        "hire": {
+          "date": "2026-10",
+          "value": 3.4,
+          "seriesId": "JTS000000000000000HIR",
+          "source": "BLS · JOLTS"
+        },
+        "quits": {
+          "date": "2026-10",
+          "value": 2.1,
+          "seriesId": "JTS000000000000000QUR",
+          "source": "BLS · JOLTS"
+        },
+        "layoff": {
+          "date": "2026-10",
+          "value": 1,
+          "seriesId": "JTS000000000000000LDR",
+          "source": "BLS · JOLTS"
+        },
+        "longterm": {
+          "date": "2026-11",
+          "value": 1.921,
+          "seriesId": "LNS13008636",
+          "source": "BLS · CPS"
+        },
+        "parttime": {
+          "date": "2026-11",
+          "value": 4.456,
+          "seriesId": "LNS12032194",
+          "source": "BLS · CPS"
+        },
+        "diffusion": {
+          "date": "2026-11",
+          "value": 56.8,
+          "seriesId": "CES0500000021",
+          "source": "BLS · CES · Total-private employment diffusion (1 month)"
+        },
+        "nfp3": {
+          "date": "2026-11",
+          "value": 47,
+          "seriesId": "derived:CES0000000001:3M",
+          "source": "BLS · CES · متوسط 3 أشهر"
+        },
+        "nfp12": {
+          "date": "2026-11",
+          "value": 63.3333,
+          "seriesId": "derived:CES0000000001:12M",
+          "source": "BLS · CES · متوسط 12 شهرًا"
+        },
+        "longshare": {
+          "date": "2026-11",
+          "value": 27.9703,
+          "seriesId": "derived:LNS13008636/LNS13000000",
+          "source": "BLS · CPS · نسبة محسوبة"
+        },
+        "beveridge": {
+          "date": "2026-10",
+          "value": 1.0949,
+          "seriesId": "derived:JOLTS+LNS13000000",
+          "source": "BLS · JOLTS/CPS · محسوب"
+        },
+        "claims": {
+          "date": "2026-12-05",
+          "value": 193,
+          "seriesId": "ICSA",
+          "source": "U.S. DOL · FRED (ICSA)"
+        },
+        "claims4wk": {
+          "date": "2026-12-05",
+          "value": 191.75,
+          "seriesId": "derived:ICSA:4wk",
+          "source": "U.S. DOL · FRED · متوسط 4 أسابيع"
+        },
+        "continuing": {
+          "date": "2026-11-28",
+          "value": 1.661,
           "seriesId": "CCSA",
           "source": "U.S. DOL · FRED (CCSA)"
         },

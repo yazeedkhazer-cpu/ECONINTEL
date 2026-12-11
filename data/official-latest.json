@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T03:44:09+00:00",
+  "generatedAt": "2026-12-11T06:12:32+00:00",
   "provider": "U.S. Bureau of Labor Statistics · Public Data API v2",
   "apiUrl": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
   "metrics": {
@@ -291,7 +291,7 @@
       "source": "BLS · CES",
       "seriesId": "CES0000000001",
       "status": "api",
-      "observedAt": "2026-12-10T03:44:09+00:00"
+      "observedAt": "2026-12-11T06:12:32+00:00"
     },
     "private": {
       "value": 6.0,
@@ -581,7 +581,7 @@
       "source": "BLS · CES",
       "seriesId": "CES0500000001",
       "status": "api",
-      "observedAt": "2026-12-10T03:44:09+00:00"
+      "observedAt": "2026-12-11T06:12:32+00:00"
     },
     "unrate": {
       "value": 4.0,
@@ -871,7 +871,7 @@
       "source": "BLS · CPS",
       "seriesId": "LNS14000000",
       "status": "api",
-      "observedAt": "2026-12-10T03:44:09+00:00"
+      "observedAt": "2026-12-11T06:12:32+00:00"
     },
     "u6": {
       "value": 7.5,
@@ -1161,7 +1161,7 @@
       "source": "BLS · CPS",
       "seriesId": "LNS13327709",
       "status": "api",
-      "observedAt": "2026-12-10T03:44:09+00:00"
+      "observedAt": "2026-12-11T06:12:32+00:00"
     },
     "part": {
       "value": 61.8,
@@ -1451,7 +1451,7 @@
       "source": "BLS · CPS",
       "seriesId": "LNS11300000",
       "status": "api",
-      "observedAt": "2026-12-10T03:44:09+00:00"
+      "observedAt": "2026-12-11T06:12:32+00:00"
     },
     "emratio": {
       "value": 59.3,
@@ -1741,7 +1741,7 @@
       "source": "BLS · CPS",
       "seriesId": "LNS12300000",
       "status": "api",
-      "observedAt": "2026-12-10T03:44:09+00:00"
+      "observedAt": "2026-12-11T06:12:32+00:00"
     },
     "primeage": {
       "value": 83.5,
@@ -2031,7 +2031,7 @@
       "source": "BLS · CPS",
       "seriesId": "LNS11300060",
       "status": "api",
-      "observedAt": "2026-12-10T03:44:09+00:00"
+      "observedAt": "2026-12-11T06:12:32+00:00"
     },
     "wage_level": {
       "value": 38.1,
@@ -2325,7 +2325,7 @@
       "source": "BLS · CES",
       "seriesId": "CES0500000003",
       "status": "api",
-      "observedAt": "2026-12-10T03:44:09+00:00"
+      "observedAt": "2026-12-11T06:12:32+00:00"
     },
     "wage_mom": {
       "value": 0.2104,
@@ -2615,7 +2615,7 @@
       "source": "BLS · CES · حساب شهري",
       "seriesId": "CES0500000003",
       "status": "api",
-      "observedAt": "2026-12-10T03:44:09+00:00"
+      "observedAt": "2026-12-11T06:12:32+00:00"
     },
     "wage": {
       "value": 2.973,
@@ -2861,7 +2861,7 @@
       "source": "BLS · CES · حساب سنوي",
       "seriesId": "CES0500000003",
       "status": "api",
-      "observedAt": "2026-12-10T03:44:09+00:00"
+      "observedAt": "2026-12-11T06:12:32+00:00"
     },
     "hours": {
       "value": 34.4,
@@ -3155,7 +3155,7 @@
       "source": "BLS · CES",
       "seriesId": "CES0500000002",
       "status": "api",
-      "observedAt": "2026-12-10T03:44:09+00:00"
+      "observedAt": "2026-12-11T06:12:32+00:00"
     },
     "temp": {
       "value": 11.3,
@@ -3445,7 +3445,7 @@
       "source": "BLS · CES",
       "seriesId": "CES6056132001",
       "status": "api",
-      "observedAt": "2026-12-10T03:44:09+00:00"
+      "observedAt": "2026-12-11T06:12:32+00:00"
     },
     "jolts": {
       "value": 7.739,
@@ -3735,7 +3735,7 @@
       "source": "BLS · JOLTS",
       "seriesId": "JTS000000000000000JOL",
       "status": "api",
-      "observedAt": "2026-12-10T03:44:09+00:00"
+      "observedAt": "2026-12-11T06:12:32+00:00"
     },
     "hire": {
       "value": 3.4,
@@ -4025,7 +4025,7 @@
       "source": "BLS · JOLTS",
       "seriesId": "JTS000000000000000HIR",
       "status": "api",
-      "observedAt": "2026-12-10T03:44:09+00:00"
+      "observedAt": "2026-12-11T06:12:32+00:00"
     },
     "quits": {
       "value": 2.1,
@@ -4315,7 +4315,7 @@
       "source": "BLS · JOLTS",
       "seriesId": "JTS000000000000000QUR",
       "status": "api",
-      "observedAt": "2026-12-10T03:44:09+00:00"
+      "observedAt": "2026-12-11T06:12:32+00:00"
     },
     "layoff": {
       "value": 1.0,
@@ -4605,7 +4605,7 @@
       "source": "BLS · JOLTS",
       "seriesId": "JTS000000000000000LDR",
       "status": "api",
-      "observedAt": "2026-12-10T03:44:09+00:00"
+      "observedAt": "2026-12-11T06:12:32+00:00"
     },
     "longterm": {
       "value": 1.921,
@@ -4895,7 +4895,7 @@
       "source": "BLS · CPS",
       "seriesId": "LNS13008636",
       "status": "api",
-      "observedAt": "2026-12-10T03:44:09+00:00"
+      "observedAt": "2026-12-11T06:12:32+00:00"
     },
     "parttime": {
       "value": 4.456,
@@ -5185,7 +5185,7 @@
       "source": "BLS · CPS",
       "seriesId": "LNS12032194",
       "status": "api",
-      "observedAt": "2026-12-10T03:44:09+00:00"
+      "observedAt": "2026-12-11T06:12:32+00:00"
     },
     "diffusion": {
       "value": 56.8,
@@ -5479,7 +5479,7 @@
       "source": "BLS · CES · Total-private employment diffusion (1 month)",
       "seriesId": "CES0500000021",
       "status": "api",
-      "observedAt": "2026-12-10T03:44:09+00:00"
+      "observedAt": "2026-12-11T06:12:32+00:00"
     },
     "nfp3": {
       "value": 47.0,
@@ -5761,7 +5761,7 @@
       "source": "BLS · CES · متوسط 3 أشهر",
       "seriesId": "derived:CES0000000001:3M",
       "status": "api",
-      "observedAt": "2026-12-10T03:44:09+00:00"
+      "observedAt": "2026-12-11T06:12:32+00:00"
     },
     "nfp12": {
       "value": 63.3333,
@@ -6007,7 +6007,7 @@
       "source": "BLS · CES · متوسط 12 شهرًا",
       "seriesId": "derived:CES0000000001:12M",
       "status": "api",
-      "observedAt": "2026-12-10T03:44:09+00:00"
+      "observedAt": "2026-12-11T06:12:32+00:00"
     },
     "longshare": {
       "value": 27.9703,
@@ -6297,7 +6297,7 @@
       "source": "BLS · CPS · نسبة محسوبة",
       "seriesId": "derived:LNS13008636/LNS13000000",
       "status": "api",
-      "observedAt": "2026-12-10T03:44:09+00:00"
+      "observedAt": "2026-12-11T06:12:32+00:00"
     },
     "beveridge": {
       "value": 1.0949,
@@ -6583,11 +6583,11 @@
       "source": "BLS · JOLTS/CPS · محسوب",
       "seriesId": "derived:JOLTS+LNS13000000",
       "status": "api",
-      "observedAt": "2026-12-10T03:44:09+00:00"
+      "observedAt": "2026-12-11T06:12:32+00:00"
     },
     "claims": {
-      "date": "2026-11-28",
-      "value": 181.0,
+      "date": "2026-12-05",
+      "value": 193.0,
       "history": [
         [
           "2019-01-05",
@@ -8240,6 +8240,10 @@
         [
           "2026-11-28",
           181.0
+        ],
+        [
+          "2026-12-05",
+          193.0
         ]
       ],
       "source": "U.S. DOL · FRED (ICSA)",
@@ -8247,11 +8251,11 @@
       "status": "api",
       "frequency": "weekly",
       "unit": "K",
-      "observedAt": "2026-12-10T03:44:09+00:00"
+      "observedAt": "2026-12-11T06:12:32+00:00"
     },
     "claims4wk": {
-      "date": "2026-11-28",
-      "value": 194.0,
+      "date": "2026-12-05",
+      "value": 191.75,
       "history": [
         [
           "2019-01-26",
@@ -9892,6 +9896,10 @@
         [
           "2026-11-28",
           194.0
+        ],
+        [
+          "2026-12-05",
+          191.75
         ]
       ],
       "source": "U.S. DOL · FRED · متوسط 4 أسابيع",
@@ -9899,11 +9907,11 @@
       "status": "api",
       "frequency": "weekly",
       "unit": "K",
-      "observedAt": "2026-12-10T03:44:09+00:00"
+      "observedAt": "2026-12-11T06:12:32+00:00"
     },
     "continuing": {
-      "date": "2026-11-21",
-      "value": 1.73,
+      "date": "2026-11-28",
+      "value": 1.661,
       "history": [
         [
           "2019-01-05",
@@ -11551,7 +11559,11 @@
         ],
         [
           "2026-11-21",
-          1.73
+          1.712
+        ],
+        [
+          "2026-11-28",
+          1.661
         ]
       ],
       "source": "U.S. DOL · FRED (CCSA)",
@@ -11559,7 +11571,7 @@
       "status": "api",
       "frequency": "weekly",
       "unit": "M",
-      "observedAt": "2026-12-10T03:44:09+00:00"
+      "observedAt": "2026-12-11T06:12:32+00:00"
     },
     "eci": {
       "date": "2026-Q3",
@@ -11691,7 +11703,7 @@
       "status": "api",
       "frequency": "quarterly",
       "unit": "%",
-      "observedAt": "2026-12-10T03:44:09+00:00"
+      "observedAt": "2026-12-11T06:12:32+00:00"
     },
     "eciy": {
       "date": "2026-Q3",
@@ -11811,7 +11823,7 @@
       "status": "api",
       "frequency": "quarterly",
       "unit": "%",
-      "observedAt": "2026-12-10T03:44:09+00:00"
+      "observedAt": "2026-12-11T06:12:32+00:00"
     },
     "productivity": {
       "date": "2026-Q3",
@@ -11943,7 +11955,7 @@
       "status": "api",
       "frequency": "quarterly",
       "unit": "%",
-      "observedAt": "2026-12-10T03:44:09+00:00"
+      "observedAt": "2026-12-11T06:12:32+00:00"
     },
     "ulc": {
       "date": "2026-Q3",
@@ -12075,7 +12087,7 @@
       "status": "api",
       "frequency": "quarterly",
       "unit": "%",
-      "observedAt": "2026-12-10T03:44:09+00:00"
+      "observedAt": "2026-12-11T06:12:32+00:00"
     },
     "sahm": {
       "date": "2026-11",
@@ -12463,7 +12475,7 @@
       "status": "api",
       "frequency": "monthly",
       "unit": "pp",
-      "observedAt": "2026-12-10T03:44:09+00:00"
+      "observedAt": "2026-12-11T06:12:32+00:00"
     },
     "adp": {
       "date": "2026-11",
@@ -12851,23 +12863,23 @@
       "status": "api",
       "frequency": "monthly",
       "unit": "K",
-      "observedAt": "2026-12-10T03:44:09+00:00"
+      "observedAt": "2026-12-11T06:12:32+00:00"
     }
   },
   "sources": {
     "BLS_DIFFUSION": {
       "status": "updated",
-      "fetchedAt": "2026-12-10T03:44:09+00:00",
+      "fetchedAt": "2026-12-11T06:12:32+00:00",
       "note": "BLS Table B: no validated fresh observation"
     },
     "BLS": {
       "status": "updated",
-      "fetchedAt": "2026-12-10T03:44:09+00:00",
+      "fetchedAt": "2026-12-11T06:12:32+00:00",
       "endpoint": "https://api.bls.gov/publicAPI/v1/timeseries/data/"
     },
     "FRED": {
       "status": "updated",
-      "fetchedAt": "2026-12-10T03:44:09+00:00",
+      "fetchedAt": "2026-12-11T06:12:32+00:00",
       "note": "Optional provider; set FRED_API_KEY in GitHub secrets"
     }
   },
