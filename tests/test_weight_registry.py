@@ -14,8 +14,11 @@ class WeightRegistryTest(unittest.TestCase):
         self.assertNotIn('isserv',w)
         self.assertEqual(set(w),set(re.findall(r"\{id:'([^']+)'",(ROOT/'assets/seed.js').read_text()))-{'isman','isserv'})
     def test_nav_and_register_page(self):
-        self.assertIn('data-page="weights"',(ROOT/'index.html').read_text())
-        self.assertIn('weights:renderWeights',(ROOT/'assets/app.js').read_text())
+        s=(ROOT/'assets/app.js').read_text()
+        self.assertIn("details('weights',",s)
+        self.assertIn('const weights=renderWeights()',s)
+        self.assertIn('labor:renderUnifiedLabor',s)
+        self.assertIn('weights:renderWeights',s)
     def test_declared_coverage(self):
         s=(ROOT/'scripts/update_all.py').read_text()
         self.assertIn("'total':32",s)
