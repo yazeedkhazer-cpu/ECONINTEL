@@ -102,7 +102,7 @@ function mount(){
  else stats.insertAdjacentElement('afterend',box);
  box.textContent='جاري حساب مؤشرات اتجاه التضخم...';
 
- const en=document.documentElement.lang!=='ar', L=(ar,eng)=>en?eng:ar;
+ const en=(()=>{try{return localStorage.getItem('econintel-language')!=='ar'}catch{return true}})(), L=(ar,eng)=>en?eng:ar;
  const wrap=stats.closest('.inflation-content');
  const report=document.createElement('section');report.className='labor-health-hero labor-executive';
  box.before(report);
