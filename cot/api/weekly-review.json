@@ -1,1 +1,2636 @@
-{"ok": false, "error": "No published snapshot yet; scheduled data refresh pending."}
+{
+  "ok": true,
+  "data": {
+    "rows": [
+      {
+        "date": "2021-12-07",
+        "oi": 499307,
+        "long": 125067,
+        "short": 44326,
+        "net": 80741,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2021-12-14",
+        "oi": 503709,
+        "long": 121492,
+        "short": 58075,
+        "net": 63417,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2021-12-21",
+        "oi": 500846,
+        "long": 124120,
+        "short": 52372,
+        "net": 71748,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2021-12-28",
+        "oi": 508912,
+        "long": 130389,
+        "short": 46726,
+        "net": 83663,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-01-04",
+        "oi": 502717,
+        "long": 124252,
+        "short": 44744,
+        "net": 79508,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-01-11",
+        "oi": 546516,
+        "long": 119297,
+        "short": 44987,
+        "net": 74310,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-01-18",
+        "oi": 539204,
+        "long": 119807,
+        "short": 48014,
+        "net": 71793,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-01-25",
+        "oi": 572078,
+        "long": 140640,
+        "short": 39265,
+        "net": 101375,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-02-01",
+        "oi": 515331,
+        "long": 108309,
+        "short": 58395,
+        "net": 49914,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-02-08",
+        "oi": 512842,
+        "long": 117234,
+        "short": 47767,
+        "net": 69467,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-02-15",
+        "oi": 558645,
+        "long": 151530,
+        "short": 43824,
+        "net": 107706,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-02-22",
+        "oi": 611488,
+        "long": 183356,
+        "short": 44380,
+        "net": 138976,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-03-01",
+        "oi": 615600,
+        "long": 187215,
+        "short": 38594,
+        "net": 148621,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-03-08",
+        "oi": 638502,
+        "long": 181510,
+        "short": 38537,
+        "net": 142973,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-03-15",
+        "oi": 617605,
+        "long": 165597,
+        "short": 39060,
+        "net": 126537,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-03-22",
+        "oi": 605191,
+        "long": 152589,
+        "short": 37457,
+        "net": 115132,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-03-29",
+        "oi": 574521,
+        "long": 146486,
+        "short": 38184,
+        "net": 108302,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-04-05",
+        "oi": 560666,
+        "long": 148320,
+        "short": 46693,
+        "net": 101627,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-04-12",
+        "oi": 577639,
+        "long": 165244,
+        "short": 48219,
+        "net": 117025,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-04-19",
+        "oi": 575202,
+        "long": 157560,
+        "short": 56294,
+        "net": 101266,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-04-26",
+        "oi": 557785,
+        "long": 138215,
+        "short": 57098,
+        "net": 81117,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-05-03",
+        "oi": 560441,
+        "long": 128828,
+        "short": 60981,
+        "net": 67847,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-05-10",
+        "oi": 571447,
+        "long": 123931,
+        "short": 61939,
+        "net": 61992,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-05-17",
+        "oi": 555756,
+        "long": 115572,
+        "short": 72212,
+        "net": 43360,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-05-24",
+        "oi": 530098,
+        "long": 121174,
+        "short": 60117,
+        "net": 61057,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-05-31",
+        "oi": 513722,
+        "long": 112731,
+        "short": 61938,
+        "net": 50793,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-06-07",
+        "oi": 494130,
+        "long": 115215,
+        "short": 57684,
+        "net": 57531,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-06-14",
+        "oi": 497456,
+        "long": 109111,
+        "short": 72206,
+        "net": 36905,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-06-21",
+        "oi": 500276,
+        "long": 113220,
+        "short": 63417,
+        "net": 49803,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-06-28",
+        "oi": 497005,
+        "long": 110850,
+        "short": 74748,
+        "net": 36102,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-07-05",
+        "oi": 498210,
+        "long": 103472,
+        "short": 86438,
+        "net": 17034,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-07-12",
+        "oi": 542493,
+        "long": 91669,
+        "short": 97802,
+        "net": -6133,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-07-19",
+        "oi": 524786,
+        "long": 91056,
+        "short": 109794,
+        "net": -18738,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-07-26",
+        "oi": 487515,
+        "long": 92216,
+        "short": 111309,
+        "net": -19093,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-08-02",
+        "oi": 459649,
+        "long": 96634,
+        "short": 80779,
+        "net": 15855,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-08-09",
+        "oi": 453540,
+        "long": 100013,
+        "short": 59279,
+        "net": 40734,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-08-16",
+        "oi": 453960,
+        "long": 96765,
+        "short": 60392,
+        "net": 36373,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-08-23",
+        "oi": 457762,
+        "long": 95850,
+        "short": 73739,
+        "net": 22111,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-08-30",
+        "oi": 459165,
+        "long": 91761,
+        "short": 79973,
+        "net": 11788,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-09-06",
+        "oi": 465908,
+        "long": 85842,
+        "short": 92804,
+        "net": -6962,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-09-13",
+        "oi": 463674,
+        "long": 80300,
+        "short": 98637,
+        "net": -18337,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-09-20",
+        "oi": 469395,
+        "long": 78544,
+        "short": 115239,
+        "net": -36695,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-09-27",
+        "oi": 457061,
+        "long": 74171,
+        "short": 117265,
+        "net": -43094,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-10-04",
+        "oi": 437065,
+        "long": 82806,
+        "short": 89681,
+        "net": -6875,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-10-11",
+        "oi": 431395,
+        "long": 78365,
+        "short": 83945,
+        "net": -5580,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-10-18",
+        "oi": 434701,
+        "long": 73344,
+        "short": 99042,
+        "net": -25698,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-10-25",
+        "oi": 456072,
+        "long": 72016,
+        "short": 110804,
+        "net": -38788,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-11-01",
+        "oi": 467276,
+        "long": 78213,
+        "short": 119614,
+        "net": -41401,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-11-08",
+        "oi": 488471,
+        "long": 88059,
+        "short": 104405,
+        "net": -16346,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-11-15",
+        "oi": 495171,
+        "long": 95065,
+        "short": 69608,
+        "net": 25457,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-11-22",
+        "oi": 449542,
+        "long": 92161,
+        "short": 72730,
+        "net": 19431,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-11-29",
+        "oi": 433661,
+        "long": 88032,
+        "short": 73312,
+        "net": 14720,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-12-06",
+        "oi": 422100,
+        "long": 93629,
+        "short": 70142,
+        "net": 23487,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-12-13",
+        "oi": 437040,
+        "long": 103737,
+        "short": 66288,
+        "net": 37449,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-12-20",
+        "oi": 436653,
+        "long": 104813,
+        "short": 65718,
+        "net": 39095,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2022-12-27",
+        "oi": 440040,
+        "long": 106983,
+        "short": 56106,
+        "net": 50877,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-01-03",
+        "oi": 449393,
+        "long": 109140,
+        "short": 54559,
+        "net": 54581,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-01-10",
+        "oi": 481519,
+        "long": 116604,
+        "short": 54795,
+        "net": 61809,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-01-17",
+        "oi": 491818,
+        "long": 124222,
+        "short": 54845,
+        "net": 69377,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-01-24",
+        "oi": 499927,
+        "long": 131501,
+        "short": 51622,
+        "net": 79879,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-01-31",
+        "oi": 471642,
+        "long": 138125,
+        "short": 53678,
+        "net": 84447,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-02-07",
+        "oi": 439755,
+        "long": 115521,
+        "short": 55945,
+        "net": 59576,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-02-14",
+        "oi": 426116,
+        "long": 106106,
+        "short": 64933,
+        "net": 41173,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-02-21",
+        "oi": 422648,
+        "long": 104710,
+        "short": 68004,
+        "net": 36706,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-02-28",
+        "oi": 426890,
+        "long": 99425,
+        "short": 72850,
+        "net": 26575,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-03-07",
+        "oi": 458474,
+        "long": 103439,
+        "short": 89040,
+        "net": 14399,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-03-14",
+        "oi": 459064,
+        "long": 118560,
+        "short": 58839,
+        "net": 59721,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-03-21",
+        "oi": 469874,
+        "long": 125090,
+        "short": 43861,
+        "net": 81229,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-03-28",
+        "oi": 478611,
+        "long": 130530,
+        "short": 31370,
+        "net": 99160,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-04-04",
+        "oi": 476592,
+        "long": 142348,
+        "short": 32217,
+        "net": 110131,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-04-11",
+        "oi": 476567,
+        "long": 135015,
+        "short": 30409,
+        "net": 104606,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-04-18",
+        "oi": 482254,
+        "long": 137170,
+        "short": 34474,
+        "net": 102696,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-04-25",
+        "oi": 473209,
+        "long": 135979,
+        "short": 33176,
+        "net": 102803,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-05-02",
+        "oi": 493804,
+        "long": 143191,
+        "short": 29401,
+        "net": 113790,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-05-09",
+        "oi": 518951,
+        "long": 143463,
+        "short": 32477,
+        "net": 110986,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-05-16",
+        "oi": 521832,
+        "long": 139786,
+        "short": 35803,
+        "net": 103983,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-05-23",
+        "oi": 479080,
+        "long": 128550,
+        "short": 35411,
+        "net": 93139,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-05-30",
+        "oi": 449515,
+        "long": 122904,
+        "short": 36201,
+        "net": 86703,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-06-06",
+        "oi": 436301,
+        "long": 120985,
+        "short": 27557,
+        "net": 93428,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-06-13",
+        "oi": 432898,
+        "long": 110512,
+        "short": 35869,
+        "net": 74643,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-06-20",
+        "oi": 438037,
+        "long": 110314,
+        "short": 34275,
+        "net": 76039,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-06-27",
+        "oi": 431861,
+        "long": 108209,
+        "short": 38534,
+        "net": 69675,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-07-03",
+        "oi": 448063,
+        "long": 123017,
+        "short": 39869,
+        "net": 83148,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-07-11",
+        "oi": 483170,
+        "long": 124394,
+        "short": 41951,
+        "net": 82443,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-07-18",
+        "oi": 482104,
+        "long": 147644,
+        "short": 32326,
+        "net": 115318,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-07-25",
+        "oi": 476176,
+        "long": 132603,
+        "short": 37316,
+        "net": 95287,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-08-01",
+        "oi": 439383,
+        "long": 123802,
+        "short": 43793,
+        "net": 80009,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-08-08",
+        "oi": 427759,
+        "long": 114585,
+        "short": 55979,
+        "net": 58606,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-08-15",
+        "oi": 433611,
+        "long": 113146,
+        "short": 83610,
+        "net": 29536,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-08-22",
+        "oi": 430239,
+        "long": 105085,
+        "short": 95976,
+        "net": 9109,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-08-29",
+        "oi": 442806,
+        "long": 120609,
+        "short": 81367,
+        "net": 39242,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-09-05",
+        "oi": 438672,
+        "long": 120222,
+        "short": 69857,
+        "net": 50365,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-09-12",
+        "oi": 441221,
+        "long": 117737,
+        "short": 83166,
+        "net": 34571,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-09-19",
+        "oi": 438078,
+        "long": 121172,
+        "short": 73782,
+        "net": 47390,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-09-26",
+        "oi": 435620,
+        "long": 114668,
+        "short": 91230,
+        "net": 23438,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-10-03",
+        "oi": 431226,
+        "long": 100500,
+        "short": 108061,
+        "net": -7561,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-10-10",
+        "oi": 436499,
+        "long": 93934,
+        "short": 120701,
+        "net": -26767,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-10-17",
+        "oi": 439581,
+        "long": 104708,
+        "short": 89605,
+        "net": 15103,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-10-24",
+        "oi": 463476,
+        "long": 122456,
+        "short": 66708,
+        "net": 55748,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-10-31",
+        "oi": 475808,
+        "long": 140111,
+        "short": 65271,
+        "net": 74840,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-11-07",
+        "oi": 484347,
+        "long": 140609,
+        "short": 62374,
+        "net": 78235,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-11-14",
+        "oi": 486634,
+        "long": 132924,
+        "short": 68609,
+        "net": 64315,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-11-21",
+        "oi": 508429,
+        "long": 144381,
+        "short": 65246,
+        "net": 79135,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-11-28",
+        "oi": 505658,
+        "long": 169695,
+        "short": 54802,
+        "net": 114893,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-12-05",
+        "oi": 487469,
+        "long": 159907,
+        "short": 50520,
+        "net": 109387,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-12-12",
+        "oi": 469939,
+        "long": 149634,
+        "short": 54106,
+        "net": 95528,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-12-19",
+        "oi": 481203,
+        "long": 155697,
+        "short": 47421,
+        "net": 108276,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2023-12-26",
+        "oi": 491343,
+        "long": 152801,
+        "short": 46347,
+        "net": 106454,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-01-02",
+        "oi": 500364,
+        "long": 154384,
+        "short": 45235,
+        "net": 109149,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-01-09",
+        "oi": 489849,
+        "long": 134333,
+        "short": 45874,
+        "net": 88459,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-01-16",
+        "oi": 489334,
+        "long": 130931,
+        "short": 47702,
+        "net": 83229,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-01-23",
+        "oi": 465872,
+        "long": 111298,
+        "short": 50265,
+        "net": 61033,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-01-30",
+        "oi": 430328,
+        "long": 108093,
+        "short": 52069,
+        "net": 56024,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-02-06",
+        "oi": 419121,
+        "long": 114316,
+        "short": 46247,
+        "net": 68069,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-02-13",
+        "oi": 420812,
+        "long": 100642,
+        "short": 66466,
+        "net": 34176,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-02-20",
+        "oi": 407063,
+        "long": 98840,
+        "short": 48917,
+        "net": 49923,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-02-27",
+        "oi": 411195,
+        "long": 103885,
+        "short": 47732,
+        "net": 56153,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-03-05",
+        "oi": 471616,
+        "long": 145106,
+        "short": 35343,
+        "net": 109763,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-03-12",
+        "oi": 516057,
+        "long": 173994,
+        "short": 32911,
+        "net": 141083,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-03-19",
+        "oi": 535047,
+        "long": 172588,
+        "short": 29692,
+        "net": 142896,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-03-26",
+        "oi": 503642,
+        "long": 163006,
+        "short": 27211,
+        "net": 135795,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-04-02",
+        "oi": 500045,
+        "long": 173073,
+        "short": 25993,
+        "net": 147080,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-04-09",
+        "oi": 505214,
+        "long": 174617,
+        "short": 32885,
+        "net": 141732,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-04-16",
+        "oi": 517193,
+        "long": 169910,
+        "short": 35174,
+        "net": 134736,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-04-23",
+        "oi": 516249,
+        "long": 176400,
+        "short": 34261,
+        "net": 142139,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-04-30",
+        "oi": 519791,
+        "long": 171853,
+        "short": 36826,
+        "net": 135027,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-05-07",
+        "oi": 529835,
+        "long": 164780,
+        "short": 38681,
+        "net": 126099,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-05-14",
+        "oi": 522952,
+        "long": 171868,
+        "short": 41433,
+        "net": 130435,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-05-21",
+        "oi": 530591,
+        "long": 190605,
+        "short": 42082,
+        "net": 148523,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-05-28",
+        "oi": 485430,
+        "long": 174444,
+        "short": 25616,
+        "net": 148828,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-06-04",
+        "oi": 447488,
+        "long": 172560,
+        "short": 20261,
+        "net": 152299,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-06-11",
+        "oi": 436857,
+        "long": 168424,
+        "short": 15459,
+        "net": 152965,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-06-18",
+        "oi": 444345,
+        "long": 177639,
+        "short": 17018,
+        "net": 160621,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-06-25",
+        "oi": 452190,
+        "long": 174756,
+        "short": 16554,
+        "net": 158202,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-07-02",
+        "oi": 454730,
+        "long": 167688,
+        "short": 16873,
+        "net": 150815,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-07-09",
+        "oi": 516324,
+        "long": 181982,
+        "short": 24515,
+        "net": 157467,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-07-16",
+        "oi": 579862,
+        "long": 216502,
+        "short": 31970,
+        "net": 184532,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-07-23",
+        "oi": 572306,
+        "long": 197802,
+        "short": 34942,
+        "net": 162860,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-07-30",
+        "oi": 510914,
+        "long": 185586,
+        "short": 33222,
+        "net": 152364,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-08-06",
+        "oi": 480645,
+        "long": 180303,
+        "short": 29517,
+        "net": 150786,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-08-13",
+        "oi": 505872,
+        "long": 203844,
+        "short": 25929,
+        "net": 177915,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-08-20",
+        "oi": 532867,
+        "long": 222142,
+        "short": 28837,
+        "net": 193305,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-08-27",
+        "oi": 521759,
+        "long": 217976,
+        "short": 17685,
+        "net": 200291,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-09-03",
+        "oi": 511136,
+        "long": 212086,
+        "short": 19996,
+        "net": 192090,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-09-10",
+        "oi": 511501,
+        "long": 213645,
+        "short": 23190,
+        "net": 190455,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-09-17",
+        "oi": 537627,
+        "long": 241844,
+        "short": 25489,
+        "net": 216355,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-09-24",
+        "oi": 564640,
+        "long": 256435,
+        "short": 37406,
+        "net": 219029,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-10-01",
+        "oi": 533107,
+        "long": 247867,
+        "short": 33405,
+        "net": 214462,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-10-08",
+        "oi": 520316,
+        "long": 227596,
+        "short": 33537,
+        "net": 194059,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-10-15",
+        "oi": 541232,
+        "long": 233871,
+        "short": 34450,
+        "net": 199421,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-10-22",
+        "oi": 573760,
+        "long": 242427,
+        "short": 37267,
+        "net": 205160,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-10-29",
+        "oi": 579468,
+        "long": 234856,
+        "short": 39683,
+        "net": 195173,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-11-05",
+        "oi": 558034,
+        "long": 219687,
+        "short": 36684,
+        "net": 183003,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-11-12",
+        "oi": 535981,
+        "long": 203661,
+        "short": 38365,
+        "net": 165296,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-11-19",
+        "oi": 502952,
+        "long": 193355,
+        "short": 38181,
+        "net": 155174,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-11-26",
+        "oi": 472660,
+        "long": 203596,
+        "short": 24306,
+        "net": 179290,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-12-03",
+        "oi": 462040,
+        "long": 203580,
+        "short": 22845,
+        "net": 180735,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-12-10",
+        "oi": 483346,
+        "long": 218482,
+        "short": 22404,
+        "net": 196078,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-12-17",
+        "oi": 466571,
+        "long": 201880,
+        "short": 18378,
+        "net": 183502,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-12-24",
+        "oi": 454646,
+        "long": 186099,
+        "short": 20602,
+        "net": 165497,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2024-12-31",
+        "oi": 458584,
+        "long": 182128,
+        "short": 15959,
+        "net": 166169,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-01-07",
+        "oi": 477043,
+        "long": 191873,
+        "short": 14232,
+        "net": 177641,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-01-14",
+        "oi": 526467,
+        "long": 206968,
+        "short": 11346,
+        "net": 195622,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-01-21",
+        "oi": 571387,
+        "long": 226964,
+        "short": 11095,
+        "net": 215869,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-01-28",
+        "oi": 577505,
+        "long": 227871,
+        "short": 17331,
+        "net": 210540,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-02-04",
+        "oi": 542004,
+        "long": 240485,
+        "short": 30952,
+        "net": 209533,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-02-11",
+        "oi": 528719,
+        "long": 229071,
+        "short": 34268,
+        "net": 194803,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-02-18",
+        "oi": 522330,
+        "long": 222538,
+        "short": 37209,
+        "net": 185329,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-02-25",
+        "oi": 512179,
+        "long": 212694,
+        "short": 32882,
+        "net": 179812,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-03-04",
+        "oi": 489270,
+        "long": 204965,
+        "short": 38307,
+        "net": 166658,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-03-11",
+        "oi": 511276,
+        "long": 204907,
+        "short": 37331,
+        "net": 167576,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-03-18",
+        "oi": 533566,
+        "long": 220879,
+        "short": 37045,
+        "net": 183834,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-03-25",
+        "oi": 511482,
+        "long": 213505,
+        "short": 38773,
+        "net": 174732,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-04-01",
+        "oi": 498746,
+        "long": 204833,
+        "short": 62834,
+        "net": 141999,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-04-08",
+        "oi": 445468,
+        "long": 175393,
+        "short": 44407,
+        "net": 130986,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-04-15",
+        "oi": 456628,
+        "long": 168400,
+        "short": 43546,
+        "net": 124854,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-04-22",
+        "oi": 465351,
+        "long": 166360,
+        "short": 45458,
+        "net": 120902,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-04-29",
+        "oi": 451868,
+        "long": 150715,
+        "short": 44820,
+        "net": 105895,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-05-06",
+        "oi": 452414,
+        "long": 144383,
+        "short": 42292,
+        "net": 102091,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-05-13",
+        "oi": 440842,
+        "long": 144410,
+        "short": 43183,
+        "net": 101227,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-05-20",
+        "oi": 448000,
+        "long": 149149,
+        "short": 41520,
+        "net": 107629,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-05-27",
+        "oi": 437538,
+        "long": 147502,
+        "short": 36686,
+        "net": 110816,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-06-03",
+        "oi": 415941,
+        "long": 159966,
+        "short": 36384,
+        "net": 123582,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-06-10",
+        "oi": 417143,
+        "long": 160680,
+        "short": 36589,
+        "net": 124091,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-06-17",
+        "oi": 441214,
+        "long": 167646,
+        "short": 37135,
+        "net": 130511,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-06-24",
+        "oi": 434958,
+        "long": 163829,
+        "short": 38701,
+        "net": 125128,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-07-01",
+        "oi": 437662,
+        "long": 165086,
+        "short": 34726,
+        "net": 130360,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-07-08",
+        "oi": 443144,
+        "long": 164685,
+        "short": 35743,
+        "net": 128942,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-07-15",
+        "oi": 448531,
+        "long": 172657,
+        "short": 35930,
+        "net": 136727,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-07-22",
+        "oi": 489423,
+        "long": 194753,
+        "short": 34819,
+        "net": 159934,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-07-29",
+        "oi": 445259,
+        "long": 170918,
+        "short": 36662,
+        "net": 134256,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-08-05",
+        "oi": 449647,
+        "long": 186304,
+        "short": 32317,
+        "net": 153987,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-08-12",
+        "oi": 446152,
+        "long": 182337,
+        "short": 34050,
+        "net": 148287,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-08-19",
+        "oi": 438541,
+        "long": 173388,
+        "short": 36003,
+        "net": 137385,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-08-26",
+        "oi": 443760,
+        "long": 175494,
+        "short": 33577,
+        "net": 141917,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-09-02",
+        "oi": 492908,
+        "long": 196127,
+        "short": 34625,
+        "net": 161502,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-09-09",
+        "oi": 509625,
+        "long": 198907,
+        "short": 35388,
+        "net": 163519,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-09-16",
+        "oi": 516221,
+        "long": 195347,
+        "short": 36376,
+        "net": 158971,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-09-23",
+        "oi": 528789,
+        "long": 198826,
+        "short": 38277,
+        "net": 160549,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-09-30",
+        "oi": 493748,
+        "long": 184199,
+        "short": 38972,
+        "net": 145227,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-10-07",
+        "oi": 485559,
+        "long": 170587,
+        "short": 40828,
+        "net": 129759,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-10-14",
+        "oi": 485788,
+        "long": 152187,
+        "short": 43877,
+        "net": 108310,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-10-21",
+        "oi": 472421,
+        "long": 135503,
+        "short": 43276,
+        "net": 92227,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-10-28",
+        "oi": 457122,
+        "long": 138605,
+        "short": 34446,
+        "net": 104159,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-11-04",
+        "oi": 450399,
+        "long": 130688,
+        "short": 30143,
+        "net": 100545,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-11-10",
+        "oi": 459997,
+        "long": 134155,
+        "short": 30068,
+        "net": 104087,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-11-18",
+        "oi": 471953,
+        "long": 130222,
+        "short": 32017,
+        "net": 98205,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-11-25",
+        "oi": 432946,
+        "long": 136979,
+        "short": 27670,
+        "net": 109309,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-12-02",
+        "oi": 418490,
+        "long": 140143,
+        "short": 19819,
+        "net": 120324,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-12-09",
+        "oi": 432569,
+        "long": 143383,
+        "short": 19835,
+        "net": 123548,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-12-16",
+        "oi": 471093,
+        "long": 152873,
+        "short": 20277,
+        "net": 132596,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-12-23",
+        "oi": 492103,
+        "long": 160581,
+        "short": 24311,
+        "net": 136270,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2025-12-30",
+        "oi": 481866,
+        "long": 148642,
+        "short": 22602,
+        "net": 126040,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2026-01-06",
+        "oi": 488116,
+        "long": 146445,
+        "short": 23232,
+        "net": 123213,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2026-01-13",
+        "oi": 527455,
+        "long": 158825,
+        "short": 24080,
+        "net": 134745,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2026-01-20",
+        "oi": 528004,
+        "long": 163668,
+        "short": 26224,
+        "net": 137444,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2026-01-27",
+        "oi": 488463,
+        "long": 143321,
+        "short": 25162,
+        "net": 118159,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2026-02-03",
+        "oi": 409694,
+        "long": 118936,
+        "short": 26864,
+        "net": 92072,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2026-02-10",
+        "oi": 404391,
+        "long": 119232,
+        "short": 27210,
+        "net": 92022,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2026-02-17",
+        "oi": 407078,
+        "long": 123011,
+        "short": 27118,
+        "net": 95893,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2026-02-24",
+        "oi": 420182,
+        "long": 121233,
+        "short": 25259,
+        "net": 95974,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2026-03-03",
+        "oi": 409789,
+        "long": 123456,
+        "short": 25539,
+        "net": 97917,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2026-03-10",
+        "oi": 413956,
+        "long": 125077,
+        "short": 26678,
+        "net": 98399,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2026-03-17",
+        "oi": 411388,
+        "long": 130147,
+        "short": 28104,
+        "net": 102043,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2026-03-24",
+        "oi": 403925,
+        "long": 119562,
+        "short": 27941,
+        "net": 91621,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2026-03-31",
+        "oi": 361409,
+        "long": 120092,
+        "short": 27278,
+        "net": 92814,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2026-04-07",
+        "oi": 354877,
+        "long": 120726,
+        "short": 30694,
+        "net": 90032,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2026-04-14",
+        "oi": 362274,
+        "long": 125422,
+        "short": 30281,
+        "net": 95141,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2026-04-21",
+        "oi": 365842,
+        "long": 123681,
+        "short": 30705,
+        "net": 92976,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2026-04-28",
+        "oi": 369530,
+        "long": 122257,
+        "short": 32505,
+        "net": 89752,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2026-05-05",
+        "oi": 367932,
+        "long": 123353,
+        "short": 29099,
+        "net": 94254,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2026-05-12",
+        "oi": 376496,
+        "long": 127242,
+        "short": 29227,
+        "net": 98015,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2026-05-19",
+        "oi": 379325,
+        "long": 122894,
+        "short": 29354,
+        "net": 93540,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2026-05-26",
+        "oi": 353489,
+        "long": 124277,
+        "short": 26831,
+        "net": 97446,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2026-06-02",
+        "oi": 326052,
+        "long": 129367,
+        "short": 17188,
+        "net": 112179,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2026-06-09",
+        "oi": 332709,
+        "long": 126280,
+        "short": 20417,
+        "net": 105863,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2026-06-16",
+        "oi": 339330,
+        "long": 128043,
+        "short": 14322,
+        "net": 113721,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2026-06-23",
+        "oi": 352167,
+        "long": 131102,
+        "short": 15707,
+        "net": 115395,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2026-06-30",
+        "oi": 369541,
+        "long": 134577,
+        "short": 14486,
+        "net": 120091,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2026-07-07",
+        "oi": 371776,
+        "long": 134941,
+        "short": 18780,
+        "net": 116161,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2026-07-14",
+        "oi": 383689,
+        "long": 136905,
+        "short": 16126,
+        "net": 120779,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2026-07-21",
+        "oi": 383368,
+        "long": 141487,
+        "short": 16656,
+        "net": 124831,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2026-07-28",
+        "oi": 384603,
+        "long": 135093,
+        "short": 15298,
+        "net": 119795,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2026-08-04",
+        "oi": 371551,
+        "long": 139809,
+        "short": 9043,
+        "net": 130766,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2026-08-11",
+        "oi": 400309,
+        "long": 148634,
+        "short": 10972,
+        "net": 137662,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2026-08-18",
+        "oi": 406260,
+        "long": 154595,
+        "short": 12947,
+        "net": 141648,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2026-08-25",
+        "oi": 427957,
+        "long": 159819,
+        "short": 15072,
+        "net": 144747,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2026-09-01",
+        "oi": 415196,
+        "long": 149721,
+        "short": 12950,
+        "net": 136771,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2026-09-08",
+        "oi": 411227,
+        "long": 145804,
+        "short": 10832,
+        "net": 134972,
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
+      },
+      {
+        "date": "2026-09-15",
+        "oi": 409899,
+        "long": 142394,
+        "short": 9278,
+        "net": 133116,
+        "weekly_close_date": "2026-09-18",
+        "weekly_close": 4424.9,
+        "price_match": "friday"
+      },
+      {
+        "date": "2026-09-22",
+        "oi": 412800,
+        "long": 135699,
+        "short": 8310,
+        "net": 127389,
+        "weekly_close_date": "2026-09-25",
+        "weekly_close": 4321.2,
+        "price_match": "friday"
+      },
+      {
+        "date": "2026-09-29",
+        "oi": 406456,
+        "long": 131711,
+        "short": 11393,
+        "net": 120318,
+        "weekly_close_date": "2026-10-02",
+        "weekly_close": 4162.3,
+        "price_match": "friday"
+      },
+      {
+        "date": "2026-10-06",
+        "oi": 396109,
+        "long": 127101,
+        "short": 16114,
+        "net": 110987,
+        "weekly_close_date": "2026-10-09",
+        "weekly_close": 4216.3,
+        "price_match": "friday"
+      },
+      {
+        "date": "2026-10-13",
+        "oi": 396345,
+        "long": 124747,
+        "short": 17658,
+        "net": 107089,
+        "weekly_close_date": "2026-10-16",
+        "weekly_close": 4181.1,
+        "price_match": "friday"
+      },
+      {
+        "date": "2026-10-20",
+        "oi": 402279,
+        "long": 120970,
+        "short": 16764,
+        "net": 104206,
+        "weekly_close_date": "2026-10-23",
+        "weekly_close": 4007.9,
+        "price_match": "friday"
+      },
+      {
+        "date": "2026-10-27",
+        "oi": 396810,
+        "long": 122508,
+        "short": 16946,
+        "net": 105562,
+        "weekly_close_date": "2026-10-30",
+        "weekly_close": 3898.9,
+        "price_match": "friday"
+      },
+      {
+        "date": "2026-11-03",
+        "oi": 399169,
+        "long": 122283,
+        "short": 18669,
+        "net": 103614,
+        "weekly_close_date": "2026-11-06",
+        "weekly_close": 4074.9,
+        "price_match": "friday"
+      },
+      {
+        "date": "2026-11-10",
+        "oi": 404725,
+        "long": 127406,
+        "short": 15065,
+        "net": 112341,
+        "weekly_close_date": "2026-11-13",
+        "weekly_close": 3886.3,
+        "price_match": "friday"
+      },
+      {
+        "date": "2026-11-17",
+        "oi": 407834,
+        "long": 121994,
+        "short": 19052,
+        "net": 102942,
+        "weekly_close_date": "2026-11-20",
+        "weekly_close": 3515.4,
+        "price_match": "friday"
+      },
+      {
+        "date": "2026-11-24",
+        "oi": 373563,
+        "long": 122882,
+        "short": 21471,
+        "net": 101411,
+        "weekly_close_date": "2026-11-27",
+        "weekly_close": 3639.6,
+        "price_match": "friday"
+      },
+      {
+        "date": "2026-12-01",
+        "oi": 349733,
+        "long": 120824,
+        "short": 28530,
+        "net": 92294,
+        "weekly_close_date": "2026-12-04",
+        "weekly_close": 3783.3,
+        "price_match": "friday"
+      },
+      {
+        "date": "2026-12-08",
+        "oi": 352525,
+        "long": 124338,
+        "short": 25487,
+        "net": 98851,
+        "weekly_close_date": "2026-12-11",
+        "weekly_close": 3743.7,
+        "price_match": "friday"
+      }
+    ],
+    "audit": {
+      "checked_weeks": 262,
+      "matched_closes": 13,
+      "errors": [],
+      "warnings": [
+        "Price coverage is limited to available reference history."
+      ]
+    }
+  },
+  "generated_at": "2026-12-12T14:03:47.708762+00:00"
+}
