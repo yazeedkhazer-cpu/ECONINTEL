@@ -1,14 +1,41 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gold Daily Price × OI</title><style>
-:root{color-scheme:dark;font-family:Tahoma,Arial,sans-serif}body{background:#0b1424;color:#e8efff;margin:0;padding:28px}main{max-width:1100px;margin:auto}h1{font-size:25px}p{line-height:1.8;color:#b7c6dc}.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}button,a.btn{background:#eeb82b;color:#151b29;padding:12px 18px;border:0;border-radius:9px;font-weight:bold;cursor:pointer;text-decoration:none}a.btn{background:#233651;color:white}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px;margin:22px 0}.card{background:#18263b;border:1px solid #2a3b54;border-radius:12px;padding:16px}.card strong{display:block;font-size:25px;margin-top:9px}.muted{color:#b7c6dc;font-size:13px}.tablewrap{overflow:auto;border-radius:12px;border:1px solid #2a3b54}table{width:100%;border-collapse:collapse;background:#142238;min-width:1100px}th,td{padding:13px;text-align:center;border-bottom:1px solid #2b3b51}th{background:#21324b}tr:hover{background:#203149}.up{color:#62dfac}.down{color:#ff8c8c}.note{padding:15px;border:1px solid #35465e;border-radius:10px;margin:15px 0;background:#18263b}#status{min-height:24px}select{background:#243651;color:white;border:1px solid #50647f;padding:10px;border-radius:7px}small{line-height:1.8;display:block;color:#b7c6dc;margin-top:14px}</style><link rel="stylesheet" href="../assets/language.css"><script src="../assets/language.js?v=20261212-all3" defer></script></head><body><main><p><a href="../index.html">← ECONINTEL</a></p>
-<div class="bar"><a class="btn" href="index.html">← الموقع الرئيسي</a><h1>تحليل سعر الذهب × Open Interest اليومي</h1></div>
-<p>سعر مرجعي لعقود الذهب المستمرة GC=F من Yahoo Finance، مقابل إجمالي OI لعقود GC بجميع أشهر الاستحقاق من CME. المقارنة وصفية وليست قياسًا يوميًا لمراكز Managed Money.</p>
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1120"><title>Gold Daily Price × OI | ECONINTEL</title>
+<link rel="stylesheet" href="../assets/styles.css?v=1.9"><link rel="stylesheet" href="../assets/language.css"><link rel="stylesheet" href="../assets/cot.css?v=20261212-design1">
+<script src="../assets/language.js?v=20261212-all3" defer></script><script src="../assets/cot-shell.js?v=20261212-design1" defer></script></head>
+<body class="cot-module"><div class="app-shell"><aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark"><span class="brand-pulse">⌁</span></div><div><strong>ECON<span>INTEL</span></strong><small>US ECONOMIC RESEARCH</small></div></div>
+      <div class="side-section-label">مساحة العمل <span>WORKSPACE</span></div>
+      <nav class="side-nav" aria-label="التنقل الرئيسي">
+        <a class="nav-link" href="../index.html#overview"><span class="nav-icon">◫</span><span>نظرة عامة</span><span class="nav-arrow">‹</span></a>
+        <a class="nav-link" href="../index.html#labor"><span class="nav-icon">▤</span><span>سوق العمل</span><span  class="nav-count">32</span></a>
+        <a class="nav-link" href="../index.html#laborhealth"><span class="nav-icon">◈</span><span>تقييم تماسك سوق العمل</span><span class="nav-mini">6 محاور</span></a>
+        <a class="nav-link" href="../index.html#weights"><span class="nav-icon">◉</span><span>دليل مؤشرات سوق العمل</span><span class="nav-mini">32 / 100%</span></a>
+        <a class="nav-link" href="../index.html#laboralerts"><span class="nav-icon">◷</span><span>سجل تنبيهات سوق العمل</span><span class="nav-mini">رسمي</span></a>
+        <a class="nav-link" href="../inflation.html" style="text-decoration:none"><span class="nav-icon">◈</span><span>التضخم</span><span class="nav-mini">متاح الآن</span></a>
+        <a class="nav-link" href="../index.html#fed"><span class="nav-icon">⬡</span><span>الاحتياطي الفيدرالي</span><span class="nav-mini">قريبًا</span></a>
+      </nav>
+      <div class="side-section-label">البحث والتحليل <span>RESEARCH</span></div>
+      <nav class="side-nav" aria-label="إدارة البحث">
+        <a class="nav-link active" aria-current="page" href="index.html"><span class="nav-icon">◈</span><span>تحليل تموضع الذهب COT</span><span class="nav-mini">CFTC</span></a>
+        <a class="nav-link" href="../index.html#archive"><span class="nav-icon">▦</span><span>أرشيف المقارنات</span></a>
+        <a class="nav-link" href="../index.html#data"><span class="nav-icon">⇅</span><span>إدارة البيانات</span></a>
+        <a class="nav-link" href="../index.html#methodology"><span class="nav-icon">◎</span><span>المنهجية والمصادر</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-brief"><span class="side-brief-spark">✦</span><div><b>منصة قابلة للتوسع</b><p>سوق العمل هو أول وحدة. التضخم والنمو والسندات لاحقًا.</p></div></div>
+        <div class="sidebar-version"><span class="status-dot"></span> النسخة البحثية 1.9 <span>AUTO SYNC READY</span></div>
+      </div>
+    </aside>
+<main class="main"><header class="topbar"><div class="topbar-title"><button class="mobile-menu icon-button" id="mobileMenu" aria-label="فتح القائمة">☰</button><div class="breadcrumb">ECONINTEL <span>/</span> <b>المراقبة اليومية</b></div></div><div class="topbar-tools"><span class="time-label" id="cotToday"></span><span class="vertical-separator"></span><span class="data-status"><span class="status-dot"></span> CFTC · CME</span><a class="icon-button" href="../index.html#data" title="إدارة البيانات" aria-label="إدارة البيانات">⚙</a></div></header>
+<div class="content cot-content" id="content"><div class="page-head"><div><div class="eyebrow">GOLD POSITIONING · RESEARCH MODULE</div><h1>تحليل سعر الذهب × Open Interest اليومي</h1><p>سعر مرجعي لعقود الذهب المستمرة GC=F من Yahoo Finance، مقابل إجمالي OI لعقود GC بجميع أشهر الاستحقاق من CME. المقارنة وصفية وليست قياسًا يوميًا لمراكز Managed Money.</p></div><div class="head-actions"><span class="tiny-badge"><span class="status-dot"></span> CFTC · GOLD 088691</span></div></div><nav class="cot-tabs" aria-label="Gold COT"><a href="index.html"><i>◈</i>تحليل تموضع الذهب COT</a><a href="weekly_review.html"><i>▦</i>مراجعة الذهب الأسبوعية</a><a href="daily_analysis.html" aria-current="page"><i>◷</i>المراقبة اليومية</a></nav>
 <div class="bar"><button id="refresh">تحديث بيانات CME والأسعار</button><label>آخر <select id="window"><option value="5">5 جلسات مسجلة</option><option value="10" selected>10 جلسات مسجلة</option><option value="30">30 جلسة مسجلة</option><option value="9999">كل الأيام المسجلة</option></select></label></div>
 <p id="status" role="status"></p>
 <div class="cards"><div class="card">أيام السعر ↓ و OI ↑<strong id="downup">—</strong></div><div class="card">أيام السعر ↓ و OI ↓<strong id="downdown">—</strong></div><div class="card">أيام السعر ↑ و OI ↑<strong id="upup">—</strong></div><div class="card">أيام السعر ↑ و OI ↓<strong id="updown">—</strong></div></div>
 <div class="note" id="mismatchNote">تنبيه الفروقات سيظهر هنا بعد تحميل البيانات.</div><div class="note" id="coverage">بانتظار البيانات...</div>
 <div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>إغلاق GC=F المرجعي</th><th>Δ السعر</th><th>Δ السعر %</th><th>إجمالي OI</th><th>Δ OI حسب CME</th><th>Δ OI من القيم المحفوظة</th><th>الفرق بينهما</th><th>Δ OI %</th><th>القراءة الوصفية</th></tr></thead><tbody id="rows"><tr><td colspan="10">جار التحميل...</td></tr></tbody></table></div>
 <small>مهم: OI من CME إجمالي جميع أشهر استحقاق GC؛ أما GC=F فهو سعر مرجعي لعقد مستمر قد ينتقل بين الاستحقاقات. تغيّر السعر قد يتأثر بترحيل العقود، وتغيّر OI لا يحدد هوية المشترين أو البائعين. عمود الفرق = تغير CME المنشور − (OI الحالي − OI السابق المحفوظ). المقارنة بين يومين محفوظين غير متتاليين قد تعطي اختلافًا طبيعيًا. الأيام التي لا يتوفر لها سعر مطابق أو تغير OI يومي موثق تُعرض دون استنتاج.</small>
-</main><script>
+</div>
+<footer class="footer"><span>ECONINTEL © 2026 — أبحاث اقتصادية مبنية على البيانات</span><span>CFTC · CME · Yahoo Finance</span></footer></main></div><div id="mobileScrim" class="mobile-scrim"></div><script>
 let all=[];const $=id=>document.getElementById(id);const fmt=(x,d=0)=>x==null?'—':Number(x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});const signed=(x,d=0)=>x==null?'—':(x>0?'+':'')+fmt(x,d);const cls=x=>x>0?'up':x<0?'down':'';
 const labels={price_down__oi_up:'هبوط السعر + توسع OI',price_down__oi_down:'هبوط السعر + انكماش OI',price_up__oi_up:'صعود السعر + توسع OI',price_up__oi_down:'صعود السعر + انكماش OI',insufficient_or_flat:'بيانات غير كافية / دون تغير'};
 function render(){const rows=all.slice(-Number($('window').value)).reverse();for(const [id,key] of [['downup','price_down__oi_up'],['downdown','price_down__oi_down'],['upup','price_up__oi_up'],['updown','price_up__oi_down']])$(id).textContent=rows.filter(r=>r.category===key).length;
