@@ -3,8 +3,15 @@ on:
   schedule:
     - cron: '20 21 * * 1-6'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'cot/export.py'
+      - 'cot/server.py'
+      - '.github/workflows/update-gold-cot.yml'
 permissions:
   contents: write
+  pages: write
 concurrency:
   group: gold-cot-snapshot
   cancel-in-progress: false
@@ -26,4 +33,5 @@ jobs:
             git commit -m 'Refresh official COT and available gold reference snapshots'
             git pull --rebase
             git push
+            GH_TOKEN='${{ github.token }}' gh api --method POST repos/${{ github.repository }}/pages/builds || echo 'Pages rebuild request unavailable; verify published snapshot separately.'
           fi
