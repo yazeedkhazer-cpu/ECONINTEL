@@ -95,7 +95,7 @@ async function load(){ $('fetch').disabled=true;$('csv').disabled=true;$('status
 function historicalRows(){if(!weeks)return [];let n=Number($('period').value);return weeks.slice(-n)}
 // Positioning-only candidates; price confirmation is separate, never inferred from COT.
 // Manually identified research turning points, keyed by position report date.
-const manualDeltaEvents={'2024-03-05':'DELTA A'};
+const manualDeltaEvents={'2024-03-05':'DELTA A','2026-02-03':'DELTA B'};
 function deltaClass(all,index){return manualDeltaEvents[all[index]?.date]||''}
 function deltaBadge(all,index){const label=deltaClass(all,index);if(!label)return '<span class="muted">—</span>';const color=label==='DELTA A'?'buy':'sell';return '<span class="bt-result '+color+'" style="white-space:nowrap">'+label+'</span>'}
 function render(){if(!weeks)return;let all=weeks,w=all.slice(-5),first=w[0],last=w[4],dL=last.long-first.long,dS=last.short-first.short,dN=net(last)-net(first),dO=last.oi-first.oi;let nSteps=0;for(let i=1;i<5;i++)nSteps+=Math.sign(net(w[i])-net(w[i-1]));
