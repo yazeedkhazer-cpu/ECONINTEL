@@ -122,6 +122,6 @@ function snapshot(){
  const lag=DATA.generatedAt?Date.now()-Date.parse(DATA.generatedAt):Infinity;
  $('warning').hidden=connected>0&&lag<7*864e5;if(!$('warning').hidden)$('warning').textContent='تنبيه: بيانات التضخم غير متصلة بعد أو آخر تحديث تجاوز 7 أيام. لا يُعتمد أي تصنيف دون فحص المصدر.';
  diagnostic();forecast();indicators();unconnected();}
-async function load(){try{const r=await fetch('data/inflation-latest.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();if(j.schemaVersion!==1)throw Error('Invalid version');DATA=j;snapshot();}catch(e){$('warning').hidden=false;$('warning').textContent='لم نتمكن من قراءة ملف البيانات: '+String(e.message);}}
-$('refresh').onclick=load;$('search').oninput=e=>{QUERY=e.target.value;indicators()};load();
+async function load(){const target=$('stats');if(!target)return;try{const r=await fetch('data/inflation-latest.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();if(j.schemaVersion!==1)throw Error('Invalid version');if($('stats')!==target)return;DATA=j;snapshot();}catch(e){if($('stats')!==target)return;$('warning').hidden=false;$('warning').textContent='لم نتمكن من قراءة ملف البيانات: '+String(e.message);}}
+function mount(){if(!$('stats'))return;GROUP='الكل';QUERY='';$('refresh').onclick=load;$('search').oninput=e=>{QUERY=e.target.value;if(DATA)indicators()};load();}window.ECON_INFLATION_MOUNT=mount;mount();
 })();
