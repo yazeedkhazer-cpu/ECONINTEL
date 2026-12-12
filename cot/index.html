@@ -1,0 +1,222 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gold Weekly Bias V8</title><style>
+*{box-sizing:border-box}body{background:#0a1220;color:#edf2fc;font:15px Tahoma,Arial;margin:0;padding:22px}main{max-width:1050px;margin:auto}h1{color:#f5bf35;margin-bottom:5px}h2{font-size:20px}.panel{background:#172337;border:1px solid #32445d;border-radius:15px;padding:20px;margin:17px 0}.muted{color:#aebed5;line-height:1.9;font-size:13px}button{background:#f5bd2b;border:0;border-radius:9px;padding:12px 19px;font-weight:bold;cursor:pointer}button:disabled{opacity:.6}select{background:#0b1729;color:white;border:1px solid #64758b;border-radius:8px;padding:11px;min-width:180px}table{width:100%;border-collapse:collapse;min-width:620px}th,td{padding:12px 9px;border-bottom:1px solid #34465d;text-align:center}th{color:#b9c9e2;font-size:12px}.scroll{overflow-x:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.metric{background:#0d192b;padding:16px;border-radius:11px}.metric b{display:block;font-size:20px;margin-top:9px}.pill{display:inline-block;padding:8px 14px;border-radius:8px;background:#38455b;font-size:24px;font-weight:bold}.buy{color:#6ce4ad}.sell{color:#ff9494}.neutral{color:#ffd27c}#status{white-space:pre-wrap}a{color:#b1d7ff}input{color:#edf2fc} .oi-chart{width:100%;height:240px;background:#0d192b;border-radius:10px} .oi-chart polyline{fill:none;stroke:#f5bd2b;stroke-width:2.5;vector-effect:non-scaling-stroke} .oi-chart line{stroke:#35465c;stroke-width:1} .oi-chart text{fill:#aebed5;font-size:11px} .oi-chart circle{fill:#f5bd2b}ul{line-height:2}
+
+.backtest-inputs{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:15px 0}.backtest-inputs label{display:flex;flex-direction:column;gap:7px;color:#d0dff2}.backtest-inputs input[type=date]{background:#0b1729;border:1px solid #64758b;border-radius:8px;color:#edf2fc;padding:10px 12px;min-width:170px;color-scheme:dark}.backtest-inputs button{height:40px}.backtest-inputs .secondary{background:#263851;color:#edf2fc}.backtest-summary{margin:14px 0}.bt-result{font-weight:bold;direction:ltr}.bt-row-button{background:#263851;color:#e2ebff;padding:7px 11px;font-size:13px;border:1px solid #43577a}.bt-row-button:hover{background:#3a526f}.bt-detail{margin-top:16px;background:#0d192b;padding:16px;border:1px solid #34465d;border-radius:12px}.bt-detail h3{margin-top:0}.bt-detail ul{margin-bottom:0}.bt-scroll{max-height:580px;overflow:auto}.bt-scroll thead{position:sticky;top:0;background:#152238}.bt-info{font-size:13px;line-height:1.9;color:#c0cee2}.bt-note{color:#efc47c}.bt-empty{padding:14px;color:#b2c0d6}
+</style><link rel="stylesheet" href="../assets/language.css"><script src="../assets/language.js" defer></script><main><p><a href="../index.html">← ECONINTEL</a></p><h1>Gold Weekly Bias <small style="font-size:14px">V8 · Institutional Weekly Plan + Historical Replay</small></h1><p class="muted">انحياز أسبوعي استكشافي من تموضع Managed Money عبر أربع فترات أسبوعية. هيكل السعر تأكيد مستقل ولا يغيّر الانحياز. لا توجد نسبة تغير سعر ضمن المعادلة.</p>
+<section class="panel"><h2>1. COT — سجل التموضع التاريخي — حتى 5 سنوات</h2><button id="fetch" onclick="load()">جلب آخر 5 سنوات من CFTC</button><label style="margin-right:15px">عرض <select id="period" onchange="render()"><option value="13">آخر 13 أسبوع</option><option value="26">آخر 26 أسبوع</option><option value="52" selected>آخر 52 أسبوع</option><option value="104">آخر سنتين</option><option value="156">آخر 3 سنوات</option><option value="260">آخر 5 سنوات</option></select></label><button id="csv" onclick="downloadCsv()" disabled>تصدير CSV</button><p id="status" class="muted">لم يتم جلب البيانات بعد.</p><div class="scroll"><table><thead><tr><th>تاريخ التقرير (الثلاثاء)</th><th>تاريخ نشر التقرير الفعلي (الجمعة)</th><th>Long</th><th>Short</th><th>Net</th><th>Open Interest</th><th>تغير Long</th><th>تغير Short</th><th>تغير Net</th><th>تغير OI</th></tr></thead><tbody id="rows"><tr><td colspan="10">بانتظار البيانات</td></tr></tbody></table></div><p class="muted">التاريخ الرئيسي هو تاريخ النشر؛ تاريخ المراكز يعكس يوم الرصد. ≈ موعد تقديري غير موثّق، و† موعد منشور بالجدول الرسمي قابل للتغيير. أما التاريخ دون رمز فهو موثّق بإعلان خاص. تقارير حتى 5 سنوات، مع تقرير إضافي لحساب تغير أقدم أسبوع معروض. COT Futures Only، عقد GOLD برمز 088691. المصدر <a target="_blank" href="https://publicreporting.cftc.gov/resource/72hh-3qpy.json">CFTC</a>.</p></section>
+<section class="panel"><h2>2. هيكل السعر — تأكيد منفصل</h2><label for="structure">تقييم هيكل الذهب اليومي / الأسبوعي: </label><select id="structure" onchange="render()"><option value="unknown">غير محدد</option><option value="up">صاعد</option><option value="down">هابط</option><option value="sideways">عرضي</option></select><p class="muted">لا يدخل هذا الاختيار في حساب BUY / SELL / NEUTRAL. يُعرض فقط كعامل تأكيد أو تعارض. تحليل حركة السعر مع OI اليومي يحتاج بيانات CME مستقلة ولم يُربط بعد.</p></section>
+<section class="panel"><h2>3. خطة الانحياز الأسبوعي</h2><div id="bias" class="pill neutral">AWAITING DATA</div><p id="plan">اجلب بيانات COT أولًا.</p><div class="grid" id="metrics"></div><h3>الأسباب والتفسير</h3><ul id="reasons"></ul><p id="confirmation" class="muted"></p><p class="muted">هذا تصنيف قواعد أولية غير مُختبر تاريخيًا؛ ليس توصية تداول أو تقديرًا لاحتمال الربح. تقرير COT يعكس مراكز الثلاثاء ويصدر عادة يوم الجمعة الساعة 15:30 بتوقيت نيويورك؛ لا تُستخدم بيانات التقرير قبل صدوره. الانحياز ليس رصدًا لحظيًا للمؤسسات.</p></section>
+<section class="panel" id="backtestPanel"><h2>3 أ. باك تيست تاريخي — التحليل الأسبوعي والتراكمي معًا</h2>
+<p class="muted">اختَر تاريخ البداية والنهاية بحسب <b>تاريخ صدور التقرير</b>، وليس تاريخ مراكز الثلاثاء. لكل تقرير سنعرض <b>نتيجتين مستقلتين جنبًا إلى جنب</b>: <b>انحياز الأسبوع</b> مقارنةً بالأسبوع السابق مباشرةً، و<b>خطة آخر 4 أسابيع</b> بنفس معادلة الموقع الأصلية (التغير الصافي واتساق الاتجاه). لا نستخدم أي تقرير أحدث من تاريخ الأسبوع المحلَّل. خطة الانحياز المباشرة في القسم 3 بقيت كما هي.</p>
+<div class="backtest-inputs"><label>من تاريخ <input id="btStart" type="date"></label><label>إلى تاريخ <input id="btEnd" type="date"></label><button id="btRun" onclick="runBacktest()">تحليل الفترة</button><button id="btCsv" class="secondary" onclick="exportBacktest()" disabled>تصدير النتائج CSV</button></div>
+<p id="btStatus" class="bt-info">اجلب بيانات COT بالأعلى ثم اختر الفترة.</p>
+<div id="btSummary" class="grid backtest-summary"></div>
+<div id="btTableWrap" class="scroll bt-scroll" style="display:none"><table><thead><tr><th>تاريخ التقرير (الثلاثاء)</th><th>تاريخ نشر التقرير الفعلي (الجمعة)</th><th>انحياز الأسبوع الواحد</th><th>انحياز آخر 4 أسابيع</th><th>اتساق آخر 4</th><th>سبب الانحياز الأسبوعي</th><th>تقرير سابق (تاريخ النشر)</th><th>تغير الشراء / أسبوع</th><th>تغير البيع / أسبوع</th><th>تغير الصافي / أسبوع</th><th>تغير العقود المفتوحة / أسبوع</th><th>تفاصيل</th></tr></thead><tbody id="btRows"></tbody></table></div>
+<div id="btDetail" class="bt-detail" style="display:none"></div>
+<p class="bt-info bt-note">مهم: التاريخ الرئيسي هو نشر التقرير، والانحياز لا يكون متاحًا قبل الساعة 15:30 بتوقيت نيويورك يوم نشره. نستخدم تواريخ التأخير الموثقة لعامي 2025 و2023، وجدول CFTC الرسمي لعام 2026 († وهو مجدول وقد يتغير). أما ≈ فيشير لموعد الجمعة المعتاد غير الموثق فرديًا. لا تعتمد † أو ≈ لتوقيت دخول تاريخي دقيق دون تحقق إضافي. لا تُحتسب عوائد تداول هنا. <a href="https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm" target="_blank" rel="noopener">جدول النشر الرسمي</a> · <a href="https://www.cftc.gov/MarketReports/CommitmentsofTraders/HistoricalSpecialAnnouncements/index.htm" target="_blank" rel="noopener">الإعلانات الخاصة</a>.</p>
+</section>
+<section class="panel"><h2>4. Daily Open Interest — Gold GC</h2><p class="muted">إضافة يومية منفصلة عن COT الأسبوعي. حمّل ملف CSV حقيقي يحتوي على تاريخ التداول وإجمالي Open Interest اليومي لعقود GC من مصدر موثوق مثل <a target="_blank" href="https://www.cmegroup.com/market-data/volume-open-interest.html">CME</a>. لا نخلط Volume مع OI، ولا نعرض أرقامًا تقديرية. يفضّل استخدام إجمالي GC عبر جميع أشهر الاستحقاق، وليس عقد شهر واحد.</p><button onclick="fetchAutoOI(true)">تحديث OI من CME</button> <span class="muted">التحديث يتم من اللقطات المنشورة دوريًا؛ زر التحديث يعيد قراءة آخر لقطة.</span><p></p><label>ملف CSV: <input type="file" id="oiFile" accept=".csv,text/csv" onchange="importOI(event)"></label> <button onclick="clearOI()">مسح بيانات OI</button><p id="oiStatus" class="muted">لم يتم تحميل بيانات OI يومية. يعمل COT كالمعتاد.</p><div class="grid" id="oiMetrics"></div><p class="muted">اختر فترة داخل البيانات المحمّلة لدراسة التغير التراكمي عند منطقتك:</p><label>من <input id="oiStart" type="date" onchange="renderOI()"></label> <label>إلى <input id="oiEnd" type="date" onchange="renderOI()"></label><svg id="oiChart" class="oi-chart" viewBox="0 0 900 240" preserveAspectRatio="none" role="img" aria-label="رسم Open Interest اليومي"><text x="30" y="120">حمّل CSV لعرض الرسم</text></svg><div class="scroll"><table><thead><tr><th>التاريخ</th><th>OI اليومي</th><th>ΔOI عن يوم التداول السابق</th></tr></thead><tbody id="oiRows"><tr><td colspan="3">بانتظار CSV</td></tr></tbody></table></div><p class="muted">يتم قراءة CSV داخل المتصفح فقط، دون رفعه إلى سيرفر خارجي. الأعمدة المقبولة مثل Date وOpen Interest أو Trade Date وOpen_Interest. اختلاف صيغ ملفات CME قد يتطلب إعادة تسمية عمودين. ΔOI لا يكشف اتجاه مراكز الشراء والبيع.</p></section><section class="panel"><h2>إغلاق الذهب الأسبوعي وتدقيق بيانات COT</h2><p>مراجعة أسبوعية تجمع مراكز CFTC مع إغلاق الذهب المرجعي من Yahoo وتعرض تنبيهات سلامة البيانات.</p><p><a href="weekly_review.html" style="color:#e6bd5a;font-weight:bold">افتح جدول الإغلاق الأسبوعي × COT ←</a></p></section></main>
+<script>
+// COT publication dates, distinct from Tuesday observation dates.
+// Primary sources: CFTC 2026 release schedule and CFTC historical special announcements.
+// If a date lacks an official release reference, show the usual following Friday as
+// ESTIMATED, not a verified historical release date.
+const CFTC_RELEASE_SCHEDULE='https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm';
+const CFTC_SPECIAL_ANNOUNCEMENTS='https://www.cftc.gov/MarketReports/CommitmentsofTraders/HistoricalSpecialAnnouncements/index.htm';
+const RELEASE_OVERRIDES={
+  // 2025 government-shutdown catch-up (CFTC 09 Dec 2025 revised announcement).
+  '2025-09-30':'2025-11-19','2025-10-07':'2025-11-21','2025-10-14':'2025-11-25',
+  '2025-10-21':'2025-12-02','2025-10-28':'2025-12-05','2025-11-04':'2025-12-09',
+  '2025-11-10':'2025-12-10','2025-11-18':'2025-12-12','2025-11-25':'2025-12-15',
+  '2025-12-02':'2025-12-17','2025-12-09':'2025-12-19','2025-12-16':'2025-12-23',
+  '2025-12-23':'2025-12-29',
+  // National day of mourning.
+  '2025-01-07':'2025-01-13',
+  // 2023 ION cyber-incident: sequential publication of backlog.
+  '2023-01-31':'2023-02-24','2023-02-07':'2023-03-03','2023-02-14':'2023-03-08',
+  '2023-02-21':'2023-03-10','2023-02-28':'2023-03-14','2023-03-07':'2023-03-16',
+  '2023-03-14':'2023-03-21',
+  // Other documented exceptional dates.
+  '2021-06-15':'2021-06-21','2020-12-21':'2020-12-28'
+};
+// Published 2026 timetable, directly transcribed from the official CFTC page.
+const RELEASES_2026=[
+  '01-05','01-09','01-16','01-23','01-30','02-06','02-13','02-20','02-27',
+  '03-06','03-13','03-20','03-27','04-03','04-10','04-17','04-24',
+  '05-01','05-08','05-15','05-22','05-29','06-05','06-12','06-22','06-26',
+  '07-06','07-10','07-17','07-24','07-31','08-07','08-14','08-21','08-28',
+  '09-04','09-11','09-18','09-25','10-02','10-09','10-16','10-23','10-30',
+  '11-06','11-16','11-20','11-30','12-04','12-11','12-18','12-28'
+].map(x=>'2026-'+x);
+function releaseMetadata(asOf){
+  if(RELEASE_OVERRIDES[asOf])return {date:RELEASE_OVERRIDES[asOf],status:'confirmed',source:'CFTC — إعلان خاص',sourceUrl:CFTC_SPECIAL_ANNOUNCEMENTS};
+  const d=new Date(asOf+'T12:00:00Z');
+  if(Number.isNaN(d.getTime()))throw new Error('تاريخ المراكز غير صالح: '+asOf);
+  if(asOf>='2025-12-30' && asOf<'2027-01-01'){
+    const expected=RELEASES_2026.find(x=>x>asOf && (Date.parse(x+'T12:00:00Z')-d.getTime())<=9*86400000);
+    if(expected)return {date:expected,status:'scheduled',source:'CFTC — جدول نشر 2026 (مجدول، قابل للتغيير)',sourceUrl:CFTC_RELEASE_SCHEDULE};
+  }
+  // Published on following Friday in ordinary weeks: NOT official historical confirmation.
+  const nextFriday=(5-d.getUTCDay()+7)%7;
+  d.setUTCDate(d.getUTCDate()+nextFriday);
+  return {date:d.toISOString().slice(0,10),status:'estimated',source:'موعد الجمعة المعتاد (غير موثّق)',sourceUrl:CFTC_RELEASE_SCHEDULE};
+}
+function releaseInfo(w){return w.release||releaseMetadata(w.date)}
+function releaseDay(w){return releaseInfo(w).date}
+function releaseLabel(w){const r=releaseInfo(w);return (r.status==='estimated'?'≈ ':r.status==='scheduled'?'† ':'')+shortDate(r.date)}
+function sourceStatus(w){const r=releaseInfo(w);return r.status==='confirmed'?'تاريخ منشور في إعلان رسمي':r.status==='scheduled'?'بحسب جدول CFTC الرسمي، مجدول وليس إثباتًا للنشر الفعلي':'تاريخ تقديري، يحتاج توثيقًا'}
+let weeks=null;const $=id=>document.getElementById(id);const fmt=x=>Number(x).toLocaleString('en-US');const signed=x=>(x>0?'+':'')+fmt(x);const net=w=>w.long-w.short;
+async function load(){ $('fetch').disabled=true;$('csv').disabled=true;$('status').textContent='جاري جلب التقارير الرسمية...';try{let r=await fetch('api/cot.json');let j=await r.json();if(!j.ok)throw Error(j.error);if(!j.data.weeks||j.data.weeks.length<6)throw Error('عدد التقارير غير كافٍ');weeks=j.data.weeks.map(w=>({...w,release:releaseMetadata(w.date)}));$('status').textContent='تم جلب '+weeks.length+' تقريرًا من CFTC. أحدث تقرير: مراكز '+shortDate(weeks.at(-1).date)+' / نشر '+releaseLabel(weeks.at(-1))+'. الجدول تاريخي، والانحياز المباشر من آخر 4 تغيرات فقط.';$('csv').disabled=false;render();initBacktestDates()}catch(e){weeks=null;$('status').textContent='تعذر جلب البيانات: '+e.message;$('bias').textContent='NO DATA';$('rows').innerHTML='<tr><td colspan="10">لم يتم التحقق من البيانات</td></tr>';$('btStatus').textContent='تعذر جلب بيانات COT؛ لا يمكن اختبار الفترة.';$('btCsv').disabled=true}finally{$('fetch').disabled=false}}
+function historicalRows(){if(!weeks)return [];let n=Number($('period').value);return weeks.slice(-n)}
+function render(){if(!weeks)return;let all=weeks,w=all.slice(-5),first=w[0],last=w[4],dL=last.long-first.long,dS=last.short-first.short,dN=net(last)-net(first),dO=last.oi-first.oi;let nSteps=0;for(let i=1;i<5;i++)nSteps+=Math.sign(net(w[i])-net(w[i-1]));
+$('rows').innerHTML=historicalRows().slice().reverse().map(x=>{let idx=all.indexOf(x),p=idx?all[idx-1]:null;return `<tr><td>${shortDate(x.date)}</td><td title="${releaseInfo(x).source}">${releaseLabel(x)}</td><td>${fmt(x.long)}</td><td>${fmt(x.short)}</td><td>${signed(net(x))}</td><td>${fmt(x.oi)}</td><td>${p?signed(x.long-p.long):'—'}</td><td>${p?signed(x.short-p.short):'—'}</td><td>${p?signed(net(x)-net(p)):'—'}</td><td>${p?signed(x.oi-p.oi):'—'}</td></tr>`}).join('');
+let positive=dN>0&&nSteps>=2,negative=dN<0&&nSteps<=-2;let bias=positive?'BUY':negative?'SELL':'NEUTRAL';let subtype=positive?(dL>0?'بناء مراكز Long':'تحسن صافي التموضع دون بناء Long صافٍ'):negative?(dS>0?'زيادة مراكز Short':'تراجع صافي التموضع دون بناء Short صافٍ'):'تموضع مختلط أو غير مستمر';let strong=bias!=='NEUTRAL'&&Math.abs(nSteps)===4&&((positive&&dL>0)||(negative&&dS>0));let strength=bias==='NEUTRAL'?'غير حاسم':strong?'أوضح نسبيًا':'مبدئي';
+$('bias').textContent=bias;$('bias').className='pill '+(bias==='BUY'?'buy':bias==='SELL'?'sell':'neutral');$('plan').textContent=bias==='BUY'?'خطة الأسبوع: أعطِ الأولوية للبحث عن فرص شراء عند تحقق شروط استراتيجيتك، وليس دخولًا فوريًا.':bias==='SELL'?'خطة الأسبوع: أعطِ الأولوية للبحث عن فرص بيع عند تحقق شروط استراتيجيتك، وليس دخولًا فوريًا.':'خطة الأسبوع: لا أفضلية مؤسسية واضحة؛ انتظر تحسن الأدلة قبل ترجيح جهة.';
+$('plan').textContent+=' تاريخ النشر: '+releaseLabel(last)+' (مراكز '+shortDate(last.date)+').';
+$('metrics').innerHTML=[['تغير Long / 4 أسابيع',signed(dL)],['تغير Short / 4 أسابيع',signed(dS)],['تغير Net / 4 أسابيع',signed(dN)],['تغير OI / 4 أسابيع',signed(dO)],['اتساق تغير Net',Math.abs(nSteps)===4?'4 من 4':(2+Math.abs(nSteps)/2)+' من 4 لصالح الاتجاه الغالب'],['قوة الإشارة الوصفية',strength]].map(([a,b])=>`<div class="metric">${a}<b>${b}</b></div>`).join('');
+let reasons=[`تموضع Managed Money: ${subtype}. تغير Net خلال أربع فترات: ${signed(dN)} عقد.`,`Long ${signed(dL)} عقد، وShort ${signed(dS)} عقد. لا نعتبر تقليص Long مساويًا تلقائيًا لبناء Short.`,`Open Interest الإجمالي ${dO>0?'زاد':dO<0?'انخفض':'لم يتغير'} بمقدار ${fmt(Math.abs(dO))} عقد. هذا يعكس إجمالي المشاركة ولا يثبت وحده نوع المراكز الجديدة.`,`الاتجاه الأسبوعي للصافي: ${w.slice(1).map((x,i)=>net(x)-net(w[i])>0?'↑':net(x)-net(w[i])<0?'↓':'→').join(' ')}. قاعدة الانحياز: تغير Net لأربع فترات مع تأييد 3 أسابيع على الأقل من 4.`];$('reasons').innerHTML=reasons.map(x=>`<li>${x}</li>`).join('');let st=$('structure').value;let name={unknown:'غير محدد',up:'صاعد',down:'هابط',sideways:'عرضي'}[st];let match=(bias==='BUY'&&st==='up')||(bias==='SELL'&&st==='down');let conflict=(bias==='BUY'&&st==='down')||(bias==='SELL'&&st==='up');$('confirmation').textContent=`هيكل السعر: ${name} — ${st==='unknown'?'لم يتم تقييم التأكيد بعد.':bias==='NEUTRAL'?'لا يوجد انحياز مؤسسي لمقارنته به.':match?'يؤكد الانحياز المؤسسي.':conflict?'يتعارض مع الانحياز المؤسسي؛ انتبه لشروط الدخول والمخاطرة.':'لا يقدم تأكيدًا اتجاهيًا واضحًا.'} لا يغير هذا العامل نتيجة ${bias}.`;
+}
+function downloadCsv(){if(!weeks)return;let header=['Publication Date','Observation Date','Publication Source','Publication Date Status','Long','Short','Net','Open Interest','Long Change','Short Change','Net Change','OI Change'];let data=historicalRows().map(x=>{let i=weeks.indexOf(x),p=i?weeks[i-1]:null;return [releaseDay(x),x.date,releaseInfo(x).source,releaseInfo(x).status,x.long,x.short,net(x),x.oi,p?x.long-p.long:'',p?x.short-p.short:'',p?net(x)-net(p):'',p?x.oi-p.oi:''].join(',')});let csv='\ufeff'+[header.join(','),...data].join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='gold_cot_'+$('period').value+'_weeks.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+
+
+// Two independent backtest readings per COT report:
+// 1) Week vs immediately prior week. 2) Original unchanged 4-week rolling rule.
+// Each lookback uses only reports available on/before the historical publication date.
+let btResults=[];
+function shortDate(iso){const a=String(iso).split('-');return a.length===3?`${a[2]}/${a[1]}/${a[0]}`:iso}
+function btMetric(label,value){return `<div class="metric">${label}<b>${value}</b></div>`}
+function btBadge(bias){if(bias===null)return '<span class="muted">غير متاح</span>';const css=bias==='BUY'?'buy':bias==='SELL'?'sell':'neutral';return `<span class="bt-result ${css}">${bias}</span>`}
+// Reproduces the exact BUY/SELL/NEUTRAL rule in live render(), including nSteps>=2 / <=-2.
+function evaluateFourWeeks(all,index){
+  if(index<4)return null; // 5 observations needed to calculate four weekly changes.
+  const base=all[index-4],current=all[index];
+  const dL=current.long-base.long,dS=current.short-base.short,dN=net(current)-net(base),dO=current.oi-base.oi;
+  let nSteps=0,up=0,down=0,flat=0;
+  for(let i=index-3;i<=index;i++){
+    const change=net(all[i])-net(all[i-1]);nSteps+=Math.sign(change);
+    if(change>0)up++;else if(change<0)down++;else flat++;
+  }
+  const positive=dN>0&&nSteps>=2,negative=dN<0&&nSteps<=-2;
+  const bias=positive?'BUY':negative?'SELL':'NEUTRAL';
+  const subtype=positive?(dL>0?'بناء مراكز شراء':'تحسن صافي التموضع دون بناء شراء صافٍ'):
+    negative?(dS>0?'زيادة مراكز بيع':'تراجع صافي التموضع دون بناء بيع صافٍ'):'تموضع مختلط أو غير مستمر';
+  const strong=bias!=='NEUTRAL'&&Math.abs(nSteps)===4&&((positive&&dL>0)||(negative&&dS>0));
+  return {bias,subtype,strength:bias==='NEUTRAL'?'غير حاسم':strong?'أوضح نسبيًا':'مبدئي',
+    nSteps,up,down,flat,dL,dS,dN,dO,baseDate:base.date};
+}
+function evaluateWeek(all,index){
+  if(index<1)return null;
+  const previous=all[index-1],current=all[index];
+  const dL=current.long-previous.long,dS=current.short-previous.short;
+  const dN=net(current)-net(previous),dO=current.oi-previous.oi;
+  const bias=dN>0?'BUY':dN<0?'SELL':'NEUTRAL';
+  const longAction=dL>0?'زيادة مراكز الشراء':dL<0?'تقليص مراكز الشراء':'ثبات مراكز الشراء';
+  const shortAction=dS>0?'زيادة مراكز البيع':dS<0?'تقليص مراكز البيع':'ثبات مراكز البيع';
+  const subtype=`${longAction}، ${shortAction}`;
+  let driver='';
+  if(dN===0)driver='صافي الشراء ثابت رغم حركة المراكز';
+  else if(dN<0 && dL<0 && dS>0)driver=Math.abs(dL)>dS?'تقليص الشراء هو العامل الأكبر':dS>Math.abs(dL)?'زيادة البيع هي العامل الأكبر':'تقليص الشراء وزيادة البيع بالتساوي';
+  else if(dN>0 && dL>0 && dS<0)driver=dL>Math.abs(dS)?'زيادة الشراء هي العامل الأكبر':Math.abs(dS)>dL?'تقليص البيع هو العامل الأكبر':'زيادة الشراء وتقليص البيع بالتساوي';
+  else if(dN<0)driver='صافي الشراء تراجع؛ راجع تغير المراكز لتحديد مصدر الضغط';
+  else driver='صافي الشراء ارتفع؛ راجع تغير المراكز لتحديد مصدر التحسن';
+  const plan=bias==='BUY'?'تحسن أسبوعي في صافي تموضع كبار المضاربين؛ انحياز إيجابي وصفي، وليس إشارة شراء فورية.':
+    bias==='SELL'?'تراجع أسبوعي في صافي تموضع كبار المضاربين؛ انحياز سلبي وصفي، وليس إشارة بيع فورية.':
+    'صافي تموضع كبار المضاربين لم يتغير خلال هذا الأسبوع.';
+  return {date:current.date,previousDate:previous.date,release:releaseInfo(current),previousRelease:releaseInfo(previous),index,bias,subtype,driver,plan,dL,dS,dN,dO,
+    four:evaluateFourWeeks(all,index),
+    long:current.long,short:current.short,net:net(current),oi:current.oi,
+    prevLong:previous.long,prevShort:previous.short,prevNet:net(previous),prevOI:previous.oi};
+}
+function initBacktestDates(){
+  if(!weeks?.length)return;
+  const start=$('btStart'),end=$('btEnd');
+  start.min=end.min=releaseDay(weeks[0]);start.max=end.max=releaseDay(weeks.at(-1));
+  if(!start.value||start.value<start.min||start.value>start.max)start.value=releaseDay(weeks[Math.max(0,weeks.length-13)]);
+  if(!end.value||end.value<end.min||end.value>end.max)end.value=releaseDay(weeks.at(-1));
+  $('btStatus').textContent=`تواريخ الصدور المعروضة من ${releaseLabel(weeks[0])} إلى ${releaseLabel(weeks.at(-1))}. لكل أسبوع نعرض نتيجته الفردية ونتيجة آخر 4 أسابيع؛ التواريخ القديمة خارج نطاق العرض تُستخدم للتاريخ السابق فقط.`;
+  btResults=[];$('btSummary').innerHTML='';$('btRows').innerHTML='';$('btTableWrap').style.display='none';$('btDetail').style.display='none';$('btCsv').disabled=true;
+}
+function runBacktest(){
+  if(!weeks?.length){$('btStatus').textContent='اجلب بيانات COT أولًا.';return}
+  const from=$('btStart').value,to=$('btEnd').value;
+  if(!from||!to||from>to){$('btStatus').textContent='اختَر تاريخ بداية ونهاية صحيحين بحيث البداية لا تتجاوز النهاية.';return}
+  const selected=weeks.map((x,i)=>({x,i})).filter(({x})=>releaseDay(x)>=from&&releaseDay(x)<=to);
+  btResults=selected.map(({i})=>evaluateWeek(weeks,i)).filter(Boolean);
+  $('btCsv').disabled=!btResults.length;
+  $('btDetail').style.display='none';
+  $('btTableWrap').style.display=btResults.length?'block':'none';
+  if(!selected.length){$('btStatus').textContent='لا توجد تقارير COT داخل المدى المختار. جرّب توسيع المدى.';$('btSummary').innerHTML='';$('btRows').innerHTML='';return}
+  const missing=selected.length-btResults.length;
+  const weeklyCounts={BUY:0,SELL:0,NEUTRAL:0},rollingCounts={BUY:0,SELL:0,NEUTRAL:0};
+  let rollingMissing=0;
+  for(const x of btResults){weeklyCounts[x.bias]++;if(x.four)rollingCounts[x.four.bias]++;else rollingMissing++}
+  const baseIndex=selected[0].i-1,after=selected.at(-1).x,base=baseIndex>=0?weeks[baseIndex]:selected[0].x;
+  const aggL=after.long-base.long,aggS=after.short-base.short,aggN=net(after)-net(base),aggO=after.oi-base.oi;
+  $('btStatus').textContent=`الفترة حسب الصدور: ${releaseLabel(selected[0].x)} — ${releaseLabel(after)}. تم تحليل ${btResults.length} أسبوعًا بطريقتين مستقلتين.`+
+    (selected.some(({x})=>releaseInfo(x).status!=='confirmed')?' تنبيه: † بحسب الجدول الرسمي (قد يتغير)، و≈ تقديري غير موثق؛ تحقق من تاريخ النشر الفعلي قبل اعتماد توقيت دخول تاريخي.':'')+
+    (missing?' أول تقرير متوفر في المصدر لا يوجد قبله تقرير للمقارنة.':'')+
+    (rollingMissing?` ${rollingMissing} أسبوع/أسابيع لا تتوفر لها 4 تغيرات سابقة كافية.`:'')+
+    (baseIndex<0?' التغير التراكمي يبدأ من أول تقرير متوفر.':'');
+  $('btSummary').innerHTML='<div style="grid-column:1/-1;font-weight:bold">الانحياز الأسبوعي (أسبوع مقابل أسبوع)</div>'+
+    btMetric('أسابيع BUY',fmt(weeklyCounts.BUY))+btMetric('أسابيع SELL',fmt(weeklyCounts.SELL))+btMetric('أسابيع NEUTRAL',fmt(weeklyCounts.NEUTRAL))+
+    '<div style="grid-column:1/-1;font-weight:bold;margin-top:12px">الانحياز التراكمي (آخر 4 أسابيع)</div>'+
+    btMetric('BUY / 4 أسابيع',fmt(rollingCounts.BUY))+btMetric('SELL / 4 أسابيع',fmt(rollingCounts.SELL))+btMetric('NEUTRAL / 4 أسابيع',fmt(rollingCounts.NEUTRAL))+
+    '<div style="grid-column:1/-1;font-weight:bold;margin-top:12px">إجمالي تغيّر المراكز خلال الفترة المختارة</div>'+
+    btMetric('تغير الشراء',signed(aggL))+btMetric('تغير البيع',signed(aggS))+
+    btMetric('تغير الصافي',signed(aggN))+btMetric('تغير العقود المفتوحة',signed(aggO));
+  $('btRows').innerHTML=btResults.slice().reverse().map(x=>{
+    const consistency=x.four?`${x.four.up} صاعد / ${x.four.down} هابط${x.four.flat?' / '+x.four.flat+' ثابت':''}`:'—';
+    return `<tr><td>${shortDate(x.date)}</td><td title="${x.release.source}">${releaseLabel({date:x.date,release:x.release})}</td><td>${btBadge(x.bias)}</td><td>${btBadge(x.four?.bias??null)}</td>`+
+      `<td>${consistency}</td><td>${x.driver}</td><td title="${x.previousRelease.source}">${releaseLabel({date:x.previousDate,release:x.previousRelease})}</td>`+
+      `<td>${signed(x.dL)}</td><td>${signed(x.dS)}</td><td>${signed(x.dN)}</td><td>${signed(x.dO)}</td>`+
+      `<td><button class="bt-row-button" onclick="showBacktestDetails(${x.index})">التفاصيل</button></td></tr>`;
+  }).join('');
+}
+function showBacktestDetails(index){
+  const x=btResults.find(r=>r.index===index);if(!x)return;
+  const s=$('btDetail');s.style.display='block';
+  const four=x.four;
+  s.innerHTML=`<h3>صدور تقرير ${shortDate(x.release.date)} — تحليلا الأسبوع والأربعة أسابيع</h3>`+
+    `<p class="muted">تاريخ المراكز: ${shortDate(x.date)} · حالة تاريخ الصدور: ${sourceStatus({date:x.date,release:x.release})} · <a href="${x.release.sourceUrl}" target="_blank" rel="noopener">مصدر التاريخ</a>.</p>`+
+    `<h4>1. التحليل الأسبوعي حسب النشر: ${shortDate(x.previousRelease.date)} ← ${shortDate(x.release.date)} — ${btBadge(x.bias)}</h4>`+
+    `<p><b>النتيجة:</b> ${x.driver}. ${x.plan}</p>`+
+    `<ul><li>مراكز الشراء: ${fmt(x.prevLong)} ← ${fmt(x.long)} (${signed(x.dL)} عقد).</li>`+
+    `<li>مراكز البيع: ${fmt(x.prevShort)} ← ${fmt(x.short)} (${signed(x.dS)} عقد).</li>`+
+    `<li>صافي الشراء: ${signed(x.prevNet)} ← ${signed(x.net)} (${signed(x.dN)} عقد).</li>`+
+    `<li>العقود المفتوحة: ${fmt(x.prevOI)} ← ${fmt(x.oi)} (${signed(x.dO)} عقد).</li>`+
+    `<li>نوع الحركة: ${x.subtype}.</li></ul>`+
+    `<h4>2. الانحياز التراكمي لآخر 4 أسابيع — ${btBadge(four?.bias??null)}</h4>`+
+    (four?`<p>مراكز المقارنة من ${shortDate(four.baseDate)} إلى ${shortDate(x.date)} (تاريخ صدور التقرير الحالي ${shortDate(x.release.date)}). ${four.subtype}. قوة الإشارة: ${four.strength}.</p>`+
+      `<ul><li>تغير الشراء: ${signed(four.dL)} عقد.</li>`+
+      `<li>تغير البيع: ${signed(four.dS)} عقد.</li>`+
+      `<li>تغير صافي الشراء: ${signed(four.dN)} عقد.</li>`+
+      `<li>تغير العقود المفتوحة: ${signed(four.dO)} عقد.</li>`+
+      `<li>اتساق تغير الصافي: ${four.up} أسابيع صاعدة و${four.down} هابطة و${four.flat} ثابتة. نفس قاعدة الموقع الأصلية للأربعة أسابيع.</li></ul>`:
+      '<p class="muted">لا توجد 5 تقارير تاريخية كافية لحساب 4 تغيرات، لذلك لا نعرض NEUTRAL بشكل اصطناعي.</p>')+
+    `<p class="muted">البيانات تعكس مراكز يوم الرصد، وليست متاحة قبل النشر عند 15:30 بتوقيت نيويورك (عادةً). لا تتضمن هذه القراءة أسعار الذهب أو ربحية الصفقات.</p>`;
+  s.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function exportBacktest(){
+  if(!btResults.length)return;
+  const header=['تاريخ صدور التقرير','حالة موعد النشر','مصدر موعد النشر','تاريخ المراكز','صدور التقرير السابق','تاريخ المراكز السابقة','انحياز أسبوع واحد','انحياز آخر 4 أسابيع','اتساق صعود آخر 4','اتساق هبوط آخر 4',
+    'سبب الانحياز الأسبوعي','تركيبة المراكز','تغير الشراء أسبوع','تغير البيع أسبوع','تغير الصافي أسبوع','تغير العقود المفتوحة أسبوع',
+    'تغير الشراء 4 أسابيع','تغير البيع 4 أسابيع','تغير الصافي 4 أسابيع','تغير العقود المفتوحة 4 أسابيع'];
+  const csvCell=x=>'"'+String(x).replace(/"/g,'""')+'"';
+  const rows=btResults.map(x=>[x.release.date,x.release.status==='confirmed'?'موثق':x.release.status==='scheduled'?'مجدول رسميًا':'تقديري',x.release.source,x.date,x.previousRelease.date,x.previousDate,x.bias,x.four?.bias??'غير متاح',x.four?.up??'',x.four?.down??'',
+    x.driver,x.subtype,x.dL,x.dS,x.dN,x.dO,x.four?.dL??'',x.four?.dS??'',x.four?.dN??'',x.four?.dO??''].map(csvCell).join(','));
+  const csv='\ufeff'+[header.map(csvCell).join(','),...rows].join('\r\n');
+  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download=`gold_bias_dual_backtest_${$('btStart').value}_${$('btEnd').value}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+let oiDaily=[];
+async function fetchAutoOI(force=false){try{$('oiStatus').textContent='جاري التحقق من CME...';let r=await fetch('api/oi.json');let j=await r.json();if(!j.ok)throw Error(j.error);let d=j.data;let saved=Array.isArray(d.days)?d.days:[];if(saved.length){let byDate=new Map([...oiDaily,...saved].map(x=>[x.date,x]));oiDaily=[...byDate.values()].sort((a,b)=>a.date.localeCompare(b.date));$('oiStart').value||=oiDaily[0].date;$('oiEnd').value=oiDaily.at(-1).date;renderOI()}$('oiStatus').textContent=(saved.length?'بيانات CME محفوظة حتى '+d.last_date+' ('+saved.length+' يوم). ':'لا توجد بيانات يومية محفوظة بعد. ')+(d.warning||'')+' البيانات التاريخية السابقة غير متوفرة تلقائيًا؛ يمكن استيراد CSV موثق.'}catch(e){$('oiStatus').textContent='تعذر الوصول إلى مصدر CME: '+e.message+'؛ يمكن استيراد CSV يدويًا.'}}
+
+function csvCells(line){let a=[],v='',q=false;for(let i=0;i<line.length;i++){let c=line[i];if(c==='"'){if(q&&line[i+1]==='"'){v+='"';i++}else q=!q}else if(c===','&&!q){a.push(v.trim());v=''}else v+=c}a.push(v.trim());return a}
+function parseDateOI(v){v=String(v||'').trim().replace(/^"|"$/g,'');let m=v.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);if(m)return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;m=v.match(/^(\d{1,2})[\/](\d{1,2})[\/](\d{4})$/);if(m)return `${m[3]}-${m[1].padStart(2,'0')}-${m[2].padStart(2,'0')}`;return null}
+async function importOI(event){let f=event.target.files?.[0];if(!f)return;try{let raw=(await f.text()).replace(/^\uFEFF/,'');let lines=raw.split(/\r?\n/).filter(x=>x.trim());if(lines.length<3)throw Error('الملف يحتاج عنوان أعمدة ويومين على الأقل');let head=csvCells(lines[0]).map(x=>x.toLowerCase().replace(/[^a-z0-9]/g,''));let di=head.findIndex(x=>['date','tradedate','businessdate','reportdate'].includes(x));let oi=head.findIndex(x=>['openinterest','totalopeninterest','oi'].includes(x));if(di<0||oi<0)throw Error('مطلوب عمود Date وعمود Open Interest (وليس Volume)');let arr=[];for(let line of lines.slice(1)){let cells=csvCells(line),date=parseDateOI(cells[di]),n=Number(String(cells[oi]||'').replace(/,/g,''));if(date&&Number.isFinite(n)&&n>=0)arr.push({date,oi:n})}arr.sort((a,b)=>a.date.localeCompare(b.date));let uniq=new Map(arr.map(x=>[x.date,x]));oiDaily=[...uniq.values()];if(oiDaily.length<2)throw Error('لم يتم العثور على يومين صالحين من OI');$('oiStart').value=oiDaily[0].date;$('oiEnd').value=oiDaily.at(-1).date;$('oiStatus').textContent=`تم تحميل ${oiDaily.length} يوم تداول من ${f.name}. تحقّق أن القيم تخص GC ومجمّعة عبر الاستحقاقات إذا كنت تريد إجمالي السوق.`;renderOI()}catch(e){oiDaily=[];$('oiStatus').textContent='تعذر قراءة الملف: '+e.message;renderOI()}}
+function clearOI(){oiDaily=[];$('oiFile').value='';$('oiStart').value='';$('oiEnd').value='';$('oiStatus').textContent='تم مسح بيانات OI اليومية.';renderOI()}
+function renderOI(){if(!oiDaily.length){$('oiMetrics').innerHTML='';$('oiRows').innerHTML='<tr><td colspan="3">بانتظار CSV</td></tr>';$('oiChart').innerHTML='<text x="30" y="120" fill="#aebed5">حمّل CSV لعرض الرسم</text>';return}let start=$('oiStart').value||oiDaily[0].date,end=$('oiEnd').value||oiDaily.at(-1).date,selected=oiDaily.filter(x=>x.date>=start&&x.date<=end);if(!selected.length){$('oiMetrics').innerHTML='';$('oiRows').innerHTML='<tr><td colspan="3">لا توجد بيانات ضمن الفترة</td></tr>';$('oiChart').innerHTML='';return}let first=selected[0],last=selected.at(-1),change=last.oi-first.oi;$('oiMetrics').innerHTML=[['أول OI',fmt(first.oi)],['آخر OI',fmt(last.oi)],['التغير التراكمي',signed(change)],['عدد أيام التداول',fmt(selected.length)]].map(([k,v])=>`<div class="metric">${k}<b>${v}</b></div>`).join('');$('oiRows').innerHTML=selected.slice().reverse().map(x=>{let i=oiDaily.indexOf(x),p=i>0?oiDaily[i-1]:null;return `<tr><td>${x.date}</td><td>${fmt(x.oi)}</td><td>${p?signed(x.oi-p.oi):'—'}</td></tr>`}).join('');let values=selected.map(x=>x.oi),lo=Math.min(...values),hi=Math.max(...values),span=hi-lo||1;let pts=selected.map((x,i)=>`${40+(i/Math.max(1,selected.length-1))*830},${202-(x.oi-lo)/span*165}`).join(' ');$('oiChart').innerHTML=`<line x1="40" y1="202" x2="870" y2="202"/><line x1="40" y1="37" x2="870" y2="37"/><text x="45" y="30">${fmt(hi)}</text><text x="45" y="220">${fmt(lo)}</text><polyline points="${pts}"/><circle cx="${40+830*(selected.length>1?1:0)}" cy="${202-(last.oi-lo)/span*165}" r="4"/><text x="690" y="232">${first.date} → ${last.date}</text>`}
+
+load();fetchAutoOI();
+</script></html>
