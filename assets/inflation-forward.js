@@ -94,10 +94,10 @@ function evaluate(d){
   waiting,calibrated:false,limitations:'هذه قراءة اتجاهية مشروطة لا تتنبأ برقم CPI أو PCE، ولا تثبت أنها تسبق السوق. البيانات مراجعة وقد تتأخر عن تاريخ النشر، وبيانات شهر الطاقة الحالي جزئية، وPMI/Zillow غير متصلين. لا توجد نسب نجاح أو احتمالات مُعايرة.'};
 }
 function mount(){
- const stats=document.getElementById('stats');if(!stats)return;
+ const stats=document.getElementById('stats');if(!stats||document.getElementById('forward-inflation-outlook'))return;
  const box=document.createElement('section');box.className='panel';box.id='forward-inflation-outlook';
  box.style.margin='20px 0';box.style.padding='20px';
- const hero=document.querySelector('.hero');
+ const hero=stats.closest('.inflation-content')?.querySelector('.hero')||document.querySelector('.hero');
  if(hero)hero.insertAdjacentElement('beforebegin',box);
  else stats.insertAdjacentElement('afterend',box);
  box.textContent='جاري حساب مؤشرات اتجاه التضخم...';
@@ -152,5 +152,5 @@ function mount(){
 if(typeof document!=='undefined'){
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 }
-root.ECON_INFLATION_FORWARD={evaluate,recent,mom,momentum};
+root.ECON_INFLATION_FORWARD_MOUNT=mount;root.ECON_INFLATION_FORWARD={evaluate,recent,mom,momentum};
 })(typeof window!=='undefined'?window:globalThis);
