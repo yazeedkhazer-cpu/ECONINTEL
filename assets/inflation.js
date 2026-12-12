@@ -118,7 +118,7 @@ function snapshot(){
 
  const connected=Object.values(DATA.series||{}).filter(x=>x.status==='connected').length;const total=DATA.catalog.length;
  $('coverage').textContent=`متصل حاليًا: ${connected}/${total} سلسلة · ${DATA.unconnected.length} مصادر إضافية قيد الربط`;
- $('synced').textContent='آخر محاولة تحديث: '+(DATA.generatedAt?new Date(DATA.generatedAt).toLocaleString('ar-JO',{timeZone:'Asia/Amman'}):'لم يتم التشغيل');
+ $('synced').textContent='آخر محاولة تحديث: '+(DATA.generatedAt?new Date(DATA.generatedAt).toLocaleString(document.documentElement.lang==='ar'?'ar-JO':'en-US',{timeZone:'Asia/Amman'}):'لم يتم التشغيل');
  const lag=DATA.generatedAt?Date.now()-Date.parse(DATA.generatedAt):Infinity;
  $('warning').hidden=connected>0&&lag<7*864e5;if(!$('warning').hidden)$('warning').textContent='تنبيه: بيانات التضخم غير متصلة بعد أو آخر تحديث تجاوز 7 أيام. لا يُعتمد أي تصنيف دون فحص المصدر.';
  diagnostic();forecast();indicators();unconnected();}
