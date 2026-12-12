@@ -1,0 +1,224 @@
+"""Gold Weekly Bias V5: local server, official CFTC API; Python standard library only."""
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from urllib.request import Request, urlopen
+from urllib.parse import urlencode, quote, urlsplit, parse_qs
+from datetime import datetime, timedelta, timezone, date
+from zoneinfo import ZoneInfo
+import json, os, re, subprocess, tempfile, time, threading
+from urllib.error import HTTPError, URLError
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parent
+URL='https://publicreporting.cftc.gov/resource/72hh-3qpy.json'
+
+def pick(row,*patterns):
+    for pattern in patterns:
+        for key,value in row.items():
+            if re.fullmatch(pattern,key,re.I):return value
+    return None
+
+def get_cot():
+    query={"$where":"cftc_contract_market_code = '088691'", "$order":"report_date_as_yyyy_mm_dd DESC", "$limit":"262"}
+    req=Request(URL+'?'+urlencode(query),headers={'User-Agent':'GoldWeeklyBias/0.2','Accept':'application/json'})
+    with urlopen(req,timeout=18) as response: rows=json.load(response)
+    if len(rows)<6:raise ValueError('لم يتم العثور على تقارير كافية للذهب')
+    result=[]
+    for r in rows:
+        date=pick(r,'report_date_as_yyyy_mm_dd')
+        oi=pick(r,'open_interest_all')
+        long=pick(r,'m_money_positions_long_all','m_money_positions_long.*')
+        short=pick(r,'m_money_positions_short_all','m_money_positions_short.*')
+        if any(x is None for x in (date,oi,long,short)):
+            raise ValueError('أسماء حقول CFTC تغيّرت؛ لن نعرض أرقامًا غير متحقّق منها. الحقول: '+', '.join(r.keys()))
+        result.append({'date':str(date)[:10],'oi':int(float(oi)),'long':int(float(long)),'short':int(float(short))})
+    if any(result[i]['date']<=result[i+1]['date'] for i in range(len(result)-1)):raise ValueError('ترتيب تقارير CFTC غير صحيح')
+    return {'weeks':list(reversed(result)),'current':result[0],'previous':result[1],'source':URL,'type':'Disaggregated Futures Only','contract':'088691'}
+
+
+
+def get_reference_prices():
+    """Unofficial Yahoo GC=F daily close reference; not CME official settlement."""
+    url='https://query1.finance.yahoo.com/v8/finance/chart/GC%3DF?range=3mo&interval=1d'
+    req=Request(url,headers={'User-Agent':'Mozilla/5.0 GoldWeeklyBias/0.3','Accept':'application/json'})
+    with urlopen(req,timeout=16) as resp: raw=json.load(resp)
+    chart=raw['chart']['result'][0]
+    dates=chart['timestamp']; closes=chart['indicators']['quote'][0]['close']
+    series={datetime.fromtimestamp(t,timezone.utc).strftime('%Y-%m-%d'):float(v) for t,v in zip(dates,closes) if v is not None}
+    cot=get_cot()
+    selected=[]
+    for item in (cot['previous'],cot['current']):
+        date=item['date']
+        if date not in series: raise ValueError('لا يوجد سعر مطابق لتاريخ COT '+date+'؛ لن نستبدله بسعر يوم آخر')
+        selected.append({'date':date,'close':round(series[date],3)})
+    return {'prices':selected,'symbol':'GC=F','source':'Yahoo Finance chart API (unofficial reference)', 'warning':'هذه أسعار إغلاق مرجعية وليست تسويات CME الرسمية؛ لا تُستخدم لإصدار توصية تداول مؤكدة.'}
+
+
+# CME daily bulletin: best-effort public access; never fabricate missing days.
+CME_PDF='https://www.cmegroup.com/daily_bulletin/current/Section62_Metals_Futures_Products.pdf'
+OI_STORE=ROOT/'gc_daily_oi.json'
+OI_LOCK=threading.Lock()
+OI_LAST_CHECK=0
+OI_CHECK_INTERVAL=6*3600
+
+def extract_gc_from_pdf(pdf_bytes):
+    if not pdf_bytes.startswith(b'%PDF'):raise ValueError('استجابة CME ليست PDF')
+    # On Windows a still-open NamedTemporaryFile may be locked against pdftotext.
+    # Close it before starting the external process, then clean it up reliably.
+    fd, pdf_path = tempfile.mkstemp(suffix='.pdf')
+    try:
+        with os.fdopen(fd, 'wb') as tmp:
+            tmp.write(pdf_bytes)
+        try:
+            result = subprocess.run(
+                ['pdftotext', '-layout', pdf_path, '-'],
+                capture_output=True, text=True, timeout=25, check=False
+            )
+        except FileNotFoundError:
+            raise ValueError('يلزم تثبيت pdftotext لقراءة تقرير CME')
+        if result.returncode != 0:
+            detail = (result.stderr or '').strip()[:350]
+            raise ValueError('تعذرت قراءة PDF بواسطة pdftotext: ' + (detail or f'exit {result.returncode}'))
+        output = result.stdout
+        if not output.strip():
+            raise ValueError('تقرير CME لم ينتج نصًا قابلًا للقراءة')
+    finally:
+        try:
+            os.unlink(pdf_path)
+        except OSError:
+            pass
+    date_match=re.search(r'(Mon|Tue|Wed|Thu|Fri),\s+([A-Za-z]{3})\s+(\d{1,2}),\s+(20\d{2})\s+PG62',output)
+    total=re.search(r'^\s*TOTAL\s+GC FUT\s+(\d+)\s+(\d+)\s+(\d+)\s*([+-])\s*(\d+)\s*$',output,re.M)
+    if not date_match or not total:raise ValueError('لم يمكن التحقق من تاريخ التقرير وسطر TOTAL GC FUT')
+    date=datetime.strptime(' '.join(date_match.group(i) for i in (2,3,4)),'%b %d %Y').strftime('%Y-%m-%d')
+    oi=int(total.group(3));delta=int(total.group(5))*(1 if total.group(4)=='+' else -1)
+    if oi<=0 or abs(delta)>oi*2:raise ValueError('قراءة OI غير منطقية')
+    return {'date':date,'oi':oi,'reported_delta':delta,'source':'CME PG62 TOTAL GC FUT','status':'preliminary' if 'PRELIMINARY' in output[:3000] else 'final_or_unknown'}
+
+def get_daily_oi(force=False):
+    global OI_LAST_CHECK
+    with OI_LOCK:
+        records=[]
+        if OI_STORE.exists():
+            try:records=json.loads(OI_STORE.read_text(encoding='utf-8'))
+            except (ValueError,OSError):records=[]
+        warning=None
+        update_status='لم يتم فحص CME في هذا الطلب'
+        if force or time.time()-OI_LAST_CHECK>OI_CHECK_INTERVAL:
+            OI_LAST_CHECK=time.time()
+            try:
+                req=Request(CME_PDF,headers={'User-Agent':'Mozilla/5.0 (GoldWeeklyBias personal dashboard)','Accept':'application/pdf'})
+                with urlopen(req,timeout=16) as response:
+                    if int(response.headers.get('Content-Length','0') or 0)>5_000_000:raise ValueError('PDF كبير جدًا')
+                    data=response.read(5_000_001)
+                if len(data)>5_000_000:raise ValueError('PDF كبير جدًا')
+                new=extract_gc_from_pdf(data)
+                by_date={r['date']:r for r in records}
+                previous=by_date.get(new['date'])
+                update_status=('تقرير CME بتاريخ '+new['date']+' موجود مسبقًا؛ لا توجد قراءة ليوم جديد.' if previous and previous.get('oi')==new['oi'] else 'تم حفظ قراءة CME بتاريخ '+new['date']+' بقيمة OI '+str(new['oi']))
+                by_date[new['date']]=new
+                records=sorted(by_date.values(),key=lambda r:r['date'])
+                OI_STORE.write_text(json.dumps(records,ensure_ascii=False,indent=2),encoding='utf-8')
+            except Exception as e:
+                warning='تعذر التحديث من CME: '+str(e)+'؛ نعرض البيانات المحفوظة فقط.'
+                update_status=warning
+        return {'days':records,'source':CME_PDF,'warning':warning,'update_status':update_status,'last_date':records[-1]['date'] if records else None,'historical_note':'التحديث الآلي يجمع الأيام من تاريخ تشغيله؛ التاريخ السابق يحتاج استيرادًا موثقًا.'}
+
+def get_daily_price_series():
+    """Yahoo GC=F reference closes, keyed by exchange-local trading date."""
+    url='https://query1.finance.yahoo.com/v8/finance/chart/GC%3DF?range=3mo&interval=1d'
+    req=Request(url,headers={'User-Agent':'Mozilla/5.0 GoldWeeklyBias/0.4','Accept':'application/json'})
+    with urlopen(req,timeout=16) as resp: raw=json.load(resp)
+    chart=raw['chart']['result'][0]
+    timestamps=chart.get('timestamp') or []
+    closes=chart['indicators']['quote'][0]['close']
+    if len(timestamps)!=len(closes):raise ValueError('بيانات الأسعار غير مكتملة')
+    # Yahoo daily bars may use a timestamp at the start of the exchange session.
+    # The metadata timezone is the source's date convention; do not convert to UTC.
+    tz_name=chart.get('meta',{}).get('exchangeTimezoneName','America/New_York')
+    try: tz=ZoneInfo(tz_name)
+    except (KeyError,ValueError):tz=ZoneInfo('America/New_York')
+    series={}
+    for stamp,close in zip(timestamps,closes):
+        if close is not None and float(close)>0:
+            date=datetime.fromtimestamp(stamp,tz).strftime('%Y-%m-%d')
+            series[date]=round(float(close),3)
+    return series
+
+def get_daily_analysis(force=False):
+    oi_data=get_daily_oi(force=force)
+    records=sorted(oi_data['days'],key=lambda r:r['date'])
+    try:
+        prices=get_daily_price_series()
+        price_error=None
+    except Exception as exc:
+        prices={}
+        price_error=str(exc)
+    dates=sorted(prices)
+    previous_prices={date:prices[dates[i-1]] for i,date in enumerate(dates) if i>0}
+    rows=[]
+    previous_oi=None
+    for item in records:
+        date=item['date']; oi=int(item['oi'])
+        close=prices.get(date)
+        previous_close=previous_prices.get(date)
+        # The CME bulletin reports the change against the previous trading day.
+        # Prefer it over subtraction between potentially nonconsecutive saved dates.
+        saved_delta=(oi-previous_oi) if previous_oi is not None else None
+        reported=item.get('reported_delta')
+        if reported is not None:
+            oi_delta=int(reported)
+            oi_base=oi-oi_delta
+            oi_delta_source='CME reported daily change'
+        elif previous_oi is not None:
+            oi_delta=None  # Never mislabel a multi-day gap as a daily change.
+            oi_base=None
+            oi_delta_source='unavailable: missing CME daily change'
+        else:
+            oi_delta=None;oi_base=None;oi_delta_source='unavailable'
+        oi_discrepancy=(oi_delta-saved_delta) if oi_delta is not None and saved_delta is not None else None
+        oi_mismatch=(oi_discrepancy!=0) if oi_discrepancy is not None else None
+        price_delta=round(close-previous_close,3) if close is not None and previous_close is not None else None
+        price_pct=round(100*price_delta/previous_close,3) if price_delta is not None and previous_close else None
+        oi_pct=round(100*oi_delta/oi_base,3) if oi_delta is not None and oi_base and oi_base>0 else None
+        if price_delta is None or oi_delta is None or price_delta==0 or oi_delta==0:
+            category='insufficient_or_flat'
+        else:
+            category=('price_up' if price_delta>0 else 'price_down')+'__'+('oi_up' if oi_delta>0 else 'oi_down')
+        rows.append({'date':date,'close':close,'price_delta':price_delta,'price_pct':price_pct,
+                     'oi':oi,'oi_delta':oi_delta,'oi_pct':oi_pct,'oi_delta_source':oi_delta_source,
+                     'oi_saved_delta':saved_delta,'oi_discrepancy':oi_discrepancy,'oi_mismatch':oi_mismatch,
+                     'category':category,'price_matched':close is not None})
+        previous_oi=oi
+    return {'rows':rows,'oi_update_status':oi_data['update_status'],'oi_warning':oi_data['warning'],
+            'price_warning':price_error,'price_source':'Yahoo Finance GC=F daily reference close (not official CME settlement)',
+            'oi_source':oi_data['source'],
+            'note':'CME GC all-expiries total OI and Yahoo GC=F continuous reference prices are not the same instrument. Yahoo prices can roll between contracts. These are descriptive co-movements, not Managed Money positioning or trading signals.'}
+
+
+
+class Handler(SimpleHTTPRequestHandler):
+    def __init__(self,*a,**kw):super().__init__(*a,directory=str(ROOT),**kw)
+    def do_GET(self):
+        parsed=urlsplit(self.path)
+        route=parsed.path
+        refresh=parse_qs(parsed.query).get('refresh',['0'])[0]=='1'
+        if route in ('/api/cot','/api/prices','/api/oi','/api/daily-analysis'):
+            try:
+                if route=='/api/oi': data=get_daily_oi(force=refresh)
+                elif route=='/api/daily-analysis': data=get_daily_analysis(force=refresh)
+                elif route=='/api/prices': data=get_reference_prices()
+                else: data=get_cot()
+                payload={'ok':True,'data':data};code=200
+            except Exception as e:
+                payload={'ok':False,'error':str(e)};code=503
+            body=json.dumps(payload,ensure_ascii=False).encode()
+            self.send_response(code)
+            self.send_header('Content-Type','application/json; charset=utf-8')
+            self.send_header('Cache-Control','no-store')
+            self.send_header('Content-Length',str(len(body)))
+            self.end_headers();self.wfile.write(body)
+        else:super().do_GET()
+
+if __name__=='__main__':
+    print('افتح http://localhost:8765 في المتصفح')
+    ThreadingHTTPServer(('127.0.0.1',8765),Handler).serve_forever()
