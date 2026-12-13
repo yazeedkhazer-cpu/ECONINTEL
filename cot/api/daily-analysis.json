@@ -205,5 +205,5 @@
     "oi_source": "https://www.cmegroup.com/daily_bulletin/current/Section62_Metals_Futures_Products.pdf",
     "note": "CME GC all-expiries total OI and Yahoo GC=F continuous reference prices are not the same instrument. Yahoo prices can roll between contracts. These are descriptive co-movements, not Managed Money positioning or trading signals."
   },
-  "generated_at": "2026-12-12T14:03:46.467066+00:00"
+  "generated_at": "2026-12-13T09:08:47.657757+00:00"
 }
