@@ -196,6 +196,21 @@
         "oi_mismatch": true,
         "category": "price_down__oi_up",
         "price_matched": true
+      },
+      {
+        "date": "2026-12-14",
+        "close": 3689.6,
+        "price_delta": -54.1,
+        "price_pct": -1.445,
+        "oi": 364967,
+        "oi_delta": 3408,
+        "oi_pct": 0.943,
+        "oi_delta_source": "CME reported daily change",
+        "oi_saved_delta": 2545,
+        "oi_discrepancy": 863,
+        "oi_mismatch": true,
+        "category": "price_down__oi_up",
+        "price_matched": true
       }
     ],
     "oi_update_status": "لم يتم فحص CME في هذا الطلب",
@@ -205,5 +220,5 @@
     "oi_source": "https://www.cmegroup.com/daily_bulletin/current/Section62_Metals_Futures_Products.pdf",
     "note": "CME GC all-expiries total OI and Yahoo GC=F continuous reference prices are not the same instrument. Yahoo prices can roll between contracts. These are descriptive co-movements, not Managed Money positioning or trading signals."
   },
-  "generated_at": "2026-12-13T09:08:47.657757+00:00"
+  "generated_at": "2026-12-15T15:27:52.043057+00:00"
 }
