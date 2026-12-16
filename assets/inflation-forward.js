@@ -74,24 +74,27 @@ function evaluate(d){
   indicator('sticky','Sticky CPI 12m · تغير بالنقاط',pointChange(d,'sticky'),'points',0.15)
  ],'هذه مؤشرات استمرارية متأخرة، وتُستخدم كاختبار مضاد لا كإنذار مبكر.'),
  ];
- const pick=ids=>groups.filter(x=>ids.includes(x.id));
- function outlook(ids,required){
-  const subset=pick(ids).filter(x=>x.dir!=='missing'),up=subset.filter(x=>x.dir==='up').length,down=subset.filter(x=>x.dir==='down').length,mixed=subset.filter(x=>x.dir==='mixed').length;
-  const active=subset.length;
-  const state=active<required?'insufficient':down>=2&&down>up?'easing':up>=2&&up>down?'rising':'mixed';
-  return {state,up,down,mixed,active,required,partial:subset.some(x=>x.partial)};
+ // Measured inflation direction: compare recent 3-month annualized pace with 6-month pace.
+ function measured(id){
+  const h=recent(d,id,7);if(!h||h.partial||h.v.some(x=>x<=0))return null;
+  const a=h.v.at(-1),m3=((a/h.v.at(-4))**4-1)*100,m6=((a/h.v[0])**2-1)*100;
+  const diff=m3-m6;return {id,m3,m6,diff,period:h.period,state:diff>0.35?'rising':diff<-0.35?'easing':'stable'};
  }
- const headline=outlook(['energy','producers','housing','demand','expectations'],3);
- const core=outlook(['producers','housing','demand','expectations','underlying'],4);
- const labels={easing:'إشارات تميل لانحسار الضغوط',rising:'إشارات تميل لزيادة الضغوط',mixed:'إشارات متعارضة — لا اتجاه محسوم',insufficient:'أدلة غير كافية'};
+ function observed(ids){
+  const readings=ids.map(measured).filter(Boolean);
+  const states=[...new Set(readings.map(x=>x.state))];
+  return {state:!states.length?'insufficient':states.length===1?states[0]:'mixed',readings,partial:false};
+ }
+ const headline=observed(['cpi','pce']),core=observed(['corecpi','corepce']);
+ const labels={easing:'التضخم يتباطأ',rising:'التضخم يتسارع',stable:'التضخم مستقر نسبيًا',mixed:'اتجاهات متباينة',insufficient:'أدلة غير كافية'};
  const period=d?.series?.corepce?.period||null;
  const external=d?.unconnected||[];
- const waiting=['zori','ism_man_prices','ism_services_prices','sp_flash_input','gscpi','sce_1y','cleveland_nowcast']
+ const waiting=['zori','ism_man_prices','ism_services_prices','sp_flash_input','gscpi','sce_1y']
   .filter(id=>external.some(x=>x.id===id));
  return {headline:{...headline,label:labels[headline.state]},core:{...core,label:labels[core.state]},
   groups,referencePeriod:period,asOf:d?.generatedAt||null,
   connected:Object.values(d?.series||{}).filter(x=>x.status==='connected').length,
-  waiting,calibrated:false,limitations:'هذه قراءة اتجاهية مشروطة لا تتنبأ برقم CPI أو PCE، ولا تثبت أنها تسبق السوق. البيانات مراجعة وقد تتأخر عن تاريخ النشر، وبيانات شهر الطاقة الحالي جزئية، وPMI/Zillow غير متصلين. لا توجد نسب نجاح أو احتمالات مُعايرة.'};
+  waiting,limitations:'التشخيص يصف وتيرة التضخم المرصودة خلال 3 و6 أشهر؛ المحاور المساندة تشرح الضغوط ولا تحدد اتجاه المؤشر مباشرة.'};
 }
 function mount(){
  const stats=document.getElementById('stats');if(!stats||document.getElementById('forward-inflation-outlook'))return;
@@ -107,79 +110,39 @@ function mount(){
  const report=document.createElement('section');report.className='labor-health-hero labor-executive';
  box.before(report);
  if(hero)report.before(hero);
- const detail=document.createElement('details');detail.className='panel labor-research-details';const title=document.createElement('summary');title.textContent=L('الأدلة التفصيلية للتقييم الاستشرافي','Detailed forward-looking evidence');detail.append(title);box.before(detail);const db=document.createElement('div');db.className='labor-research-body';detail.append(db);db.append(box);
+ const detail=document.createElement('details');detail.className='panel labor-research-details';const title=document.createElement('summary');title.textContent=L('الأدلة التفصيلية لمصادر الضغوط','Detailed pressure evidence');detail.append(title);box.before(detail);const db=document.createElement('div');db.className='labor-research-body';detail.append(db);db.append(box);
  const rates=stats.closest('section');if(rates)rates.after(detail);const evidence=document.createElement('div');evidence.className='inflation-evidence';detail.before(evidence);
- const sectionNames=[L('حالة التضخم ومصادر الضغط','Inflation conditions and pressure sources'),L('مختبر التوقعات التجريبي','Experimental forecast workbench'),L('المؤشرات الاقتصادية والرسوم','Economic indicators and charts'),L('المصادر غير المتصلة','Pending data sources')];
- if(wrap){const sections=[...wrap.children].filter(x=>x.tagName==='SECTION'&&x!==report&&x!==rates);sections.slice(0,4).forEach((section,i)=>{const el=document.createElement('details');el.className='panel labor-research-details';const s=document.createElement('summary');s.textContent=sectionNames[i];el.append(s);section.before(el);const body=document.createElement('div');body.className='labor-research-body';el.append(body);body.append(section)});}
+ const sectionNames=[L('حالة التضخم ومصادر الضغط','Inflation conditions and pressure sources'),L('المؤشرات الاقتصادية والرسوم','Economic indicators and charts'),L('المصادر غير المتصلة','Pending data sources')];
+ if(wrap){const sections=[...wrap.children].filter(x=>x.tagName==='SECTION'&&x!==report&&x!==rates);sections.slice(0,3).forEach((section,i)=>{const el=document.createElement('details');el.className='panel labor-research-details';const s=document.createElement('summary');s.textContent=sectionNames[i];el.append(s);section.before(el);const body=document.createElement('div');body.className='labor-research-body';el.append(body);body.append(section)});}
  const coverage=document.createElement('section');coverage.className='panel labor-methodology-box';const footer=wrap?.querySelector('footer');if(footer)footer.before(coverage);
  function renderReport(d,r){
- const states={easing:L('ضغوط تميل للانحسار','Pressures tending to ease'),rising:L('ضغوط تميل للارتفاع','Pressures tending to rise'),mixed:L('إشارات متعارضة','Mixed signals'),insufficient:L('أدلة غير كافية','Insufficient evidence')};
+ const states={easing:L('التضخم يتباطأ','Inflation is slowing'),rising:L('التضخم يتسارع','Inflation is accelerating'),stable:L('التضخم مستقر نسبيًا','Inflation is broadly stable'),mixed:L('اتجاهات متباينة','Mixed inflation trends'),insufficient:L('أدلة غير كافية','Insufficient evidence')};
  const status={down:L('ضغوط تتراجع','Easing pressure'),up:L('ضغوط ترتفع','Rising pressure'),mixed:L('إشارات مختلطة','Mixed signals'),missing:L('بيانات ناقصة','Insufficient data')};
  const heads={energy:L('الطاقة والوقود','Energy and fuel'),producers:L('أسعار المنتجين والواردات','Producer and import prices'),housing:L('السكن','Housing'),demand:L('الطلب والأجور','Demand and wages'),expectations:L('توقعات التضخم','Inflation expectations'),underlying:L('استمرارية التضخم الأساسي','Underlying inflation persistence')};
  const notes={
- energy:[L('تراجع ضغوط الطاقة قد يخفف التضخم العام.','Easing energy pressures may reduce headline inflation.'),L('ارتفاع ضغوط الطاقة قد يرفع التضخم العام.','Rising energy pressures may lift headline inflation.')],
- producers:[L('تباطؤ تكاليف المنتجين والواردات قد يقلل انتقال الضغوط للأسعار النهائية.','Slower producer and import cost momentum may reduce pressure on consumer prices.'),L('تسارع تكاليف المدخلات قد يرفع ضغوط الأسعار النهائية.','Accelerating input costs may raise consumer-price pressures.')],
+ energy:[L('تراجع ضغوط الطاقة يعكس هدوء أسعار الطاقة.','Easing energy pressures reflect cooling energy prices.'),L('ارتفاع ضغوط الطاقة يعكس ارتفاع أسعار الطاقة.','Rising energy pressures reflect higher energy prices.')],
+ producers:[L('تباطؤ تكاليف المنتجين والواردات يعكس هدوء تكاليف المدخلات.','Slower producer and import cost momentum reflects easing input costs.'),L('تسارع تكاليف المدخلات يعكس ارتفاع تكاليف المدخلات.','Accelerating input costs reflects rising input costs.')],
  housing:[L('تباطؤ زخم السكن يدعم انحسار التضخم الأساسي، لكنه مؤشر متأخر.','Slower shelter momentum supports easing core inflation, but shelter is a lagging measure.'),L('تسارع زخم السكن يشير إلى استمرار ضغوط التضخم الأساسي.','Accelerating shelter momentum points to persistent core inflation pressure.')],
- demand:[L('الإشارات من الإنفاق والأجور تميل للهدوء، ما قد يخفف ضغط الطلب.','Spending and wage signals tend to ease, potentially reducing demand pressure.'),L('الإشارات من الإنفاق والأجور تميل للارتفاع، ما قد يدعم ضغوط الطلب.','Spending and wage signals tend to rise, potentially sustaining demand pressure.')],
- expectations:[L('تراجع توقعات التضخم وتسعير التعادل يخفف إشارات المخاطر المستقبلية.','Cooling expectations and breakevens suggest reduced future inflation risk.'),L('ارتفاع التوقعات وتسعير التعادل يشير إلى مخاطر تضخمية أعلى.','Rising expectations and breakevens suggest higher inflation risk.')],
+ demand:[L('الإشارات من الإنفاق والأجور تميل للهدوء، ما يشير إلى هدوء ضغط الطلب.','Spending and wage signals tend to ease, indicating easing demand pressure.'),L('الإشارات من الإنفاق والأجور تميل للارتفاع، ما يشير إلى ارتفاع ضغط الطلب.','Spending and wage signals tend to rise, indicating rising demand pressure.')],
+ expectations:[L('تراجع توقعات التضخم وتسعير التعادل يعكس هدوء توقعات المشاركين في السوق.','Cooling expectations and breakevens reflect lower market-implied inflation expectations.'),L('ارتفاع التوقعات وتسعير التعادل يعكس ارتفاع توقعات المشاركين في السوق.','Rising expectations and breakevens reflect higher market-implied inflation expectations.')],
  underlying:[L('مؤشرات التضخم الأساسي والمستمر تميل للهدوء، دون إثبات أن الانحسار مستدام.','Underlying inflation measures tend to cool, without proving lasting disinflation.'),L('مؤشرات التضخم الأساسي والمستمر تشير إلى ضغوط أكثر رسوخًا.','Underlying inflation measures point to more persistent pressures.')]
  };
- const items=r.groups.map(g=>{let msg=g.dir==='down'?notes[g.id][0]:g.dir==='up'?notes[g.id][1]:g.dir==='missing'?L('لا تتوفر قراءات كافية لهذا المحور.','There is insufficient evidence for this area.'):L('الإشارات لا تعطي اتجاهًا حاسمًا؛ نحتاج إلى تأكيد من القراءات المقبلة.','Signals do not establish a clear direction; further readings are needed.');
+ const items=r.groups.map(g=>{let msg=g.dir==='down'?notes[g.id][0]:g.dir==='up'?notes[g.id][1]:g.dir==='missing'?L('لا تتوفر قراءات كافية لهذا المحور.','There is insufficient evidence for this area.'):L('الإشارات لا تعطي اتجاهًا حاسمًا؛ لا يوجد اتجاه حالي محسوم.','Signals do not establish a clear direction; the current direction is inconclusive.');
  if(g.id==='energy'){for(const id of ['brent','gasoline']){const x=g.indicators.find(i=>i.id===id);if(x?.available&&Math.abs(x.value)>=2){const name=id==='brent'?'Brent':L('البنزين','Gasoline');msg+=' '+(en?name+' '+(x.value<0?'fell':'rose')+' approximately '+Math.abs(x.value).toFixed(1)+'% versus the previous monthly average.':name+' '+(x.value<0?'انخفض':'ارتفع')+' بنحو '+Math.abs(x.value).toFixed(1)+'% مقارنة بمتوسط الشهر السابق.');}}}
  if(g.partial)msg+=' '+L('بعض القراءات للشهر الجاري غير المكتمل.','Some readings cover an incomplete month.');
  return '<div class="labor-report-paragraph"><h3>'+esc(heads[g.id])+' <span class="labor-report-status '+(g.dir==='down'?'support':g.dir==='up'?'weak':'neutral')+'">— '+esc(status[g.dir])+'</span></h3><p>'+esc(msg)+'</p></div>'}).join('');
- evidence.innerHTML='<div class="section-title"><h2>'+L('الأدلة التي تدعم التقييم أو تعارضه','Evidence behind the assessment')+'</h2></div><div class="labor-pillar-grid">'+r.groups.map(g=>'<article class="labor-pillar '+(g.dir==='down'?'support':g.dir==='up'?'weak':g.dir==='missing'?'missing':'neutral')+'"><h3>'+esc(heads[g.id])+'</h3><strong>'+esc(status[g.dir])+'</strong><p>'+esc(g.dir==='down'?notes[g.id][0]:g.dir==='up'?notes[g.id][1]:L('لا يوجد اتجاه حاسم','No decisive direction'))+'</p></article>').join('')+'</div><div class="section-title"><h2>'+L('التفاصيل البحثية','Research details')+'</h2></div>';const age=Date.now()-Date.parse(r.asOf);const fresh=Number.isFinite(age)&&age>=-864e5&&age<7*864e5;
- report.innerHTML='<div class="eyebrow">'+L('التقرير التنفيذي','EXECUTIVE INFLATION REPORT')+'</div><h2>'+esc(fresh?states[r.headline.state]:L('البيانات تحتاج تحديثًا','Data need refreshing'))+'</h2><p style="margin-bottom:14px">'+esc(L('التضخم الأساسي: ','Core inflation: ')+(fresh?states[r.core.state]:L('التقييم معلق','Assessment suspended')))+'</p>'+(fresh?items:'<p>'+L('لا يصدر تقييم حالي من بيانات غير حديثة.','No current assessment is issued using stale data.')+'</p>')+'<p style="color:#a9b8cc;margin-top:12px">'+L('هذه قراءة اتجاهية بحثية أولية وليست توقعًا رقميًا مثبت الدقة.','This is a preliminary directional research assessment, not an accuracy-validated numerical forecast.')+'</p>';
- coverage.innerHTML='<h2>'+L('المنهجية وتغطية البيانات','Research methodology & data coverage')+'</h2><div class="labor-coverage-grid"><div><b>'+r.connected+'/'+d.catalog.length+'</b><span>'+L('سلاسل متصلة','Connected series')+'</span></div><div><b>'+r.groups.length+'</b><span>'+L('محاور استشرافية','Forward-looking groups')+'</span></div><div><b>'+r.groups.reduce((n,g)=>n+g.usable,0)+'</b><span>'+L('إشارات قابلة للتحليل في المحرك','Usable directional signals')+'</span></div><div><b>'+d.unconnected.length+'</b><span>'+L('مصادر قيد الربط','Pending sources')+'</span></div></div><p>'+L('المؤشرات المتصلة تدعم البحث؛ المحرك الاتجاهي يستخدم مجموعة محددة من السلاسل دون احتساب كل السلاسل كأصوات مستقلة. المصادر وفترات القياس موضحة في التفاصيل أعلاه.','Connected series support research; the directional engine uses a defined subset rather than counting each series as an independent vote. Sources and reference periods are shown in the details above.')+'</p>';
+ evidence.innerHTML='<div class="section-title"><h2>'+L('الأدلة التي تدعم التقييم أو تعارضه','Evidence behind the assessment')+'</h2></div><div class="labor-pillar-grid">'+r.groups.map(g=>'<article class="labor-pillar '+(g.dir==='down'?'support':g.dir==='up'?'weak':g.dir==='missing'?'missing':'neutral')+'"><h3>'+esc(heads[g.id])+'</h3><strong>'+esc(status[g.dir])+'</strong><p>'+esc(g.dir==='down'?notes[g.id][0]:g.dir==='up'?notes[g.id][1]:L('لا يوجد اتجاه حاسم','No decisive direction'))+'</p></article>').join('')+'</div><div class="section-title"><h2>'+L('التفاصيل البحثية','Research details')+'</h2></div>';const measuredText=[...r.headline.readings,...r.core.readings].map(x=>esc(({cpi:'CPI',pce:'PCE',corecpi:'Core CPI',corepce:'Core PCE'})[x.id])+' ('+esc(x.period)+'): '+x.m3.toFixed(2)+'% / '+x.m6.toFixed(2)+'%').join(' · ');const age=Date.now()-Date.parse(r.asOf);const fresh=Number.isFinite(age)&&age>=-864e5&&age<7*864e5;
+ report.innerHTML='<div class="eyebrow">'+L('التقرير التنفيذي','EXECUTIVE INFLATION REPORT')+'</div><h2>'+esc(fresh?states[r.headline.state]:L('البيانات تحتاج تحديثًا','Data need refreshing'))+'</h2><p style="margin-bottom:14px">'+esc(L('التضخم الأساسي: ','Core inflation: ')+(fresh?states[r.core.state]:L('التقييم معلق','Assessment suspended')))+'</p>'+(fresh?'<p>'+L('زخم 3 أشهر مقابل 6 أشهر (سنويًا): ','Annualized 3-month vs 6-month momentum: ')+esc(measuredText||L('غير متاح','Unavailable'))+'</p>'+items:'<p>'+L('لا يصدر تقييم حالي من بيانات غير حديثة.','No current assessment is issued using stale data.')+'</p>')+'<p style="color:#a9b8cc;margin-top:12px">'+L('الاتجاه يُقاس من المعدلات المرصودة. تباطؤ التضخم يعني أن وتيرة ارتفاع الأسعار تتراجع، وليس بالضرورة أن الأسعار تنخفض.','Direction uses observed inflation rates. Slowing inflation means prices are rising more slowly, not necessarily falling.')+'</p>';
+ coverage.innerHTML='<h2>'+L('المنهجية وتغطية البيانات','Research methodology & data coverage')+'</h2><div class="labor-coverage-grid"><div><b>'+r.connected+'/'+d.catalog.length+'</b><span>'+L('سلاسل متصلة','Connected series')+'</span></div><div><b>'+r.groups.length+'</b><span>'+L('محاور ضغوط الأسعار','Price-pressure groups')+'</span></div><div><b>'+r.groups.reduce((n,g)=>n+g.usable,0)+'</b><span>'+L('إشارات قابلة للتحليل في المحرك','Usable directional signals')+'</span></div><div><b>'+d.unconnected.filter(x=>x.id!=='cleveland_nowcast').length+'</b><span>'+L('مصادر قيد الربط','Pending sources')+'</span></div></div><p>'+L('المؤشرات المتصلة تدعم البحث؛ المحرك الاتجاهي يستخدم مجموعة محددة من السلاسل دون احتساب كل السلاسل كأصوات مستقلة. المصادر وفترات القياس موضحة في التفاصيل أعلاه.','Connected series support research; the directional engine uses a defined subset rather than counting each series as an independent vote. Sources and reference periods are shown in the details above.')+'</p>';
  }
  report.textContent=L('جاري إعداد التقرير الاقتصادي...','Preparing economic report...');
- const label={down:'تخفيف الضغوط',up:'زيادة الضغوط',mixed:'إشارات متباينة',missing:'غير متاح'};
  const fill=d=>{
-  const r=evaluate(d),h=r.headline,c=r.core;renderReport(d,r);
-  const readableDate=r.asOf?new Intl.DateTimeFormat('ar-JO',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Amman'}).format(new Date(r.asOf)):'غير متاح';
-  const headlineLabel=h.state==='easing'?'ضغوط تميل للانحسار':h.label;
-  const coreLabel=c.state==='easing'?'إشارات هدوء مع مخاطر مستمرة':c.label;
-  const energy=r.groups.find(x=>x.id==='energy');
-  const production=r.groups.find(x=>x.id==='producers');
-  const underlying=r.groups.find(x=>x.id==='underlying');
-  const find=(group,id)=>group?.indicators.find(x=>x.id===id);
-  const brent=find(energy,'brent'),gasoline=find(energy,'gasoline'),ppi=find(production,'ppi'),sticky=find(underlying,'sticky');
-  const causes=[];
-  const periodMonth=d?.series?.brent?.period||'';
-  const monthText=/^\d{4}-\d{2}$/.test(periodMonth)?
-    new Intl.DateTimeFormat('ar-JO',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(periodMonth+'-01T00:00:00Z')):'الفترة الأخيرة';
-  if(brent?.available && Math.abs(brent.value)>=2)
-    causes.push('متوسط Brent في '+monthText+(brent.value<0?' أقل':' أعلى')+' بنحو '+Math.abs(brent.value).toFixed(1)+'% من الشهر السابق');
-  if(gasoline?.available && Math.abs(gasoline.value)>=2)
-    causes.push('البنزين '+(gasoline.value<0?'أقل':'أعلى')+' بنحو '+Math.abs(gasoline.value).toFixed(1)+'%');
-  if(ppi?.available && Math.abs(ppi.value)>=0.15)
-    causes.push('زخم PPI '+(ppi.value<0?'انخفض':'ارتفع')+' عن الشهر السابق');
-  if(sticky?.available && sticky.signal>0)
-    causes.push('بعض مؤشرات التضخم المستمر ارتفعت');
-  if(!causes.length)causes.push('الإشارات القيادية متباينة أو لا تتوافر بيانات كافية لتحديد السبب');
-  const label={down:'تخفيف الضغوط',up:'زيادة الضغوط',mixed:'إشارات متباينة',missing:'غير متاح'};
-  box.innerHTML='<div style="font-size:12px;color:#9ab9d8;font-weight:600">الملخص التنفيذي · قراءة استشرافية أولية — '+esc(readableDate)+'</div>'+
-   '<h2 style="margin:10px 0 8px">إلى أين يتجه التضخم الأمريكي؟</h2>'+
-   '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:16px 0">'+
-   [['التضخم العام','الأشهر القريبة',headlineLabel],['التضخم الأساسي','الأشهر القادمة',coreLabel]].map(([title,horizon,reading])=>
-    '<div style="border:1px solid #38516b;border-radius:12px;padding:16px"><small>'+esc(title)+'</small>'+
-    '<h3 style="margin:8px 0 4px">'+esc(reading)+'</h3><small style="color:#a2b6ce">'+esc(horizon)+'</small></div>').join('')+
-   '</div><p><strong>ليش؟</strong> '+esc(causes.join('، '))+'. '+(c.state==='easing'?'لكن التضخم الأساسي ما زال يحتاج تأكيدًا قبل اعتبار الهدوء مستدامًا.':'اتجاه التضخم الأساسي لم يُحسم بعد.')+'</p>'+
-   '<p style="font-size:12px;color:#c3af80;margin-top:9px">'+
-    (h.partial||c.partial?'بعض المقارنات تعتمد على شهر أسعار جزئي وغير مكتمل. ':'')+
-    'هذه فرضيات اتجاهية أولية وليست توقعات مثبتة الدقة. تاريخ العرض هو تاريخ تحديث البيانات وليس موعد صدور CPI/PCE.</p>'+
-   '<details style="margin-top:14px;border-top:1px solid #38516b;padding-top:12px"><summary style="cursor:pointer;font-weight:600">عرض الأدلة المؤيدة والمعارضة بالتفصيل</summary>'+
-   '<p style="font-size:12px;color:#b7c6d7">محاور التضخم العام: '+h.down+' تهدأ · '+h.up+' ترتفع · '+h.mixed+' مختلطة. المحاور الأساسية: '+c.down+' تهدأ · '+c.up+' ترتفع · '+c.mixed+' مختلطة.</p>'+
-   '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px">'+
-    r.groups.map(g=>'<details style="border:1px solid #2c4159;border-radius:10px;padding:12px"><summary style="cursor:pointer"><b>'+
-    esc(g.label)+'</b> · '+esc(label[g.dir])+'</summary><p style="font-size:12px">'+esc(g.note)+'</p>'+
-    g.indicators.map(i=>'<div style="font-size:13px;margin:6px 0">'+esc(i.label)+': '+(i.available?fmt(i.value,i.unit):'غير متاح')+
-       (i.partial?' (شهر جزئي)':'')+'</div>').join('')+'</details>').join('')+'</div>'+
-   '<p style="font-size:12px;color:#a8b8cd;margin-top:14px">مصادر لم تُربط بعد: '+esc(r.waiting.join(' · ')||'لا يوجد')+
-   '<br>'+esc(r.limitations)+'</p></details>';
+ const r=evaluate(d);renderReport(d,r);
+ const labels={down:L('ضغوط تتراجع','Easing pressure'),up:L('ضغوط ترتفع','Rising pressure'),mixed:L('إشارات مختلطة','Mixed signals'),missing:L('غير متاح','Unavailable')};
+ box.innerHTML=r.groups.map(g=>'<details style="border:1px solid #2c4159;border-radius:10px;padding:12px;margin:8px 0"><summary>'+esc(g.label)+' · '+esc(labels[g.dir])+'</summary>'+g.indicators.map(i=>'<div style="font-size:13px;margin:6px 0">'+esc(i.label)+': '+(i.available?fmt(i.value,i.unit):L('غير متاح','Unavailable'))+(i.partial?L(' (شهر جزئي)',' (partial month)'):'')+'</div>').join('')+'</details>').join('');
  };
  const reloadReport=()=>fetch('data/inflation-latest.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(fill)
- .catch(e=>{box.textContent='تعذّر قراءة بيانات التوقع الاتجاهي: '+e.message;report.textContent=L('تعذر تحميل التقرير.','Unable to load report.');});reloadReport();document.getElementById('refresh')?.addEventListener('click',reloadReport);
+ .catch(e=>{box.textContent='تعذّر قراءة بيانات التضخم: '+e.message;report.textContent=L('تعذر تحميل التقرير.','Unable to load report.');});reloadReport();document.getElementById('refresh')?.addEventListener('click',reloadReport);
 }
 if(typeof document!=='undefined'){
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
