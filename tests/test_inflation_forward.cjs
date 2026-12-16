@@ -20,3 +20,9 @@ assert.equal(e.headline.state,'insufficient','Do not infer economy-wide directio
 const empty={series:{},catalog:[],unconnected:[]};
 assert.equal(m.evaluate(empty).core.state,'insufficient');
 console.log('Forward inflation research: continuity, partial periods and coverage tests passed');
+
+// Observed inflation is determined by measured CPI/PCE momentum, not commodity votes.
+function observed(rates){let v=100;const history=[['2026-01',v],...rates.map((r,i)=>['2026-'+String(i+2).padStart(2,'0'),v*=1+r/100])];return {catalog:[{id:'cpi',kind:'price',frequency:'monthly'}],series:{cpi:{status:'connected',period:history.at(-1)[0],history}},unconnected:[]};}
+assert.equal(m.evaluate(observed([1,1,1,.2,.2,.2])).headline.state,'easing');
+assert.equal(m.evaluate(observed([.2,.2,.2,1,1,1])).headline.state,'rising');
+assert.equal(m.evaluate(observed([.3,.3,.3,.3,.3,.3])).headline.state,'stable');
