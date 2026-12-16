@@ -39,3 +39,10 @@ assert.equal(m.evaluate(retailData).groups.find(g=>g.id==='demand').total,3);
 retailData.series.retailcore.history[2][0]='2026-12';
 assert.equal(m.consumerSpending(retailData).state,'missing');
 console.log('Consumer spending: comparisons and no duplicate votes passed');
+
+const ppiData={catalog:['ppi','coreppi'].map(id=>({id,frequency:'monthly'})),series:Object.fromEntries([['ppi',[159.792,159.931,159.731]],['coreppi',[156.315,156.299,156.991]]].map(([id,values])=>[id,{status:'connected',period:months.at(-1),history:values.map((v,i)=>[months[i],v])}])),unconnected:[]};
+const prices=m.producerPrices(ppiData);
+assert.equal(prices.total.now,-.1);
+assert.equal(prices.core.now,.4);
+assert.equal(m.evaluate(ppiData).groups.find(g=>g.id==='producers').dir,'mixed','Conflicting headline/core PPI share one neutral vote');
+assert.equal(m.evaluate(ppiData).groups.length,6);

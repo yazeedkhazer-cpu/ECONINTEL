@@ -31,7 +31,8 @@ class Tests(unittest.TestCase):
   self.assertEqual(res['history'],[['2026-09',65.0],['2026-10',80.0]])
  def test_catalog_types_unique(self):
   ids=[x['id'] for x in m.SOURCES];self.assertEqual(len(ids),len(set(ids)))
-  self.assertEqual(len(m.SOURCES),43)
+  self.assertEqual(len(m.SOURCES),44)
+  self.assertEqual(next(s['fredId'] for s in m.SOURCES if s['id']=='coreppi'),'PPIFES')
   self.assertIn('retailcore',ids)
   self.assertEqual(len(m.MANUAL),9)
   self.assertTrue(all(x['kind'] in {'price','commodity','level','annualizedrate','yoyrate'} for x in m.SOURCES))

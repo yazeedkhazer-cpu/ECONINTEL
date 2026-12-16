@@ -23,6 +23,15 @@ function momentum(d,id){
  return x===null||p===null?null:{now:x,previous:p,diff:x-p,period:d.series[id].period,partial:!!d.series[id].partialPeriod};
 }
 // Complementary nominal demand evidence; no additional vote in the inflation engine.
+function producerPrices(d){
+ const rows=['ppi','coreppi'].map(id=>{
+  const h=recent(d,id,3);if(!h||h.partial||h.v.some(x=>x<=0))return null;
+  return {period:h.period,now:Number(mom(d,id).toFixed(1)),previous:Number(mom(d,id,1).toFixed(1))};
+ });
+ const [total,core]=rows;
+ if(!total||!core||total.period!==core.period)return null;
+ return {period:total.period,total,core};
+}
 function consumerSpending(d){
  const rows=['retail','retailcore'].map(id=>{
   const h=recent(d,id,3);if(!h||h.partial||h.v.some(x=>x<=0))return null;
@@ -50,7 +59,15 @@ function indicator(id,label,data,kind,threshold=0.15){
    partial:!!data.partial,unit:kind==='points'?' نقطة مئوية':'%',reason:''};
 }
 function family(id,label,indicators,note){
- const usable=indicators.filter(x=>x.available),up=usable.filter(x=>x.signal>0).length,down=usable.filter(x=>x.signal<0).length;
+ const usable=indicators.filter(x=>x.available);
+ // Headline and core PPI overlap: one combined vote, neutral when their signals conflict.
+ let votes=usable.map(x=>x.signal);
+ if(id==='producers'){
+  const pair=usable.filter(x=>['ppi','coreppi'].includes(x.id));
+  votes=usable.filter(x=>!['ppi','coreppi'].includes(x.id)).map(x=>x.signal);
+  if(pair.length)votes.push(Math.sign(pair.reduce((n,x)=>n+x.signal,0)));
+ }
+ const up=votes.filter(x=>x>0).length,down=votes.filter(x=>x<0).length;
  const dir=!usable.length?'missing':down>up?'down':up>down?'up':'mixed';
  return {id,label,dir,usable:usable.length,total:indicators.length,indicators,note,
    partial:usable.some(x=>x.partial)};
@@ -64,6 +81,7 @@ function evaluate(d){
  ],'الطاقة تؤثر غالبًا أولًا على التضخم العام. متوسط الشهر الجاري جزئي وليس قراءة نهائية.'),
  family('producers','أسعار المنتجين وتكاليف المدخلات',[
   indicator('ppi','PPI الطلب النهائي · تغير الزخم الشهري',momentum(d,'ppi'),'momchange',0.15),
+  indicator('coreppi','Core PPI · تغير الزخم الشهري',momentum(d,'coreppi'),'momchange',0.15),
   indicator('ppicomm','PPI السلع · تغير الزخم الشهري',momentum(d,'ppicomm'),'momchange',0.25),
   indicator('import','أسعار الواردات · تغير الزخم الشهري',momentum(d,'import'),'momchange',0.15)
  ],'تغير PPI لا ينتقل بالكامل أو مباشرة إلى CPI وPCE؛ لا نتعامل معه كمساهمة سعرية.'),
@@ -152,7 +170,21 @@ function mount(){
  spendingText=L('فترة البيانات: ','Data period: ')+period+' · '+L('مبيعات التجزئة: ','Retail Sales: ')+pct(total.now)+L(' مقابل ',' vs ')+pct(total.previous)+' · '+L('مبيعات التجزئة باستثناء السيارات: ','Core Retail Sales (ex-autos): ')+pct(core.now)+L(' مقابل ',' vs ')+pct(core.previous)+'. '+flat+change+' '+L('هذه تغيرات شهرية معدلة موسميًا وليست معدلة للتضخم؛ لا تقيس القوة الشرائية الحقيقية مباشرة.','These are seasonally adjusted monthly changes, not inflation-adjusted; they do not directly measure real purchasing power.');
  }
  const consumerHtml='<div class="labor-report-paragraph"><h3>'+L('الإنفاق الاستهلاكي','Consumer Spending')+' <span class="labor-report-status neutral">— '+esc(spendingLabels[spending.state])+'</span></h3><p>'+esc(spendingText)+'</p><p><a href="https://fred.stlouisfed.org/series/RSAFS" target="_blank" rel="noopener">'+L('إجمالي المبيعات','Total sales')+'</a> · <a href="https://fred.stlouisfed.org/series/RSFSXMV" target="_blank" rel="noopener">'+L('باستثناء السيارات','Ex-auto sales')+'</a> · Census / FRED</p></div>';
+ const ppi=producerPrices(d);
+ const ppiText=(()=>{
+  if(!ppi)return L('قراءات أسعار المنتجين العامة والأساسية المتزامنة غير متاحة بعد.','Comparable headline and core producer price readings are not yet available.');
+  const pct=x=>(x>0?'+':'')+x.toFixed(1)+'%';
+  const {total,core,period}=ppi;
+  let msg=L('فترة البيانات: ','Data period: ')+period+' · '+L('أسعار المنتجين العامة: ','Headline PPI: ')+pct(total.now)+L(' مقابل ',' vs ')+pct(total.previous)+' · '+L('أسعار المنتجين الأساسية (باستثناء الغذاء والطاقة): ','Core PPI (ex-food and energy): ')+pct(core.now)+L(' مقابل ',' vs ')+pct(core.previous)+'. ';
+  if(total.now<0&&core.now>0)msg+=L('رغم انخفاض أسعار المنتجين العامة، تستمر الأسعار الأساسية في الارتفاع؛ الإشارة متباينة ولا تعني انحسارًا عامًا للضغوط.','Headline producer prices fell, but core prices continued to rise: the evidence is mixed, not a broad easing of pressure.');
+  else if(total.now>0&&core.now<0)msg+=L('ارتفعت الأسعار العامة رغم انخفاض الأسعار الأساسية؛ الإشارة متباينة.','Headline prices rose while core prices fell; signals are mixed.');
+  else if(total.now<total.previous&&core.now<core.previous)msg+=L('تباطأت وتيرة تغير المؤشرين.','Momentum slowed in both measures.');
+  else if(total.now>total.previous&&core.now>core.previous)msg+=L('تسارعت وتيرة تغير المؤشرين.','Momentum accelerated in both measures.');
+  else msg+=L('لا يعطي المؤشران إشارة موحدة لتغير الزخم.','The two readings do not establish a common momentum direction.');
+  return msg;
+ })();
  const items=r.groups.map(g=>{let msg=g.dir==='down'?notes[g.id][0]:g.dir==='up'?notes[g.id][1]:g.dir==='missing'?L('لا تتوفر قراءات كافية لهذا المحور.','There is insufficient evidence for this area.'):L('الإشارات لا تعطي اتجاهًا حاسمًا؛ لا يوجد اتجاه حالي محسوم.','Signals do not establish a clear direction; the current direction is inconclusive.');
+ if(g.id==='producers')msg+=' '+ppiText;
  if(g.id==='energy'){for(const id of ['brent','gasoline']){const x=g.indicators.find(i=>i.id===id);if(x?.available&&Math.abs(x.value)>=2){const name=id==='brent'?'Brent':L('البنزين','Gasoline');msg+=' '+(en?name+' '+(x.value<0?'fell':'rose')+' approximately '+Math.abs(x.value).toFixed(1)+'% versus the previous monthly average.':name+' '+(x.value<0?'انخفض':'ارتفع')+' بنحو '+Math.abs(x.value).toFixed(1)+'% مقارنة بمتوسط الشهر السابق.');}}}
  if(g.partial)msg+=' '+L('بعض القراءات للشهر الجاري غير المكتمل.','Some readings cover an incomplete month.');
  return '<div class="labor-report-paragraph"><h3>'+esc(heads[g.id])+' <span class="labor-report-status '+(g.dir==='down'?'support':g.dir==='up'?'weak':'neutral')+'">— '+esc(status[g.dir])+'</span></h3><p>'+esc(msg)+'</p></div>'+(g.id==='demand'?consumerHtml:'')}).join('');
@@ -172,5 +204,5 @@ function mount(){
 if(typeof document!=='undefined'){
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 }
-root.ECON_INFLATION_FORWARD_MOUNT=mount;root.ECON_INFLATION_FORWARD={evaluate,recent,mom,momentum,consumerSpending};
+root.ECON_INFLATION_FORWARD_MOUNT=mount;root.ECON_INFLATION_FORWARD={evaluate,recent,mom,momentum,consumerSpending,producerPrices};
 })(typeof window!=='undefined'?window:globalThis);
