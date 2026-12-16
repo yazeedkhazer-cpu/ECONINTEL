@@ -54,13 +54,8 @@ function diagnostic(){
  $('diagnostics').innerHTML=[['شدة التضخم',level,'مقارنة بحثية لزخم Core PCE، ليست تصنيف الفيدرالي'],['مرحلة الدورة',phase,'تغير الزخم 3 أشهر مقابل 6 أشهر'],['مصدر الضغط',driver,'قراءة نوعية وليست مساهمة مرجحة بأوزان CPI']].map(t=>`<div class="diagnostic"><small>${t[0]}</small><b>${t[1]}</b><p>${t[2]}</p></div>`).join('');
  $('explanation').innerHTML=`<b>قراءة المحرك:</b> ${complete?'Core PCE على 3 أشهر = '+pct(a.m3,2)+'، وعلى 6 أشهر = '+pct(a.m6,2)+'.':'تغطية Core PCE غير كافية لاستنتاج مستوى/مرحلة التضخم.'}<br><br>
  <b>الأدلة القطاعية:</b> ${evidence.map(e=>`${esc(e[0])}: <span dir="ltr">${pct(e[1])}</span>`).join(' · ')}.<br><br>
- <b>تحذير منهجي:</b> هذه استدلالات قواعد أولية، لا تحتسب اتساع CPI الحقيقي عبر جميع بنود السلة أو مساهمات الأوزان الشهرية. أسعار النفط وPMI والسكن الأمامي لا تحدد بمفردها قراءة CPI القادمة.`;
+ <b>تحذير منهجي:</b> هذه استدلالات قواعد أولية، لا تحتسب اتساع CPI الحقيقي عبر جميع بنود السلة أو مساهمات الأوزان الشهرية. تُعرض محركات الأسعار كمؤشرات مساندة، لا كبديل للقياس المباشر.`;
 }
-function forecastBaseline(id){let s=byid(id);if(!valid(s)||!periodContinuity(s,12)||s.kind!=='price')return null;
- const h=s.history,rate=[];for(let k=1;k<=12;k++){const x=h.at(-k)[1],y=h.at(-k-1)[1];rate.push((x/y-1)*100)}
- const base=rate.slice(0,3).reduce((a,b)=>a+b)/3,lo=Math.min(...rate),hi=Math.max(...rate);
- return {base,low:lo,high:hi,period:s.period};}
-function forecast(){const fields=[['cpi','CPI العام'],['corecpi','Core CPI'],['pce','PCE العام'],['corepce','Core PCE']];$('forecast').innerHTML=`<div class="forecast-grid">${fields.map(([id,label])=>{const f=forecastBaseline(id);return `<div class="forecast-tile"><small>${label} · خط أساس القراءة الشهرية القادمة</small><strong>${f?pct(f.base,3):'—'}</strong><div class="muted">${f?'نطاق القراءات الشهرية خلال 12 شهرًا: '+pct(f.low,2)+' إلى '+pct(f.high,2):'سجل متصل غير كافٍ'}</div><small>${f?'آخر شهر مرصود '+esc(f.period):'بيانات غير متاحة'}</small></div>`}).join('')}</div><p class="mute">المعادلة التجريبية = متوسط التغيرات الشهرية لآخر 3 أشهر؛ والنطاق هو أدنى/أعلى تغير خلال 12 شهرًا، <b>ليس</b> فاصل ثقة أو توقعًا قائمًا على نموذج اقتصادي. التنبؤ الفعلي يحتاج أوزان CPI/PCE ومكونات شهر الإصدار وبيانات Point-in-Time وتقييم الأخطاء.</p>`;}
 function card(s){const st=DATA.series[s.id]||{status:'missing'};const x=metrics({...s,...st});let sub='';
  if(valid(st))sub=s.kind==='price' ? `MoM: ${pct(x.mom)} · 3m SAAR: ${pct(x.m3)} · YoY: ${pct(x.yoy)}` : s.kind==='commodity'?`تغير متوسط السعر الشهري: ${pct(x.change)} · 3m SAAR: ${pct(x.m3)}`:(s.kind==='yoyrate'||s.kind==='annualizedrate')?`التغير عن قراءة المؤشر السابقة: ${num(s.value-histval({...s,...st},1))} نقطة مئوية`:`التغير النسبي منذ الفترة السابقة: ${pct(x.change)} (ليس تغيرًا بالنقاط)`;
  else sub='لا توجد بيانات مؤكدة متاحة';
@@ -69,7 +64,7 @@ function indicators(){const cat=DATA?.catalog||[];const groups=['الكل',...ne
  const q=QUERY.toLowerCase();const items=cat.filter(s=>(GROUP==='الكل'||s.group===GROUP)&&[s.label,s.fredId,s.provider,s.group].join(' ').toLowerCase().includes(q));
  $('indicators').innerHTML=items.length?items.map(card).join(''):'<div class="muted">لا توجد مؤشرات مطابقة.</div>';
  document.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{GROUP=b.dataset.group;indicators()});}
-function unconnected(){$('unconnected').innerHTML=(DATA?.unconnected||[]).map(x=>`<article class="indicator"><h3>${esc(x.label)}</h3><div class="muted">◌ غير متصل · ${esc(x.provider)}</div><div class="source"><span>خارج التقييم حتى توثيق الإصدار</span><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">المصدر ↗</a></div></article>`).join('');}
+function unconnected(){$('unconnected').innerHTML=(DATA?.unconnected||[]).filter(x=>x.id!=='cleveland_nowcast').map(x=>`<article class="indicator"><h3>${esc(x.label)}</h3><div class="muted">◌ غير متصل · ${esc(x.provider)}</div><div class="source"><span>خارج التقييم حتى توثيق الإصدار</span><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">المصدر ↗</a></div></article>`).join('');}
 function snapshotRate(s,n,annualized=false){
  if(!valid(s)||s.frequency!=='monthly'||s.kind!=='price')return null;
  const h=s.history,x=h.at(-1);
@@ -117,11 +112,11 @@ function snapshot(){
  }).join('');
 
  const connected=Object.values(DATA.series||{}).filter(x=>x.status==='connected').length;const total=DATA.catalog.length;
- $('coverage').textContent=`متصل حاليًا: ${connected}/${total} سلسلة · ${DATA.unconnected.length} مصادر إضافية قيد الربط`;
- $('synced').textContent='آخر محاولة تحديث: '+(DATA.generatedAt?new Date(DATA.generatedAt).toLocaleString(document.documentElement.lang==='ar'?'ar-JO':'en-US',{timeZone:'Asia/Amman'}):'لم يتم التشغيل');
+ $('coverage').textContent=`متصل حاليًا: ${connected}/${total} سلسلة · ${DATA.unconnected.filter(x=>x.id!=='cleveland_nowcast').length} مصادر إضافية قيد الربط`;
+ $('synced').textContent='آخر محاولة تحديث: '+(DATA.generatedAt?new Date(DATA.generatedAt).toLocaleString(document.documentElement?.lang==='ar'?'ar-JO':'en-US',{timeZone:'Asia/Amman'}):'لم يتم التشغيل');
  const lag=DATA.generatedAt?Date.now()-Date.parse(DATA.generatedAt):Infinity;
  $('warning').hidden=connected>0&&lag<7*864e5;if(!$('warning').hidden)$('warning').textContent='تنبيه: بيانات التضخم غير متصلة بعد أو آخر تحديث تجاوز 7 أيام. لا يُعتمد أي تصنيف دون فحص المصدر.';
- diagnostic();forecast();indicators();unconnected();}
+ diagnostic();indicators();unconnected();}
 async function load(){const target=$('stats');if(!target)return;try{const r=await fetch('data/inflation-latest.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();if(j.schemaVersion!==1)throw Error('Invalid version');if($('stats')!==target)return;DATA=j;snapshot();}catch(e){if($('stats')!==target)return;$('warning').hidden=false;$('warning').textContent='لم نتمكن من قراءة ملف البيانات: '+String(e.message);}}
-function mount(){if(!$('stats'))return;GROUP='الكل';QUERY='';$('refresh').onclick=load;$('search').oninput=e=>{QUERY=e.target.value;if(DATA)indicators()};load();}window.ECON_INFLATION_MOUNT=mount;mount();
+function mount(){if(!$('stats'))return;GROUP='الكل';QUERY='';$('refresh').onclick=load;$('search').oninput=e=>{QUERY=e.target.value;if(DATA)indicators()};load();}(typeof window!=='undefined'?window:globalThis).ECON_INFLATION_MOUNT=mount;mount();
 })();
