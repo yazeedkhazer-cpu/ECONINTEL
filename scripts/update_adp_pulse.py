@@ -15,13 +15,14 @@ OUT = Path("assets/adp-pulse.js")
 class Page(HTMLParser):
     def __init__(self, html, base=INDEX):
         super().__init__(convert_charrefs=True)
+        self.base = base
         self.links, self.rows = [], []
         self.row = self.cell = None
         self.feed(html)
     def handle_starttag(self, tag, attrs):
         if tag == "a":
             href = dict(attrs).get("href", "")
-            url = urljoin(base, href)
+            url = urljoin(self.base, href)
             if urlparse(url).hostname in HOSTS and "national-employment-report-preliminary-estimate" in url.lower():
                 self.links.append(url.split("?")[0].split("#")[0])
         if tag == "tr": self.row = []
