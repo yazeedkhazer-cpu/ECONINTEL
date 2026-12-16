@@ -16,7 +16,7 @@ class Page(HTMLParser):
     def __init__(self, html, base=INDEX):
         super().__init__(convert_charrefs=True)
         self.base = base
-        self.links, self.rows = [], []
+        self.links, self.rows, self.text = [], [], []
         self.row = self.cell = None
         self.feed(html)
     def handle_starttag(self, tag, attrs):
@@ -28,6 +28,7 @@ class Page(HTMLParser):
         if tag == "tr": self.row = []
         if tag in ("td", "th") and self.row is not None: self.cell = []
     def handle_data(self, data):
+        self.text.append(data)
         if self.cell is not None: self.cell.append(data)
     def handle_endtag(self, tag):
         if tag in ("td", "th") and self.cell is not None and self.row is not None:
@@ -56,6 +57,21 @@ def extract(html):
     if pairs[0][0] > date.today(): raise ValueError("Future observation")
     return [[d.isoformat(), v] for d,v in pairs]
 
+def publication_date(html, period):
+    # The release dateline contains the publication date, not the week-ending date.
+    text = " ".join(" ".join(Page(html).text).split())
+    pattern = r"\bROSELAND\b[^\d]{0,70}\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s+(\d{1,2}),\s*(\d{4})\b"
+    dates = set()
+    for match in re.finditer(pattern, text, re.IGNORECASE):
+        month = datetime.strptime(match[1][:3].title(), "%b").month
+        published = date(int(match[3]), month, int(match[2]))
+        elapsed = (published-date.fromisoformat(period)).days
+        if 0 < elapsed <= 45 and published <= date.today():
+            dates.add(published.isoformat())
+    if len(dates) != 1:
+        raise ValueError("Publication date missing or ambiguous in official release dateline")
+    return dates.pop()
+
 def get(url):
     request = Request(url, headers={"User-Agent":"ECONINTEL research data updater/1.0"})
     with urlopen(request, timeout=30) as response:
@@ -69,7 +85,9 @@ def main():
             links = list(dict.fromkeys(Page(get(index), index).links))
             if not links: raise ValueError("No ADP Pulse release found")
             url = links[0]
-            rows = extract(get(url))
+            html = get(url)
+            rows = extract(html)
+            released_at = publication_date(html, rows[0][0])
             break
         except Exception as exc:
             print("Source unavailable:", index, exc)
@@ -77,7 +95,7 @@ def main():
     else: raise RuntimeError("Could not fetch ADP's release: " + "; ".join(errors))
     current = json.loads(OUT.read_text().split("=",1)[1].strip().rstrip(";"))
     if rows[0][0] < current["rows"][0][0]: raise ValueError("Refusing to overwrite with older data")
-    payload = {"source":url,"rows":rows}
+    payload = {"source":url,"publishedAt":released_at,"rows":rows}
     if payload != current:
         OUT.write_text("window.ECON_ADP_PULSE = "+json.dumps(payload,separators=(",",":"))+";\n")
     print("ADP Pulse:",rows[0], "previous:",rows[1])
@@ -87,5 +105,7 @@ if __name__ == "__main__":
         html = "<table>"+"".join(f"<tr><td>11/{d}/2026</td><td>{v}</td></tr>" for d,v in [(28,"1,250"),(21,"12,000"),(14,"16,500"),(7,"−500")])+"</table>"
         assert extract(html)[0] == ["2026-11-28",1250]
         assert extract(html)[-1][1] == -500
+        assert publication_date("<p>ROSELAND, N.J., Dec. 15, 2026 /PRNewswire/ -- For the four weeks ending November 28, 2026</p>", "2026-11-28") == "2026-12-15"
+        assert publication_date("<p>ROSELAND, N.J. – December 15, 2026 – For the four weeks ending November 28, 2026</p>", "2026-11-28") == "2026-12-15"
         print("ADP parser tests passed")
     else: main()
