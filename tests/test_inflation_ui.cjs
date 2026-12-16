@@ -22,7 +22,7 @@ vm.runInNewContext(source,context);setTimeout(()=>{
  const expected3m=((Math.pow(months.at(-1)[1]/months.at(-4)[1],4)-1)*100).toFixed(2)+'%';
  assert.ok(el('stats').innerHTML.includes(expectedYoY),'YoY must use exactly 12 months');
  assert.ok(el('stats').innerHTML.includes(expected3m),'3M SAAR must annualize 3-month growth');
- assert.match(el('forecast').innerHTML,/خط أساس/);
+ assert.equal(el('forecast').innerHTML,'');
  assert.match(el('indicators').innerHTML,/المؤشر/);
  console.log('Inflation UI smoke test passed');
  }catch(e){console.error(e);process.exitCode=1;}
