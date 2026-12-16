@@ -9,9 +9,11 @@ import re
 import sys
 
 INDEX = "https://mediacenter.adp.com/workforce-data-releases"
+SYNDICATED = "https://www.prnewswire.com/news/adp%2C-inc./"
+HOSTS = {"mediacenter.adp.com", "www.prnewswire.com"}
 OUT = Path("assets/adp-pulse.js")
 class Page(HTMLParser):
-    def __init__(self, html):
+    def __init__(self, html, base=INDEX):
         super().__init__(convert_charrefs=True)
         self.links, self.rows = [], []
         self.row = self.cell = None
@@ -19,8 +21,8 @@ class Page(HTMLParser):
     def handle_starttag(self, tag, attrs):
         if tag == "a":
             href = dict(attrs).get("href", "")
-            url = urljoin(INDEX, href)
-            if urlparse(url).hostname == "mediacenter.adp.com" and "national-employment-report-preliminary-estimate" in url.lower():
+            url = urljoin(base, href)
+            if urlparse(url).hostname in HOSTS and "national-employment-report-preliminary-estimate" in url.lower():
                 self.links.append(url.split("?")[0].split("#")[0])
         if tag == "tr": self.row = []
         if tag in ("td", "th") and self.row is not None: self.cell = []
@@ -56,16 +58,22 @@ def extract(html):
 def get(url):
     request = Request(url, headers={"User-Agent":"ECONINTEL research data updater/1.0"})
     with urlopen(request, timeout=30) as response:
-        if urlparse(response.geturl()).hostname != "mediacenter.adp.com": raise ValueError("Unexpected host")
+        if urlparse(response.geturl()).hostname not in HOSTS: raise ValueError("Unexpected host")
         return response.read(3000000).decode("utf-8", errors="replace")
 
 def main():
-    links = list(dict.fromkeys(Page(get(INDEX)).links))
-    if not links: raise ValueError("No official ADP Pulse release found")
-    candidates = []
-    for url in links[:1]:
-        candidates.append((extract(get(url)), url))
-    rows, url = max(candidates,key=lambda x:x[0][0][0])
+    errors = []
+    for index in (INDEX, SYNDICATED):
+        try:
+            links = list(dict.fromkeys(Page(get(index), index).links))
+            if not links: raise ValueError("No ADP Pulse release found")
+            url = links[0]
+            rows = extract(get(url))
+            break
+        except Exception as exc:
+            print("Source unavailable:", index, exc)
+            errors.append(str(exc))
+    else: raise RuntimeError("Could not fetch ADP's release: " + "; ".join(errors))
     current = json.loads(OUT.read_text().split("=",1)[1].strip().rstrip(";"))
     if rows[0][0] < current["rows"][0][0]: raise ValueError("Refusing to overwrite with older data")
     payload = {"source":url,"rows":rows}
