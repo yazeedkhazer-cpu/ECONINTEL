@@ -96,5 +96,12 @@
     "reported_delta": 3408,
     "source": "CME PG62 TOTAL GC FUT",
     "status": "preliminary"
+  },
+  {
+    "date": "2026-12-15",
+    "oi": 364499,
+    "reported_delta": -321,
+    "source": "CME PG62 TOTAL GC FUT",
+    "status": "preliminary"
   }
 ]
