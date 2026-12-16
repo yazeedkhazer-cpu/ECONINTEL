@@ -42,6 +42,7 @@ RAW=[
  ('eci','ECIALLCIV','مؤشر تكلفة التوظيف ECI','الطلب والأجور','price','quarterly','BLS/FRED','wage'),
  ('ulc','ULCNFB','تكلفة العمل لوحدة الإنتاج','الطلب والأجور','price','quarterly','BLS/FRED','wage'),
  ('retail','RSAFS','مبيعات التجزئة','الطلب والأجور','level','monthly','Census/FRED','demand'),
+ ('retailcore','RSFSXMV','مبيعات التجزئة باستثناء السيارات','الطلب والأجور','level','monthly','Census/FRED','demand'),
  ('realpce','PCEC96','الاستهلاك الحقيقي','الطلب والأجور','level','monthly','BEA/FRED','demand'),
  ('savings','PSAVERT','معدل الادخار الشخصي','ائتمان وثقة المستهلك','level','monthly','BEA/FRED','demand'),
  ('credit','TOTALSL','ائتمان المستهلك القائم','ائتمان وثقة المستهلك','level','monthly','Fed/FRED','credit'),

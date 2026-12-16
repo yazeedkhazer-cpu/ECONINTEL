@@ -22,6 +22,20 @@ function momentum(d,id){
  const x=mom(d,id),p=mom(d,id,1);
  return x===null||p===null?null:{now:x,previous:p,diff:x-p,period:d.series[id].period,partial:!!d.series[id].partialPeriod};
 }
+// Complementary nominal demand evidence; no additional vote in the inflation engine.
+function consumerSpending(d){
+ const rows=['retail','retailcore'].map(id=>{
+  const h=recent(d,id,3);if(!h||h.partial||h.v.some(x=>x<=0))return null;
+  const [a,b,c]=h.v;
+  return {period:h.period,now:Number(((c/b-1)*100).toFixed(1)),previous:Number(((b/a-1)*100).toFixed(1))};
+ });
+ const [total,core]=rows;
+ if(!total||!core||total.period!==core.period)return {state:'missing'};
+ const period=total.period;
+ const a=total.now-total.previous,b=core.now-core.previous;
+ const state=a<=0&&b<=0&&(a<0||b<0)?'slowing':a>=0&&b>=0&&(a>0||b>0)?'accelerating':a===0&&b===0?'stable':'mixed';
+ return {state,period,total,core};
+}
 function percent(d,id){
  const h=recent(d,id,2);return h&&h.v[0]>0?{value:(h.v[1]/h.v[0]-1)*100,partial:h.partial,period:h.period}:null;
 }
@@ -127,10 +141,21 @@ function mount(){
  expectations:[L('تراجع توقعات التضخم وتسعير التعادل يعكس هدوء توقعات المشاركين في السوق.','Cooling expectations and breakevens reflect lower market-implied inflation expectations.'),L('ارتفاع التوقعات وتسعير التعادل يعكس ارتفاع توقعات المشاركين في السوق.','Rising expectations and breakevens reflect higher market-implied inflation expectations.')],
  underlying:[L('مؤشرات التضخم الأساسي والمستمر تميل للهدوء، دون إثبات أن الانحسار مستدام.','Underlying inflation measures tend to cool, without proving lasting disinflation.'),L('مؤشرات التضخم الأساسي والمستمر تشير إلى ضغوط أكثر رسوخًا.','Underlying inflation measures point to more persistent pressures.')]
  };
+ const spending=consumerSpending(d);
+ const spendingLabels={slowing:L('زخم الإنفاق يتباطأ','Slower spending momentum'),accelerating:L('زخم الإنفاق يتسارع','Stronger spending momentum'),stable:L('زخم مستقر','Stable momentum'),mixed:L('إشارات مختلطة','Mixed signals'),missing:L('بيانات غير كافية','Insufficient data')};
+ let spendingText=L('لا تتوفر قراءتان متزامنتان وكاملتان للمبيعات الإجمالية والمبيعات باستثناء السيارات.','Comparable, complete readings for total and ex-auto sales are not yet available.');
+ if(spending.state!=='missing'){
+ const pct=x=>(x>0?'+':'')+x.toFixed(1)+'%';
+ const {total,core,period,state}=spending;
+ const change=state==='slowing'?L('زخم مبيعات التجزئة يتباطأ، ما يشير إلى هدوء الطلب الاستهلاكي.','Retail sales momentum is slowing, indicating softer consumer demand.'):state==='accelerating'?L('زخم مبيعات التجزئة يتسارع، ما يشير إلى تحسن الطلب الاستهلاكي.','Retail sales momentum is strengthening, indicating firmer consumer demand.'):state==='stable'?L('وتيرة المبيعات مستقرة مقارنة بالشهر السابق.','Sales growth is unchanged from the previous month.'):L('المؤشران لا يعطيان اتجاهًا موحدًا للطلب.','The two measures do not establish a common demand direction.');
+ const flat=total.now===0&&core.now===0?L('المبيعات الاسمية مستقرة تقريبًا هذا الشهر.','Nominal retail sales were broadly flat this month.')+' ':'';
+ spendingText=L('فترة البيانات: ','Data period: ')+period+' · '+L('مبيعات التجزئة: ','Retail Sales: ')+pct(total.now)+L(' مقابل ',' vs ')+pct(total.previous)+' · '+L('مبيعات التجزئة باستثناء السيارات: ','Core Retail Sales (ex-autos): ')+pct(core.now)+L(' مقابل ',' vs ')+pct(core.previous)+'. '+flat+change+' '+L('هذه تغيرات شهرية معدلة موسميًا وليست معدلة للتضخم؛ لا تقيس القوة الشرائية الحقيقية مباشرة.','These are seasonally adjusted monthly changes, not inflation-adjusted; they do not directly measure real purchasing power.');
+ }
+ const consumerHtml='<div class="labor-report-paragraph"><h3>'+L('الإنفاق الاستهلاكي','Consumer Spending')+' <span class="labor-report-status neutral">— '+esc(spendingLabels[spending.state])+'</span></h3><p>'+esc(spendingText)+'</p><p><a href="https://fred.stlouisfed.org/series/RSAFS" target="_blank" rel="noopener">'+L('إجمالي المبيعات','Total sales')+'</a> · <a href="https://fred.stlouisfed.org/series/RSFSXMV" target="_blank" rel="noopener">'+L('باستثناء السيارات','Ex-auto sales')+'</a> · Census / FRED</p></div>';
  const items=r.groups.map(g=>{let msg=g.dir==='down'?notes[g.id][0]:g.dir==='up'?notes[g.id][1]:g.dir==='missing'?L('لا تتوفر قراءات كافية لهذا المحور.','There is insufficient evidence for this area.'):L('الإشارات لا تعطي اتجاهًا حاسمًا؛ لا يوجد اتجاه حالي محسوم.','Signals do not establish a clear direction; the current direction is inconclusive.');
  if(g.id==='energy'){for(const id of ['brent','gasoline']){const x=g.indicators.find(i=>i.id===id);if(x?.available&&Math.abs(x.value)>=2){const name=id==='brent'?'Brent':L('البنزين','Gasoline');msg+=' '+(en?name+' '+(x.value<0?'fell':'rose')+' approximately '+Math.abs(x.value).toFixed(1)+'% versus the previous monthly average.':name+' '+(x.value<0?'انخفض':'ارتفع')+' بنحو '+Math.abs(x.value).toFixed(1)+'% مقارنة بمتوسط الشهر السابق.');}}}
  if(g.partial)msg+=' '+L('بعض القراءات للشهر الجاري غير المكتمل.','Some readings cover an incomplete month.');
- return '<div class="labor-report-paragraph"><h3>'+esc(heads[g.id])+' <span class="labor-report-status '+(g.dir==='down'?'support':g.dir==='up'?'weak':'neutral')+'">— '+esc(status[g.dir])+'</span></h3><p>'+esc(msg)+'</p></div>'}).join('');
+ return '<div class="labor-report-paragraph"><h3>'+esc(heads[g.id])+' <span class="labor-report-status '+(g.dir==='down'?'support':g.dir==='up'?'weak':'neutral')+'">— '+esc(status[g.dir])+'</span></h3><p>'+esc(msg)+'</p></div>'+(g.id==='demand'?consumerHtml:'')}).join('');
  evidence.innerHTML='<div class="section-title"><h2>'+L('الأدلة التي تدعم التقييم أو تعارضه','Evidence behind the assessment')+'</h2></div><div class="labor-pillar-grid">'+r.groups.map(g=>'<article class="labor-pillar '+(g.dir==='down'?'support':g.dir==='up'?'weak':g.dir==='missing'?'missing':'neutral')+'"><h3>'+esc(heads[g.id])+'</h3><strong>'+esc(status[g.dir])+'</strong><p>'+esc(g.dir==='down'?notes[g.id][0]:g.dir==='up'?notes[g.id][1]:L('لا يوجد اتجاه حاسم','No decisive direction'))+'</p></article>').join('')+'</div><div class="section-title"><h2>'+L('التفاصيل البحثية','Research details')+'</h2></div>';const measuredText=[...r.headline.readings,...r.core.readings].map(x=>esc(({cpi:'CPI',pce:'PCE',corecpi:'Core CPI',corepce:'Core PCE'})[x.id])+' ('+esc(x.period)+'): '+x.m3.toFixed(2)+'% / '+x.m6.toFixed(2)+'%').join(' · ');const age=Date.now()-Date.parse(r.asOf);const fresh=Number.isFinite(age)&&age>=-864e5&&age<7*864e5;
  report.innerHTML='<div class="eyebrow">'+L('التقرير التنفيذي','EXECUTIVE INFLATION REPORT')+'</div><h2>'+esc(fresh?states[r.headline.state]:L('البيانات تحتاج تحديثًا','Data need refreshing'))+'</h2><p style="margin-bottom:14px">'+esc(L('التضخم الأساسي: ','Core inflation: ')+(fresh?states[r.core.state]:L('التقييم معلق','Assessment suspended')))+'</p>'+(fresh?'<p>'+L('زخم 3 أشهر مقابل 6 أشهر (سنويًا): ','Annualized 3-month vs 6-month momentum: ')+esc(measuredText||L('غير متاح','Unavailable'))+'</p>'+items:'<p>'+L('لا يصدر تقييم حالي من بيانات غير حديثة.','No current assessment is issued using stale data.')+'</p>')+'<p style="color:#a9b8cc;margin-top:12px">'+L('الاتجاه يُقاس من المعدلات المرصودة. تباطؤ التضخم يعني أن وتيرة ارتفاع الأسعار تتراجع، وليس بالضرورة أن الأسعار تنخفض.','Direction uses observed inflation rates. Slowing inflation means prices are rising more slowly, not necessarily falling.')+'</p>';
  coverage.innerHTML='<h2>'+L('المنهجية وتغطية البيانات','Research methodology & data coverage')+'</h2><div class="labor-coverage-grid"><div><b>'+r.connected+'/'+d.catalog.length+'</b><span>'+L('سلاسل متصلة','Connected series')+'</span></div><div><b>'+r.groups.length+'</b><span>'+L('محاور ضغوط الأسعار','Price-pressure groups')+'</span></div><div><b>'+r.groups.reduce((n,g)=>n+g.usable,0)+'</b><span>'+L('إشارات قابلة للتحليل في المحرك','Usable directional signals')+'</span></div><div><b>'+d.unconnected.filter(x=>x.id!=='cleveland_nowcast').length+'</b><span>'+L('مصادر قيد الربط','Pending sources')+'</span></div></div><p>'+L('المؤشرات المتصلة تدعم البحث؛ المحرك الاتجاهي يستخدم مجموعة محددة من السلاسل دون احتساب كل السلاسل كأصوات مستقلة. المصادر وفترات القياس موضحة في التفاصيل أعلاه.','Connected series support research; the directional engine uses a defined subset rather than counting each series as an independent vote. Sources and reference periods are shown in the details above.')+'</p>';
@@ -147,5 +172,5 @@ function mount(){
 if(typeof document!=='undefined'){
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 }
-root.ECON_INFLATION_FORWARD_MOUNT=mount;root.ECON_INFLATION_FORWARD={evaluate,recent,mom,momentum};
+root.ECON_INFLATION_FORWARD_MOUNT=mount;root.ECON_INFLATION_FORWARD={evaluate,recent,mom,momentum,consumerSpending};
 })(typeof window!=='undefined'?window:globalThis);

@@ -26,3 +26,16 @@ function observed(rates){let v=100;const history=[['2026-01',v],...rates.map((r,
 assert.equal(m.evaluate(observed([1,1,1,.2,.2,.2])).headline.state,'easing');
 assert.equal(m.evaluate(observed([.2,.2,.2,1,1,1])).headline.state,'rising');
 assert.equal(m.evaluate(observed([.3,.3,.3,.3,.3,.3])).headline.state,'stable');
+
+const months=['2026-09','2026-10','2026-11'];
+const retailData={catalog:['retail','retailcore'].map(id=>({id,frequency:'monthly'})),series:Object.fromEntries([['retail',[100,100.3,100.3]],['retailcore',[100,100.6,100.6]]].map(([id,values])=>[id,{status:'connected',period:months.at(-1),history:values.map((v,i)=>[months[i],v])}])),unconnected:[]};
+let spending=m.consumerSpending(retailData);
+assert.equal(spending.state,'slowing');
+assert.equal(spending.total.now,0);
+assert.equal(spending.total.previous,.3);
+assert.equal(spending.core.previous,.6);
+assert.equal(m.evaluate(retailData).groups.length,6);
+assert.equal(m.evaluate(retailData).groups.find(g=>g.id==='demand').total,3);
+retailData.series.retailcore.history[2][0]='2026-12';
+assert.equal(m.consumerSpending(retailData).state,'missing');
+console.log('Consumer spending: comparisons and no duplicate votes passed');
