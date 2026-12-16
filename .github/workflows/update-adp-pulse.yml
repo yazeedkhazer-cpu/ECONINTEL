@@ -1,0 +1,41 @@
+name: Refresh ADP NER Pulse
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/update_adp_pulse.py'
+      - '.github/workflows/update-adp-pulse.yml'
+  schedule:
+    - cron: '35 12,13,15 * * 2,3'
+permissions:
+  contents: write
+concurrency:
+  group: econintel-adp-pulse
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate parser
+        run: python scripts/update_adp_pulse.py --test
+      - name: Fetch official ADP NER Pulse
+        run: python scripts/update_adp_pulse.py
+      - name: Publish valid changes
+        run: |
+          git config user.name "econintel-data-bot"
+          git config user.email "econintel-bot@users.noreply.github.com"
+          git add assets/adp-pulse.js
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh ADP NER Pulse"
+            for attempt in 1 2 3; do
+              if git push; then exit 0; fi
+              git pull --rebase origin main || exit 1
+              sleep 3
+            done
+            exit 1
+          fi
