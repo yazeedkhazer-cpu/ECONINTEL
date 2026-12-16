@@ -1,8 +1,16 @@
 name: ECONINTEL - Inflation Research Data Refresh
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/update-inflation.yml'
+      - 'scripts/update_inflation.py'
+      - 'assets/inflation*.js'
+      - 'tests/test_inflation_*'
   schedule:
-    - cron: '25 14,20 * * 1-5'
+    # Check around US morning releases in both daylight and standard time, and again in the afternoon.
+    - cron: '40 12,13,14,20 * * 1-5'
 permissions:
   contents: write
 concurrency:
