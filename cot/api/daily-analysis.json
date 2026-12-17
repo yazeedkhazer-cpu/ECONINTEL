@@ -217,11 +217,11 @@
         "close": 3738.1,
         "price_delta": 48.5,
         "price_pct": 1.315,
-        "oi": 364499,
-        "oi_delta": -321,
-        "oi_pct": -0.088,
+        "oi": 364151,
+        "oi_delta": -669,
+        "oi_pct": -0.183,
         "oi_delta_source": "CME reported daily change",
-        "oi_saved_delta": -468,
+        "oi_saved_delta": -816,
         "oi_discrepancy": 147,
         "oi_mismatch": true,
         "category": "price_up__oi_down",
@@ -235,5 +235,5 @@
     "oi_source": "https://www.cmegroup.com/daily_bulletin/current/Section62_Metals_Futures_Products.pdf",
     "note": "CME GC all-expiries total OI and Yahoo GC=F continuous reference prices are not the same instrument. Yahoo prices can roll between contracts. These are descriptive co-movements, not Managed Money positioning or trading signals."
   },
-  "generated_at": "2026-12-16T09:31:15.201709+00:00"
+  "generated_at": "2026-12-17T01:48:27.208019+00:00"
 }

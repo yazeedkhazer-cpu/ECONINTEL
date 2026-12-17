@@ -3,12 +3,6 @@
   "data": {
     "weeks": [
       {
-        "date": "2021-12-07",
-        "oi": 499307,
-        "long": 125067,
-        "short": 44326
-      },
-      {
         "date": "2021-12-14",
         "oi": 503709,
         "long": 121492,
@@ -1573,23 +1567,29 @@
         "oi": 352525,
         "long": 124338,
         "short": 25487
+      },
+      {
+        "date": "2026-12-14",
+        "oi": 364820,
+        "long": 132002,
+        "short": 24373
       }
     ],
     "current": {
+      "date": "2026-12-14",
+      "oi": 364820,
+      "long": 132002,
+      "short": 24373
+    },
+    "previous": {
       "date": "2026-12-08",
       "oi": 352525,
       "long": 124338,
       "short": 25487
     },
-    "previous": {
-      "date": "2026-12-01",
-      "oi": 349733,
-      "long": 120824,
-      "short": 28530
-    },
     "source": "https://publicreporting.cftc.gov/resource/72hh-3qpy.json",
     "type": "Disaggregated Futures Only",
     "contract": "088691"
   },
-  "generated_at": "2026-12-16T09:31:14.797729+00:00"
+  "generated_at": "2026-12-17T01:48:26.628437+00:00"
 }
