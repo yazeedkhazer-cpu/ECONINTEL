@@ -2478,9 +2478,9 @@
         "long": 142394,
         "short": 9278,
         "net": 133116,
-        "weekly_close_date": "2026-09-18",
-        "weekly_close": 4424.9,
-        "price_match": "friday"
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
       },
       {
         "date": "2026-09-22",
@@ -2609,7 +2609,7 @@
         "short": 24373,
         "net": 107629,
         "weekly_close_date": "2026-12-18",
-        "weekly_close": 3675.1,
+        "weekly_close": 3677.9,
         "price_match": "friday"
       },
       {
@@ -2619,18 +2619,18 @@
         "short": 24321,
         "net": 106910,
         "weekly_close_date": "2026-12-18",
-        "weekly_close": 3675.1,
+        "weekly_close": 3677.9,
         "price_match": "friday"
       }
     ],
     "audit": {
       "checked_weeks": 262,
-      "matched_closes": 15,
+      "matched_closes": 14,
       "errors": [],
       "warnings": [
         "Price coverage is limited to available reference history."
       ]
     }
   },
-  "generated_at": "2026-12-19T00:31:56.508753+00:00"
+  "generated_at": "2026-12-22T02:41:34.376192+00:00"
 }
