@@ -3,16 +3,6 @@
   "data": {
     "rows": [
       {
-        "date": "2021-12-21",
-        "oi": 500846,
-        "long": 124120,
-        "short": 52372,
-        "net": 71748,
-        "weekly_close_date": null,
-        "weekly_close": null,
-        "price_match": "unavailable"
-      },
-      {
         "date": "2021-12-28",
         "oi": 508912,
         "long": 130389,
@@ -2621,16 +2611,26 @@
         "weekly_close_date": "2026-12-18",
         "weekly_close": 3677.9,
         "price_match": "friday"
+      },
+      {
+        "date": "2026-12-21",
+        "oi": 370718,
+        "long": 129294,
+        "short": 23643,
+        "net": 105651,
+        "weekly_close_date": "2026-12-23",
+        "weekly_close": 3628.8,
+        "price_match": "earlier_same_week"
       }
     ],
     "audit": {
       "checked_weeks": 262,
-      "matched_closes": 14,
+      "matched_closes": 15,
       "errors": [],
       "warnings": [
         "Price coverage is limited to available reference history."
       ]
     }
   },
-  "generated_at": "2026-12-23T01:25:36.081720+00:00"
+  "generated_at": "2026-12-24T01:29:57.584582+00:00"
 }
