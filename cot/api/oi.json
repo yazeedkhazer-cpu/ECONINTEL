@@ -148,13 +148,20 @@
         "reported_delta": 921,
         "source": "CME PG62 TOTAL GC FUT",
         "status": "final_or_unknown"
+      },
+      {
+        "date": "2026-12-24",
+        "oi": 371689,
+        "reported_delta": 291,
+        "source": "CME PG62 TOTAL GC FUT",
+        "status": "preliminary"
       }
     ],
     "source": "https://www.cmegroup.com/daily_bulletin/current/Section62_Metals_Futures_Products.pdf",
     "warning": null,
-    "update_status": "تم حفظ قراءة CME بتاريخ 2026-12-23 بقيمة OI 371398",
-    "last_date": "2026-12-23",
+    "update_status": "تم حفظ قراءة CME بتاريخ 2026-12-24 بقيمة OI 371689",
+    "last_date": "2026-12-24",
     "historical_note": "التحديث الآلي يجمع الأيام من تاريخ تشغيله؛ التاريخ السابق يحتاج استيرادًا موثقًا."
   },
-  "generated_at": "2026-12-25T01:22:15.092193+00:00"
+  "generated_at": "2026-12-26T01:13:15.325988+00:00"
 }
