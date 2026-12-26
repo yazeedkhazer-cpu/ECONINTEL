@@ -95,10 +95,17 @@
       },
       {
         "date": "2026-12-14",
-        "oi": 364967,
-        "reported_delta": 3408,
-        "source": "CME PG62 TOTAL GC FUT",
-        "status": "preliminary"
+        "oi": 364820,
+        "reported_delta": null,
+        "source": "CFTC 088691 futures-only OI; corroborated by next-session CME reported change",
+        "status": "cftc_confirmed",
+        "previous_version": {
+          "oi": 364967,
+          "reported_delta": 3408,
+          "status": "preliminary",
+          "source": "CME PG62 TOTAL GC FUT"
+        },
+        "source_url": "https://www.cftc.gov/sites/default/files/files/dea/cotarchives/2026/futures/other_sf121426.htm"
       },
       {
         "date": "2026-12-15",

@@ -21,7 +21,12 @@
         "oi_discrepancy": null,
         "oi_mismatch": null,
         "category": "price_down__oi_down",
-        "price_matched": true
+        "price_matched": true,
+        "oi_reconciliation": "no_prior",
+        "oi_prior_saved_date": null,
+        "oi_expected_prior_date": "2026-10-09",
+        "oi_source": "CME PG62 TOTAL GC FUT",
+        "oi_previous_version": null
       },
       {
         "volume": null,
@@ -42,7 +47,12 @@
         "oi_discrepancy": 304,
         "oi_mismatch": true,
         "category": "price_down__oi_up",
-        "price_matched": true
+        "price_matched": true,
+        "oi_reconciliation": "mismatch",
+        "oi_prior_saved_date": "2026-10-12",
+        "oi_expected_prior_date": "2026-10-12",
+        "oi_source": "CME PG62 TOTAL GC FUT",
+        "oi_previous_version": null
       },
       {
         "volume": null,
@@ -63,7 +73,12 @@
         "oi_discrepancy": 1436,
         "oi_mismatch": true,
         "category": "price_down__oi_up",
-        "price_matched": true
+        "price_matched": true,
+        "oi_reconciliation": "mismatch",
+        "oi_prior_saved_date": "2026-10-13",
+        "oi_expected_prior_date": "2026-10-13",
+        "oi_source": "CME PG62 TOTAL GC FUT",
+        "oi_previous_version": null
       },
       {
         "volume": null,
@@ -74,17 +89,22 @@
         "volume_ratio20": null,
         "date": "2026-10-16",
         "close": 4181.1,
-        "price_delta": 11.0,
+        "price_delta": 11,
         "price_pct": 0.264,
         "oi": 401464,
         "oi_delta": 2540,
         "oi_pct": 0.637,
         "oi_delta_source": "CME reported daily change",
-        "oi_saved_delta": 1788,
-        "oi_discrepancy": 752,
-        "oi_mismatch": true,
+        "oi_saved_delta": null,
+        "oi_discrepancy": null,
+        "oi_mismatch": null,
         "category": "price_up__oi_up",
-        "price_matched": true
+        "price_matched": true,
+        "oi_reconciliation": "gap",
+        "oi_prior_saved_date": "2026-10-14",
+        "oi_expected_prior_date": "2026-10-15",
+        "oi_source": "CME PG62 TOTAL GC FUT",
+        "oi_previous_version": null
       },
       {
         "volume": null,
@@ -101,11 +121,16 @@
         "oi_delta": 3383,
         "oi_pct": 0.846,
         "oi_delta_source": "CME reported daily change",
-        "oi_saved_delta": 1933,
-        "oi_discrepancy": 1450,
-        "oi_mismatch": true,
+        "oi_saved_delta": null,
+        "oi_discrepancy": null,
+        "oi_mismatch": null,
         "category": "price_down__oi_up",
-        "price_matched": true
+        "price_matched": true,
+        "oi_reconciliation": "gap",
+        "oi_prior_saved_date": "2026-10-16",
+        "oi_expected_prior_date": "2026-10-21",
+        "oi_source": "CME PG62 TOTAL GC FUT",
+        "oi_previous_version": null
       },
       {
         "volume": null,
@@ -115,18 +140,23 @@
         "volume_avg20": null,
         "volume_ratio20": null,
         "date": "2026-11-04",
-        "close": 4073.0,
+        "close": 4073,
         "price_delta": 132.6,
         "price_pct": 3.365,
         "oi": 404047,
         "oi_delta": 4878,
         "oi_pct": 1.222,
         "oi_delta_source": "CME reported daily change",
-        "oi_saved_delta": 650,
-        "oi_discrepancy": 4228,
-        "oi_mismatch": true,
+        "oi_saved_delta": null,
+        "oi_discrepancy": null,
+        "oi_mismatch": null,
         "category": "price_up__oi_up",
-        "price_matched": true
+        "price_matched": true,
+        "oi_reconciliation": "gap",
+        "oi_prior_saved_date": "2026-10-22",
+        "oi_expected_prior_date": "2026-11-03",
+        "oi_source": "CME PG62 TOTAL GC FUT",
+        "oi_previous_version": null
       },
       {
         "volume": null,
@@ -143,11 +173,16 @@
         "oi_delta": 859,
         "oi_pct": 0.213,
         "oi_delta_source": "CME reported daily change",
-        "oi_saved_delta": -317,
-        "oi_discrepancy": 1176,
-        "oi_mismatch": true,
+        "oi_saved_delta": null,
+        "oi_discrepancy": null,
+        "oi_mismatch": null,
         "category": "price_down__oi_up",
-        "price_matched": true
+        "price_matched": true,
+        "oi_reconciliation": "gap",
+        "oi_prior_saved_date": "2026-11-04",
+        "oi_expected_prior_date": "2026-11-05",
+        "oi_source": "CME PG62 TOTAL GC FUT",
+        "oi_previous_version": null
       },
       {
         "volume": null,
@@ -158,17 +193,22 @@
         "volume_ratio20": null,
         "date": "2026-11-13",
         "close": 3886.3,
-        "price_delta": 1.0,
+        "price_delta": 1,
         "price_pct": 0.026,
         "oi": 412085,
         "oi_delta": -518,
         "oi_pct": -0.126,
         "oi_delta_source": "CME reported daily change",
-        "oi_saved_delta": 8355,
-        "oi_discrepancy": -8873,
-        "oi_mismatch": true,
+        "oi_saved_delta": null,
+        "oi_discrepancy": null,
+        "oi_mismatch": null,
         "category": "price_up__oi_down",
-        "price_matched": true
+        "price_matched": true,
+        "oi_reconciliation": "gap",
+        "oi_prior_saved_date": "2026-11-06",
+        "oi_expected_prior_date": "2026-11-12",
+        "oi_source": "CME PG62 TOTAL GC FUT",
+        "oi_previous_version": null
       },
       {
         "volume": null,
@@ -185,11 +225,16 @@
         "oi_delta": 2079,
         "oi_pct": 0.511,
         "oi_delta_source": "CME reported daily change",
-        "oi_saved_delta": -3093,
-        "oi_discrepancy": 5172,
-        "oi_mismatch": true,
+        "oi_saved_delta": null,
+        "oi_discrepancy": null,
+        "oi_mismatch": null,
         "category": "price_up__oi_up",
-        "price_matched": true
+        "price_matched": true,
+        "oi_reconciliation": "gap",
+        "oi_prior_saved_date": "2026-11-13",
+        "oi_expected_prior_date": "2026-11-16",
+        "oi_source": "CME PG62 TOTAL GC FUT",
+        "oi_previous_version": null
       },
       {
         "volume": null,
@@ -206,11 +251,16 @@
         "oi_delta": -11490,
         "oi_pct": -2.879,
         "oi_delta_source": "CME reported daily change",
-        "oi_saved_delta": -21446,
-        "oi_discrepancy": 9956,
-        "oi_mismatch": true,
+        "oi_saved_delta": null,
+        "oi_discrepancy": null,
+        "oi_mismatch": null,
         "category": "price_down__oi_down",
-        "price_matched": true
+        "price_matched": true,
+        "oi_reconciliation": "gap",
+        "oi_prior_saved_date": "2026-11-17",
+        "oi_expected_prior_date": "2026-11-19",
+        "oi_source": "CME PG62 TOTAL GC FUT",
+        "oi_previous_version": null
       },
       {
         "volume": null,
@@ -221,7 +271,7 @@
         "volume_ratio20": null,
         "date": "2026-11-23",
         "close": 3651.4,
-        "price_delta": 136.0,
+        "price_delta": 136,
         "price_pct": 3.869,
         "oi": 383585,
         "oi_delta": -3663,
@@ -231,7 +281,12 @@
         "oi_discrepancy": 298,
         "oi_mismatch": true,
         "category": "price_up__oi_down",
-        "price_matched": true
+        "price_matched": true,
+        "oi_reconciliation": "mismatch",
+        "oi_prior_saved_date": "2026-11-20",
+        "oi_expected_prior_date": "2026-11-20",
+        "oi_source": "CME PG62 TOTAL GC FUT",
+        "oi_previous_version": null
       },
       {
         "volume": null,
@@ -248,11 +303,16 @@
         "oi_delta": -11984,
         "oi_pct": -3.201,
         "oi_delta_source": "CME reported daily change",
-        "oi_saved_delta": -21231,
-        "oi_discrepancy": 9247,
-        "oi_mismatch": true,
+        "oi_saved_delta": null,
+        "oi_discrepancy": null,
+        "oi_mismatch": null,
         "category": "price_up__oi_down",
-        "price_matched": true
+        "price_matched": true,
+        "oi_reconciliation": "gap",
+        "oi_prior_saved_date": "2026-11-23",
+        "oi_expected_prior_date": "2026-11-26",
+        "oi_source": "CME PG62 TOTAL GC FUT",
+        "oi_previous_version": null
       },
       {
         "volume": null,
@@ -269,32 +329,47 @@
         "oi_delta": 1825,
         "oi_pct": 0.506,
         "oi_delta_source": "CME reported daily change",
-        "oi_saved_delta": 68,
-        "oi_discrepancy": 1757,
-        "oi_mismatch": true,
+        "oi_saved_delta": null,
+        "oi_discrepancy": null,
+        "oi_mismatch": null,
         "category": "price_down__oi_up",
-        "price_matched": true
+        "price_matched": true,
+        "oi_reconciliation": "gap",
+        "oi_prior_saved_date": "2026-11-27",
+        "oi_expected_prior_date": "2026-12-10",
+        "oi_source": "CME PG62 TOTAL GC FUT",
+        "oi_previous_version": null
       },
       {
         "volume": null,
         "volume_source": null,
         "volume_status": null,
-        "oi_status": "preliminary",
+        "oi_status": "cftc_confirmed",
         "volume_avg20": null,
         "volume_ratio20": null,
         "date": "2026-12-14",
         "close": 3689.6,
         "price_delta": -54.1,
         "price_pct": -1.445,
-        "oi": 364967,
-        "oi_delta": 3408,
-        "oi_pct": 0.943,
-        "oi_delta_source": "CME reported daily change",
-        "oi_saved_delta": 2545,
-        "oi_discrepancy": 863,
-        "oi_mismatch": true,
-        "category": "price_down__oi_up",
-        "price_matched": true
+        "oi": 364820,
+        "oi_delta": null,
+        "oi_pct": null,
+        "oi_delta_source": "unavailable",
+        "oi_saved_delta": 2398,
+        "oi_discrepancy": null,
+        "oi_mismatch": null,
+        "category": "insufficient_or_flat",
+        "price_matched": true,
+        "oi_reconciliation": "missing_reported_delta",
+        "oi_prior_saved_date": "2026-12-11",
+        "oi_expected_prior_date": "2026-12-11",
+        "oi_source": "CFTC 088691 futures-only OI; corroborated by next-session CME reported change",
+        "oi_previous_version": {
+          "oi": 364967,
+          "reported_delta": 3408,
+          "status": "preliminary",
+          "source": "CME PG62 TOTAL GC FUT"
+        }
       },
       {
         "volume": null,
@@ -311,11 +386,16 @@
         "oi_delta": -669,
         "oi_pct": -0.183,
         "oi_delta_source": "CME reported daily change",
-        "oi_saved_delta": -816,
-        "oi_discrepancy": 147,
-        "oi_mismatch": true,
+        "oi_saved_delta": -669,
+        "oi_discrepancy": 0,
+        "oi_mismatch": false,
         "category": "price_up__oi_down",
-        "price_matched": true
+        "price_matched": true,
+        "oi_reconciliation": "matched",
+        "oi_prior_saved_date": "2026-12-14",
+        "oi_expected_prior_date": "2026-12-14",
+        "oi_source": "CME PG62 TOTAL GC FUT",
+        "oi_previous_version": null
       },
       {
         "volume": 131553,
@@ -336,7 +416,12 @@
         "oi_discrepancy": 0,
         "oi_mismatch": false,
         "category": "price_down__oi_up",
-        "price_matched": true
+        "price_matched": true,
+        "oi_reconciliation": "matched",
+        "oi_prior_saved_date": "2026-12-15",
+        "oi_expected_prior_date": "2026-12-15",
+        "oi_source": "CME PG62 TOTAL GC FUT",
+        "oi_previous_version": null
       },
       {
         "volume": null,
@@ -357,7 +442,12 @@
         "oi_discrepancy": 0,
         "oi_mismatch": false,
         "category": "price_up__oi_up",
-        "price_matched": true
+        "price_matched": true,
+        "oi_reconciliation": "matched",
+        "oi_prior_saved_date": "2026-12-16",
+        "oi_expected_prior_date": "2026-12-16",
+        "oi_source": "CME PG62 TOTAL GC FUT",
+        "oi_previous_version": null
       },
       {
         "volume": 121243,
@@ -378,7 +468,12 @@
         "oi_discrepancy": 0,
         "oi_mismatch": false,
         "category": "price_down__oi_up",
-        "price_matched": true
+        "price_matched": true,
+        "oi_reconciliation": "matched",
+        "oi_prior_saved_date": "2026-12-17",
+        "oi_expected_prior_date": "2026-12-17",
+        "oi_source": "CME PG62 TOTAL GC FUT",
+        "oi_previous_version": null
       },
       {
         "volume": 103552,
@@ -389,7 +484,7 @@
         "volume_ratio20": null,
         "date": "2026-12-21",
         "close": 3635.9,
-        "price_delta": -42.0,
+        "price_delta": -42,
         "price_pct": -1.142,
         "oi": 370718,
         "oi_delta": 736,
@@ -399,7 +494,12 @@
         "oi_discrepancy": 0,
         "oi_mismatch": false,
         "category": "price_down__oi_up",
-        "price_matched": true
+        "price_matched": true,
+        "oi_reconciliation": "matched",
+        "oi_prior_saved_date": "2026-12-18",
+        "oi_expected_prior_date": "2026-12-18",
+        "oi_source": "CME PG62 TOTAL GC FUT",
+        "oi_previous_version": null
       },
       {
         "volume": 123395,
@@ -420,7 +520,12 @@
         "oi_discrepancy": 0,
         "oi_mismatch": false,
         "category": "price_down__oi_down",
-        "price_matched": true
+        "price_matched": true,
+        "oi_reconciliation": "matched",
+        "oi_prior_saved_date": "2026-12-21",
+        "oi_expected_prior_date": "2026-12-21",
+        "oi_source": "CME PG62 TOTAL GC FUT",
+        "oi_previous_version": null
       },
       {
         "volume": 101642,
@@ -441,7 +546,12 @@
         "oi_discrepancy": 0,
         "oi_mismatch": false,
         "category": "price_up__oi_up",
-        "price_matched": true
+        "price_matched": true,
+        "oi_reconciliation": "matched",
+        "oi_prior_saved_date": "2026-12-22",
+        "oi_expected_prior_date": "2026-12-22",
+        "oi_source": "CME PG62 TOTAL GC FUT",
+        "oi_previous_version": null
       },
       {
         "volume": 75247,
@@ -462,7 +572,12 @@
         "oi_discrepancy": 0,
         "oi_mismatch": false,
         "category": "price_up__oi_up",
-        "price_matched": true
+        "price_matched": true,
+        "oi_reconciliation": "matched",
+        "oi_prior_saved_date": "2026-12-23",
+        "oi_expected_prior_date": "2026-12-23",
+        "oi_source": "CME PG62 TOTAL GC FUT",
+        "oi_previous_version": null
       }
     ],
     "oi_update_status": "لم يتم فحص CME في هذا الطلب",

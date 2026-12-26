@@ -93,7 +93,73 @@ def extract_gc_from_pdf(pdf_bytes):
     oi=int(total.group(3));delta=int(total.group(5))*(1 if total.group(4)=='+' else -1)
     if oi<=0 or abs(delta)>oi*2:raise ValueError('قراءة OI غير منطقية')
     volume=int(total.group(1))+int(total.group(2))
-    return {'date':date,'oi':oi,'reported_delta':delta,'volume':volume,'volume_source':CME_PDF,'volume_status':'preliminary' if 'PRELIMINARY' in output[:3000] else 'final_or_unknown','source':'CME PG62 TOTAL GC FUT','status':'preliminary' if 'PRELIMINARY' in output[:3000] else 'final_or_unknown'}
+    header=output[:3000]
+    status='preliminary' if re.search(r'\bPRELIMINARY\b',header,re.I) else 'final' if re.search(r'^\s*FINAL\s*$',header,re.I|re.M) else 'final_or_unknown'
+    return {'date':date,'oi':oi,'reported_delta':delta,'volume':volume,'volume_source':CME_PDF,'volume_status':status,'source':'CME PG62 TOTAL GC FUT','status':status}
+
+def previous_weekday(day):
+    """Conservative comparison: skip weekends, never assume an unverified holiday."""
+    d=datetime.strptime(day,'%Y-%m-%d').date()-timedelta(days=1)
+    while d.weekday()>=5:
+        d-=timedelta(days=1)
+    return d.isoformat()
+
+def audit_oi(item, previous, previous_price_date=None):
+    day=item['date']
+    previous_date=previous['date'] if previous else None
+    prior_expected=previous_weekday(day)
+    reported=item.get('reported_delta')
+    delta=int(reported) if reported is not None else None
+    # A missing weekday is not proof of an exchange holiday. Withhold comparison.
+    comparable=previous_date==prior_expected and (previous_price_date is None or previous_price_date==previous_date)
+    saved_delta=int(item['oi'])-int(previous['oi']) if comparable else None
+    difference=delta-saved_delta if delta is not None and saved_delta is not None else None
+    if previous is None:
+        quality='no_prior'
+    elif not comparable:
+        quality='gap'
+    elif delta is None:
+        quality='missing_reported_delta'
+    elif difference==0:
+        quality='matched'
+    else:
+        quality='mismatch'
+    base=int(item['oi'])-delta if delta is not None else None
+    return {'oi_delta':delta,'oi_pct':round(100*delta/base,3) if base and base>0 else None,
+            'oi_delta_source':'CME reported daily change' if delta is not None else 'unavailable',
+            'oi_saved_delta':saved_delta,'oi_discrepancy':difference,
+            'oi_mismatch':difference!=0 if difference is not None else None,
+            'oi_reconciliation':quality,'oi_prior_saved_date':previous_date,
+            'oi_expected_prior_date':prior_expected,'oi_status':item.get('status'),
+            'oi_source':item.get('source'),'oi_previous_version':item.get('previous_version')}
+
+def reconcile_preliminary_with_cot(records):
+    """Only revise a provisional GC level when same-date CFTC and next-session CME agree."""
+    try:
+        payload=json.loads((ROOT/'api'/'cot.json').read_text(encoding='utf-8'))
+        cot=payload['data']
+        if not payload['ok'] or cot.get('contract')!='088691' or cot.get('type')!='Disaggregated Futures Only':
+            return records
+        verified={r['date']:int(r['oi']) for r in cot['weeks']}
+    except (OSError,ValueError,KeyError,TypeError):
+        return records
+    ordered=sorted(records,key=lambda r:r['date'])
+    for i,item in enumerate(ordered[:-1]):
+        day=item['date']; nxt=ordered[i+1]; level=verified.get(day)
+        if item.get('status')!='preliminary' or level is None or level==item['oi']:
+            continue
+        if previous_weekday(nxt['date'])!=day or nxt.get('status')=='preliminary' or nxt.get('reported_delta') is None:
+            continue
+        if int(nxt['oi'])-int(nxt['reported_delta'])!=level:
+            continue
+        # Keep the original observation in the audit rather than reuse a stale daily delta.
+        item['previous_version']={k:item.get(k) for k in ('oi','reported_delta','status','source')}
+        item['oi']=level
+        item['reported_delta']=None
+        item['status']='cftc_confirmed'
+        item['source']='CFTC 088691 futures-only OI; corroborated by next-session CME reported change'
+        item['source_url']='https://publicreporting.cftc.gov/resource/72hh-3qpy.json'
+    return ordered
 
 def get_daily_oi(force=False):
     global OI_LAST_CHECK
@@ -116,11 +182,21 @@ def get_daily_oi(force=False):
                 by_date={r['date']:r for r in records}
                 previous=by_date.get(new['date'])
                 update_status=('تقرير CME بتاريخ '+new['date']+' موجود مسبقًا؛ لا توجد قراءة ليوم جديد.' if previous and previous.get('oi')==new['oi'] else 'تم حفظ قراءة CME بتاريخ '+new['date']+' بقيمة OI '+str(new['oi']))
-                if previous and previous.get('volume_status')=='final' and new.get('volume_status')=='preliminary':
-                    # Do not replace verified final values with a preliminary bulletin.
-                    new=previous
+                if previous:
+                    # Never downgrade final or independently corroborated levels.
+                    if previous.get('status') in ('final','cftc_confirmed') and new.get('status')!='final':
+                        new=previous
+                    elif previous.get('volume_status')=='final' and new.get('volume_status')=='preliminary':
+                        new=previous
+                    elif previous.get('oi')!=new.get('oi') or previous.get('reported_delta')!=new.get('reported_delta'):
+                        new['previous_version']={k:previous.get(k) for k in ('oi','reported_delta','status','source')}
+                    elif previous.get('previous_version'):
+                        new['previous_version']=previous['previous_version']
+                    if previous.get('volume_status')=='final' and new.get('volume_status')!='final':
+                        for key in ('volume','volume_status','volume_source'):
+                            new[key]=previous.get(key)
                 by_date[new['date']]=new
-                records=sorted(by_date.values(),key=lambda r:r['date'])
+                records=reconcile_preliminary_with_cot(list(by_date.values()))
                 OI_STORE.write_text(json.dumps(records,ensure_ascii=False,indent=2),encoding='utf-8')
             except Exception as e:
                 warning='تعذر التحديث من CME: '+str(e)+'؛ نعرض البيانات المحفوظة فقط.'
@@ -162,30 +238,17 @@ def get_daily_analysis(force=False):
     rows=[]
     by_date={r['date']:r for r in records}
     date_index={d:i for i,d in enumerate(dates)}
-    previous_oi=None
+    previous=None
     for item in records:
         date=item['date']; oi=int(item['oi'])
         close=prices.get(date)
         previous_close=previous_prices.get(date)
-        # The CME bulletin reports the change against the previous trading day.
-        # Prefer it over subtraction between potentially nonconsecutive saved dates.
-        saved_delta=(oi-previous_oi) if previous_oi is not None else None
-        reported=item.get('reported_delta')
-        if reported is not None:
-            oi_delta=int(reported)
-            oi_base=oi-oi_delta
-            oi_delta_source='CME reported daily change'
-        elif previous_oi is not None:
-            oi_delta=None  # Never mislabel a multi-day gap as a daily change.
-            oi_base=None
-            oi_delta_source='unavailable: missing CME daily change'
-        else:
-            oi_delta=None;oi_base=None;oi_delta_source='unavailable'
-        oi_discrepancy=(oi_delta-saved_delta) if oi_delta is not None and saved_delta is not None else None
-        oi_mismatch=(oi_discrepancy!=0) if oi_discrepancy is not None else None
+        idx=date_index.get(date)
+        previous_price_date=dates[idx-1] if idx is not None and idx>0 else None
+        audit=audit_oi(item,previous,previous_price_date)
+        oi_delta=audit['oi_delta']
         price_delta=round(close-previous_close,3) if close is not None and previous_close is not None else None
         price_pct=round(100*price_delta/previous_close,3) if price_delta is not None and previous_close else None
-        oi_pct=round(100*oi_delta/oi_base,3) if oi_delta is not None and oi_base and oi_base>0 else None
         if price_delta is None or oi_delta is None or price_delta==0 or oi_delta==0:
             category='insufficient_or_flat'
         else:
@@ -197,12 +260,11 @@ def get_daily_analysis(force=False):
         avg20=round(sum(prior)/20,2) if len(prior)==20 and all(v is not None and v>0 for v in prior) else None
         relvol=round(volume/avg20,3) if volume is not None and avg20 else None
         rows.append({'volume':volume,'volume_source':item.get('volume_source'),'volume_status':item.get('volume_status'),
-                     'oi_status':item.get('status'),'volume_avg20':avg20,'volume_ratio20':relvol,
+                     'volume_avg20':avg20,'volume_ratio20':relvol,
                      'date':date,'close':close,'price_delta':price_delta,'price_pct':price_pct,
-                     'oi':oi,'oi_delta':oi_delta,'oi_pct':oi_pct,'oi_delta_source':oi_delta_source,
-                     'oi_saved_delta':saved_delta,'oi_discrepancy':oi_discrepancy,'oi_mismatch':oi_mismatch,
+                     'oi':oi,**audit,
                      'category':category,'price_matched':close is not None})
-        previous_oi=oi
+        previous=item
     return {'rows':rows,'oi_update_status':oi_data['update_status'],'oi_warning':oi_data['warning'],
             'price_warning':price_error,'price_source':'Yahoo Finance GC=F daily reference close (not official CME settlement)',
             'oi_source':oi_data['source'],
