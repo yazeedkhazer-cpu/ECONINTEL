@@ -205,7 +205,7 @@ def get_daily_oi(force=False):
 
 def get_daily_price_series():
     """Yahoo GC=F reference closes, keyed by exchange-local trading date."""
-    url='https://query1.finance.yahoo.com/v8/finance/chart/GC%3DF?range=3mo&interval=1d'
+    url='https://query1.finance.yahoo.com/v8/finance/chart/GC%3DF?range=6mo&interval=1d'
     req=Request(url,headers={'User-Agent':'Mozilla/5.0 GoldWeeklyBias/0.4','Accept':'application/json'})
     with urlopen(req,timeout=16) as resp: raw=json.load(resp)
     chart=raw['chart']['result'][0]
@@ -238,14 +238,23 @@ def get_daily_analysis(force=False):
     rows=[]
     by_date={r['date']:r for r in records}
     date_index={d:i for i,d in enumerate(dates)}
+    # Expose missing CME days as explicit gaps, rather than silently skipping them.
+    # Stop at the most recent stored CME session: a live price bar is not a completed OI report.
+    last_date=records[-1]['date'] if records else None
+    session_dates=sorted(set(by_date) | set(d for d in dates if last_date and d<=last_date))[-80:]
     previous=None
-    for item in records:
-        date=item['date']; oi=int(item['oi'])
+    for date in session_dates:
+        item=by_date.get(date)
+        oi=int(item['oi']) if item else None
         close=prices.get(date)
         previous_close=previous_prices.get(date)
         idx=date_index.get(date)
         previous_price_date=dates[idx-1] if idx is not None and idx>0 else None
-        audit=audit_oi(item,previous,previous_price_date)
+        audit=audit_oi(item,previous,previous_price_date) if item else {
+            'oi_delta':None,'oi_pct':None,'oi_delta_source':'unavailable',
+            'oi_saved_delta':None,'oi_discrepancy':None,'oi_mismatch':None,
+            'oi_reconciliation':'missing_oi','oi_prior_saved_date':previous['date'] if previous else None,
+            'oi_expected_prior_date':previous_weekday(date),'oi_status':None,'oi_source':None,'oi_previous_version':None}
         oi_delta=audit['oi_delta']
         price_delta=round(close-previous_close,3) if close is not None and previous_close is not None else None
         price_pct=round(100*price_delta/previous_close,3) if price_delta is not None and previous_close else None
@@ -253,18 +262,18 @@ def get_daily_analysis(force=False):
             category='insufficient_or_flat'
         else:
             category=('price_up' if price_delta>0 else 'price_down')+'__'+('oi_up' if oi_delta>0 else 'oi_down')
-        volume=item.get('volume')
+        volume=(item or {}).get('volume')
         idx=date_index.get(date)
         prior_dates=dates[idx-20:idx] if idx is not None and idx>=20 else []
         prior=[by_date.get(d,{}).get('volume') for d in prior_dates]
         avg20=round(sum(prior)/20,2) if len(prior)==20 and all(v is not None and v>0 for v in prior) else None
         relvol=round(volume/avg20,3) if volume is not None and avg20 else None
-        rows.append({'volume':volume,'volume_source':item.get('volume_source'),'volume_status':item.get('volume_status'),
+        rows.append({'volume':volume,'volume_source':(item or {}).get('volume_source'),'volume_status':(item or {}).get('volume_status'),
                      'volume_avg20':avg20,'volume_ratio20':relvol,
                      'date':date,'close':close,'price_delta':price_delta,'price_pct':price_pct,
                      'oi':oi,**audit,
                      'category':category,'price_matched':close is not None})
-        previous=item
+        if item: previous=item
     return {'rows':rows,'oi_update_status':oi_data['update_status'],'oi_warning':oi_data['warning'],
             'price_warning':price_error,'price_source':'Yahoo Finance GC=F daily reference close (not official CME settlement)',
             'oi_source':oi_data['source'],
