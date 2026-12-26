@@ -112,7 +112,10 @@
         "oi": 365321,
         "reported_delta": 1170,
         "source": "CME PG62 TOTAL GC FUT",
-        "status": "final_or_unknown"
+        "status": "final_or_unknown",
+        "volume": 131553,
+        "volume_status": "final",
+        "volume_source": "https://www.cmegroup.com/clearport.html?redirect=%2Fclearing%2Fclearport%2Findex.html"
       },
       {
         "date": "2026-12-17",
@@ -126,35 +129,50 @@
         "oi": 369982,
         "reported_delta": 581,
         "source": "CME PG62 TOTAL GC FUT",
-        "status": "final_or_unknown"
+        "status": "final_or_unknown",
+        "volume": 121243,
+        "volume_status": "final",
+        "volume_source": "https://www.cmegroup.com/markets/metals/precious/gold/volume?videoId=6367906498112"
       },
       {
         "date": "2026-12-21",
         "oi": 370718,
         "reported_delta": 736,
         "source": "CME PG62 TOTAL GC FUT",
-        "status": "final_or_unknown"
+        "status": "final_or_unknown",
+        "volume": 103552,
+        "volume_status": "final",
+        "volume_source": "https://www.cmegroup.com/markets/metals/precious/gold/volume?videoId=6393322124112"
       },
       {
         "date": "2026-12-22",
         "oi": 370477,
         "reported_delta": -241,
         "source": "CME PG62 TOTAL GC FUT",
-        "status": "final_or_unknown"
+        "status": "final_or_unknown",
+        "volume": 123395,
+        "volume_status": "final",
+        "volume_source": "https://www.cmegroup.com/markets/metals/precious/gold/volume?videoId=6385113021112"
       },
       {
         "date": "2026-12-23",
         "oi": 371398,
         "reported_delta": 921,
         "source": "CME PG62 TOTAL GC FUT",
-        "status": "final_or_unknown"
+        "status": "final_or_unknown",
+        "volume": 101642,
+        "volume_status": "final",
+        "volume_source": "https://www.cmegroup.com/markets/metals/precious/gold/volume?gtmlinkcontext=main&gtmlinkname=contract+specs&videoId=6390883935112"
       },
       {
         "date": "2026-12-24",
         "oi": 371689,
         "reported_delta": 291,
         "source": "CME PG62 TOTAL GC FUT",
-        "status": "preliminary"
+        "status": "preliminary",
+        "volume": 75247,
+        "volume_status": "preliminary",
+        "volume_source": "https://www.cmegroup.com/markets/metals/precious/gold/volume?videoId=6387364854112"
       }
     ],
     "source": "https://www.cmegroup.com/daily_bulletin/current/Section62_Metals_Futures_Products.pdf",

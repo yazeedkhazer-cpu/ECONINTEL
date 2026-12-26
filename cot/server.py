@@ -92,7 +92,8 @@ def extract_gc_from_pdf(pdf_bytes):
     date=datetime.strptime(' '.join(date_match.group(i) for i in (2,3,4)),'%b %d %Y').strftime('%Y-%m-%d')
     oi=int(total.group(3));delta=int(total.group(5))*(1 if total.group(4)=='+' else -1)
     if oi<=0 or abs(delta)>oi*2:raise ValueError('قراءة OI غير منطقية')
-    return {'date':date,'oi':oi,'reported_delta':delta,'source':'CME PG62 TOTAL GC FUT','status':'preliminary' if 'PRELIMINARY' in output[:3000] else 'final_or_unknown'}
+    volume=int(total.group(1))+int(total.group(2))
+    return {'date':date,'oi':oi,'reported_delta':delta,'volume':volume,'volume_source':CME_PDF,'volume_status':'preliminary' if 'PRELIMINARY' in output[:3000] else 'final_or_unknown','source':'CME PG62 TOTAL GC FUT','status':'preliminary' if 'PRELIMINARY' in output[:3000] else 'final_or_unknown'}
 
 def get_daily_oi(force=False):
     global OI_LAST_CHECK
@@ -115,6 +116,9 @@ def get_daily_oi(force=False):
                 by_date={r['date']:r for r in records}
                 previous=by_date.get(new['date'])
                 update_status=('تقرير CME بتاريخ '+new['date']+' موجود مسبقًا؛ لا توجد قراءة ليوم جديد.' if previous and previous.get('oi')==new['oi'] else 'تم حفظ قراءة CME بتاريخ '+new['date']+' بقيمة OI '+str(new['oi']))
+                if previous and previous.get('volume_status')=='final' and new.get('volume_status')=='preliminary':
+                    # Do not replace verified final values with a preliminary bulletin.
+                    new=previous
                 by_date[new['date']]=new
                 records=sorted(by_date.values(),key=lambda r:r['date'])
                 OI_STORE.write_text(json.dumps(records,ensure_ascii=False,indent=2),encoding='utf-8')
@@ -156,6 +160,8 @@ def get_daily_analysis(force=False):
     dates=sorted(prices)
     previous_prices={date:prices[dates[i-1]] for i,date in enumerate(dates) if i>0}
     rows=[]
+    by_date={r['date']:r for r in records}
+    date_index={d:i for i,d in enumerate(dates)}
     previous_oi=None
     for item in records:
         date=item['date']; oi=int(item['oi'])
@@ -184,7 +190,15 @@ def get_daily_analysis(force=False):
             category='insufficient_or_flat'
         else:
             category=('price_up' if price_delta>0 else 'price_down')+'__'+('oi_up' if oi_delta>0 else 'oi_down')
-        rows.append({'date':date,'close':close,'price_delta':price_delta,'price_pct':price_pct,
+        volume=item.get('volume')
+        idx=date_index.get(date)
+        prior_dates=dates[idx-20:idx] if idx is not None and idx>=20 else []
+        prior=[by_date.get(d,{}).get('volume') for d in prior_dates]
+        avg20=round(sum(prior)/20,2) if len(prior)==20 and all(v is not None and v>0 for v in prior) else None
+        relvol=round(volume/avg20,3) if volume is not None and avg20 else None
+        rows.append({'volume':volume,'volume_source':item.get('volume_source'),'volume_status':item.get('volume_status'),
+                     'oi_status':item.get('status'),'volume_avg20':avg20,'volume_ratio20':relvol,
+                     'date':date,'close':close,'price_delta':price_delta,'price_pct':price_pct,
                      'oi':oi,'oi_delta':oi_delta,'oi_pct':oi_pct,'oi_delta_source':oi_delta_source,
                      'oi_saved_delta':saved_delta,'oi_discrepancy':oi_discrepancy,'oi_mismatch':oi_mismatch,
                      'category':category,'price_matched':close is not None})
