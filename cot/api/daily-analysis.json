@@ -3,6 +3,12 @@
   "data": {
     "rows": [
       {
+        "volume": null,
+        "volume_source": null,
+        "volume_status": null,
+        "oi_status": "preliminary",
+        "volume_avg20": null,
+        "volume_ratio20": null,
         "date": "2026-10-12",
         "close": 4190.6,
         "price_delta": -25.7,
@@ -15,12 +21,15 @@
         "oi_discrepancy": null,
         "oi_mismatch": null,
         "category": "price_down__oi_down",
-        "price_matched": true,
-        "oi_status": "preliminary",
-        "volume_avg20": null,
-        "volume_ratio20": null
+        "price_matched": true
       },
       {
+        "volume": null,
+        "volume_source": null,
+        "volume_status": null,
+        "oi_status": "preliminary",
+        "volume_avg20": null,
+        "volume_ratio20": null,
         "date": "2026-10-13",
         "close": 4177.3,
         "price_delta": -13.3,
@@ -33,12 +42,15 @@
         "oi_discrepancy": 304,
         "oi_mismatch": true,
         "category": "price_down__oi_up",
-        "price_matched": true,
-        "oi_status": "preliminary",
-        "volume_avg20": null,
-        "volume_ratio20": null
+        "price_matched": true
       },
       {
+        "volume": null,
+        "volume_source": null,
+        "volume_status": null,
+        "oi_status": "preliminary",
+        "volume_avg20": null,
+        "volume_ratio20": null,
         "date": "2026-10-14",
         "close": 4107.9,
         "price_delta": -69.4,
@@ -51,15 +63,18 @@
         "oi_discrepancy": 1436,
         "oi_mismatch": true,
         "category": "price_down__oi_up",
-        "price_matched": true,
-        "oi_status": "preliminary",
-        "volume_avg20": null,
-        "volume_ratio20": null
+        "price_matched": true
       },
       {
+        "volume": null,
+        "volume_source": null,
+        "volume_status": null,
+        "oi_status": "preliminary",
+        "volume_avg20": null,
+        "volume_ratio20": null,
         "date": "2026-10-16",
         "close": 4181.1,
-        "price_delta": 11,
+        "price_delta": 11.0,
         "price_pct": 0.264,
         "oi": 401464,
         "oi_delta": 2540,
@@ -69,12 +84,15 @@
         "oi_discrepancy": 752,
         "oi_mismatch": true,
         "category": "price_up__oi_up",
-        "price_matched": true,
-        "oi_status": "preliminary",
-        "volume_avg20": null,
-        "volume_ratio20": null
+        "price_matched": true
       },
       {
+        "volume": null,
+        "volume_source": null,
+        "volume_status": null,
+        "oi_status": "preliminary",
+        "volume_avg20": null,
+        "volume_ratio20": null,
         "date": "2026-10-22",
         "close": 4060.4,
         "price_delta": -89.6,
@@ -87,14 +105,17 @@
         "oi_discrepancy": 1450,
         "oi_mismatch": true,
         "category": "price_down__oi_up",
-        "price_matched": true,
-        "oi_status": "preliminary",
-        "volume_avg20": null,
-        "volume_ratio20": null
+        "price_matched": true
       },
       {
+        "volume": null,
+        "volume_source": null,
+        "volume_status": null,
+        "oi_status": "preliminary",
+        "volume_avg20": null,
+        "volume_ratio20": null,
         "date": "2026-11-04",
-        "close": 4073,
+        "close": 4073.0,
         "price_delta": 132.6,
         "price_pct": 3.365,
         "oi": 404047,
@@ -105,12 +126,15 @@
         "oi_discrepancy": 4228,
         "oi_mismatch": true,
         "category": "price_up__oi_up",
-        "price_matched": true,
-        "oi_status": "preliminary",
-        "volume_avg20": null,
-        "volume_ratio20": null
+        "price_matched": true
       },
       {
+        "volume": null,
+        "volume_source": null,
+        "volume_status": null,
+        "oi_status": "preliminary",
+        "volume_avg20": null,
+        "volume_ratio20": null,
         "date": "2026-11-06",
         "close": 4074.9,
         "price_delta": -38.6,
@@ -123,15 +147,18 @@
         "oi_discrepancy": 1176,
         "oi_mismatch": true,
         "category": "price_down__oi_up",
-        "price_matched": true,
-        "oi_status": "preliminary",
-        "volume_avg20": null,
-        "volume_ratio20": null
+        "price_matched": true
       },
       {
+        "volume": null,
+        "volume_source": null,
+        "volume_status": null,
+        "oi_status": "preliminary",
+        "volume_avg20": null,
+        "volume_ratio20": null,
         "date": "2026-11-13",
         "close": 3886.3,
-        "price_delta": 1,
+        "price_delta": 1.0,
         "price_pct": 0.026,
         "oi": 412085,
         "oi_delta": -518,
@@ -141,12 +168,15 @@
         "oi_discrepancy": -8873,
         "oi_mismatch": true,
         "category": "price_up__oi_down",
-        "price_matched": true,
-        "oi_status": "preliminary",
-        "volume_avg20": null,
-        "volume_ratio20": null
+        "price_matched": true
       },
       {
+        "volume": null,
+        "volume_source": null,
+        "volume_status": null,
+        "oi_status": "preliminary",
+        "volume_avg20": null,
+        "volume_ratio20": null,
         "date": "2026-11-17",
         "close": 3864.2,
         "price_delta": 11.2,
@@ -159,12 +189,15 @@
         "oi_discrepancy": 5172,
         "oi_mismatch": true,
         "category": "price_up__oi_up",
-        "price_matched": true,
-        "oi_status": "preliminary",
-        "volume_avg20": null,
-        "volume_ratio20": null
+        "price_matched": true
       },
       {
+        "volume": null,
+        "volume_source": null,
+        "volume_status": null,
+        "oi_status": "preliminary",
+        "volume_avg20": null,
+        "volume_ratio20": null,
         "date": "2026-11-20",
         "close": 3515.4,
         "price_delta": -170.1,
@@ -177,15 +210,18 @@
         "oi_discrepancy": 9956,
         "oi_mismatch": true,
         "category": "price_down__oi_down",
-        "price_matched": true,
-        "oi_status": "preliminary",
-        "volume_avg20": null,
-        "volume_ratio20": null
+        "price_matched": true
       },
       {
+        "volume": null,
+        "volume_source": null,
+        "volume_status": null,
+        "oi_status": "preliminary",
+        "volume_avg20": null,
+        "volume_ratio20": null,
         "date": "2026-11-23",
         "close": 3651.4,
-        "price_delta": 136,
+        "price_delta": 136.0,
         "price_pct": 3.869,
         "oi": 383585,
         "oi_delta": -3663,
@@ -195,12 +231,15 @@
         "oi_discrepancy": 298,
         "oi_mismatch": true,
         "category": "price_up__oi_down",
-        "price_matched": true,
-        "oi_status": "preliminary",
-        "volume_avg20": null,
-        "volume_ratio20": null
+        "price_matched": true
       },
       {
+        "volume": null,
+        "volume_source": null,
+        "volume_status": null,
+        "oi_status": "preliminary",
+        "volume_avg20": null,
+        "volume_ratio20": null,
         "date": "2026-11-27",
         "close": 3639.6,
         "price_delta": 103.8,
@@ -213,12 +252,15 @@
         "oi_discrepancy": 9247,
         "oi_mismatch": true,
         "category": "price_up__oi_down",
-        "price_matched": true,
-        "oi_status": "preliminary",
-        "volume_avg20": null,
-        "volume_ratio20": null
+        "price_matched": true
       },
       {
+        "volume": null,
+        "volume_source": null,
+        "volume_status": null,
+        "oi_status": "preliminary",
+        "volume_avg20": null,
+        "volume_ratio20": null,
         "date": "2026-12-11",
         "close": 3743.7,
         "price_delta": -2.1,
@@ -231,12 +273,15 @@
         "oi_discrepancy": 1757,
         "oi_mismatch": true,
         "category": "price_down__oi_up",
-        "price_matched": true,
-        "oi_status": "preliminary",
-        "volume_avg20": null,
-        "volume_ratio20": null
+        "price_matched": true
       },
       {
+        "volume": null,
+        "volume_source": null,
+        "volume_status": null,
+        "oi_status": "preliminary",
+        "volume_avg20": null,
+        "volume_ratio20": null,
         "date": "2026-12-14",
         "close": 3689.6,
         "price_delta": -54.1,
@@ -249,12 +294,15 @@
         "oi_discrepancy": 863,
         "oi_mismatch": true,
         "category": "price_down__oi_up",
-        "price_matched": true,
-        "oi_status": "preliminary",
-        "volume_avg20": null,
-        "volume_ratio20": null
+        "price_matched": true
       },
       {
+        "volume": null,
+        "volume_source": null,
+        "volume_status": null,
+        "oi_status": "final_or_unknown",
+        "volume_avg20": null,
+        "volume_ratio20": null,
         "date": "2026-12-15",
         "close": 3738.1,
         "price_delta": 48.5,
@@ -267,12 +315,15 @@
         "oi_discrepancy": 147,
         "oi_mismatch": true,
         "category": "price_up__oi_down",
-        "price_matched": true,
-        "oi_status": "final_or_unknown",
-        "volume_avg20": null,
-        "volume_ratio20": null
+        "price_matched": true
       },
       {
+        "volume": 131553,
+        "volume_source": "https://www.cmegroup.com/clearport.html?redirect=%2Fclearing%2Fclearport%2Findex.html",
+        "volume_status": "final",
+        "oi_status": "final_or_unknown",
+        "volume_avg20": null,
+        "volume_ratio20": null,
         "date": "2026-12-16",
         "close": 3638.8,
         "price_delta": -99.3,
@@ -285,15 +336,15 @@
         "oi_discrepancy": 0,
         "oi_mismatch": false,
         "category": "price_down__oi_up",
-        "price_matched": true,
-        "volume": 131553,
-        "volume_status": "final",
-        "volume_source": "https://www.cmegroup.com/clearport.html?redirect=%2Fclearing%2Fclearport%2Findex.html",
-        "oi_status": "final_or_unknown",
-        "volume_avg20": null,
-        "volume_ratio20": null
+        "price_matched": true
       },
       {
+        "volume": null,
+        "volume_source": null,
+        "volume_status": null,
+        "oi_status": "final_or_unknown",
+        "volume_avg20": null,
+        "volume_ratio20": null,
         "date": "2026-12-17",
         "close": 3734.6,
         "price_delta": 95.8,
@@ -306,12 +357,15 @@
         "oi_discrepancy": 0,
         "oi_mismatch": false,
         "category": "price_up__oi_up",
-        "price_matched": true,
-        "oi_status": "final_or_unknown",
-        "volume_avg20": null,
-        "volume_ratio20": null
+        "price_matched": true
       },
       {
+        "volume": 121243,
+        "volume_source": "https://www.cmegroup.com/markets/metals/precious/gold/volume?videoId=6367906498112",
+        "volume_status": "final",
+        "oi_status": "final_or_unknown",
+        "volume_avg20": null,
+        "volume_ratio20": null,
         "date": "2026-12-18",
         "close": 3677.9,
         "price_delta": -56.7,
@@ -324,18 +378,18 @@
         "oi_discrepancy": 0,
         "oi_mismatch": false,
         "category": "price_down__oi_up",
-        "price_matched": true,
-        "volume": 121243,
-        "volume_status": "final",
-        "volume_source": "https://www.cmegroup.com/markets/metals/precious/gold/volume?videoId=6367906498112",
-        "oi_status": "final_or_unknown",
-        "volume_avg20": null,
-        "volume_ratio20": null
+        "price_matched": true
       },
       {
+        "volume": 103552,
+        "volume_source": "https://www.cmegroup.com/markets/metals/precious/gold/volume?videoId=6393322124112",
+        "volume_status": "final",
+        "oi_status": "final_or_unknown",
+        "volume_avg20": null,
+        "volume_ratio20": null,
         "date": "2026-12-21",
         "close": 3635.9,
-        "price_delta": -42,
+        "price_delta": -42.0,
         "price_pct": -1.142,
         "oi": 370718,
         "oi_delta": 736,
@@ -345,15 +399,15 @@
         "oi_discrepancy": 0,
         "oi_mismatch": false,
         "category": "price_down__oi_up",
-        "price_matched": true,
-        "volume": 103552,
-        "volume_status": "final",
-        "volume_source": "https://www.cmegroup.com/markets/metals/precious/gold/volume?videoId=6393322124112",
-        "oi_status": "final_or_unknown",
-        "volume_avg20": null,
-        "volume_ratio20": null
+        "price_matched": true
       },
       {
+        "volume": 123395,
+        "volume_source": "https://www.cmegroup.com/markets/metals/precious/gold/volume?videoId=6385113021112",
+        "volume_status": "final",
+        "oi_status": "final_or_unknown",
+        "volume_avg20": null,
+        "volume_ratio20": null,
         "date": "2026-12-22",
         "close": 3607.3,
         "price_delta": -28.6,
@@ -366,15 +420,15 @@
         "oi_discrepancy": 0,
         "oi_mismatch": false,
         "category": "price_down__oi_down",
-        "price_matched": true,
-        "volume": 123395,
-        "volume_status": "final",
-        "volume_source": "https://www.cmegroup.com/markets/metals/precious/gold/volume?videoId=6385113021112",
-        "oi_status": "final_or_unknown",
-        "volume_avg20": null,
-        "volume_ratio20": null
+        "price_matched": true
       },
       {
+        "volume": 101642,
+        "volume_source": "https://www.cmegroup.com/markets/metals/precious/gold/volume?gtmlinkcontext=main&gtmlinkname=contract+specs&videoId=6390883935112",
+        "volume_status": "final",
+        "oi_status": "final_or_unknown",
+        "volume_avg20": null,
+        "volume_ratio20": null,
         "date": "2026-12-23",
         "close": 3618.6,
         "price_delta": 11.3,
@@ -387,15 +441,15 @@
         "oi_discrepancy": 0,
         "oi_mismatch": false,
         "category": "price_up__oi_up",
-        "price_matched": true,
-        "volume": 101642,
-        "volume_status": "final",
-        "volume_source": "https://www.cmegroup.com/markets/metals/precious/gold/volume?gtmlinkcontext=main&gtmlinkname=contract+specs&videoId=6390883935112",
-        "oi_status": "final_or_unknown",
-        "volume_avg20": null,
-        "volume_ratio20": null
+        "price_matched": true
       },
       {
+        "volume": 75247,
+        "volume_source": "https://www.cmegroup.com/daily_bulletin/current/Section62_Metals_Futures_Products.pdf",
+        "volume_status": "preliminary",
+        "oi_status": "preliminary",
+        "volume_avg20": null,
+        "volume_ratio20": null,
         "date": "2026-12-24",
         "close": 3646.7,
         "price_delta": 28.1,
@@ -408,13 +462,7 @@
         "oi_discrepancy": 0,
         "oi_mismatch": false,
         "category": "price_up__oi_up",
-        "price_matched": true,
-        "volume": 75247,
-        "volume_status": "preliminary",
-        "volume_source": "https://www.cmegroup.com/markets/metals/precious/gold/volume?videoId=6387364854112",
-        "oi_status": "preliminary",
-        "volume_avg20": null,
-        "volume_ratio20": null
+        "price_matched": true
       }
     ],
     "oi_update_status": "لم يتم فحص CME في هذا الطلب",
@@ -424,5 +472,5 @@
     "oi_source": "https://www.cmegroup.com/daily_bulletin/current/Section62_Metals_Futures_Products.pdf",
     "note": "CME GC all-expiries total OI and Yahoo GC=F continuous reference prices are not the same instrument. Yahoo prices can roll between contracts. These are descriptive co-movements, not Managed Money positioning or trading signals."
   },
-  "generated_at": "2026-12-26T01:13:15.404766+00:00"
+  "generated_at": "2026-12-26T14:13:13.751899+00:00"
 }
