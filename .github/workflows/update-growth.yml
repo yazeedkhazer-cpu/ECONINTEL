@@ -8,6 +8,7 @@ on:
       - 'scripts/update_growth.py'
       - 'assets/growth.js'
       - 'tests/test_growth.cjs'
+      - 'tests/test_growth_ism.py'
   schedule:
     # Check around US morning releases in both daylight and standard time, and again in the afternoon.
     - cron: '40 12,13,14,20 * * 1-5'
@@ -28,6 +29,7 @@ jobs:
       - name: Check growth update script
         run: |
           python -m py_compile scripts/update_growth.py
+          python tests/test_growth_ism.py
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
