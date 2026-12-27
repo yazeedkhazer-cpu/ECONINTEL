@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Refresh FRED economic growth and public ISM survey releases; never invent readings."""
-import json, math, os, re, calendar, urllib.request
+import json, math, os, re, calendar, urllib.request, urllib.parse
 from html.parser import HTMLParser
 from pathlib import Path
 from datetime import datetime, timezone
@@ -49,8 +49,55 @@ def parse_ism(html, sector, period):
             if 0<=val<=100: rows[stamp]=val
         if expected in rows and previous in rows and kind not in output:
             output[kind]=(rows[expected], rows[previous])
+    # The historical PMI table may have two month/value pairs per row.
+    for table in parser.tables:
+        if len(table)<3: continue
+        for pos, header in enumerate(table[:3]):
+            h=' '.join(header).lower()
+            if f'{sector} pmi' not in h or 'month' not in h: continue
+            rows={}
+            for row in table[pos+1:]:
+                for i in range(0,len(row)-1,2):
+                    stamp=' '.join(row[i].split())
+                    if re.fullmatch(r'[A-Za-z]{3} \d{4}',stamp):
+                        try: val=float(row[i+1].strip().replace('%',''))
+                        except ValueError: continue
+                        if 0<=val<=100: rows[stamp]=val
+            if expected in rows and previous in rows:
+                output['pmi']=(rows[expected],rows[previous])
     if set(output)!={'pmi','orders'}: raise ValueError('ISM table/period missing')
     return output
+
+def fetch_html(url):
+    req=urllib.request.Request(url,headers={'User-Agent':'ECONINTEL research data refresh/2.0'})
+    with urllib.request.urlopen(req,timeout=25) as response:
+        return response.read(4_000_000).decode('utf-8',errors='replace')
+
+class ReleaseLinks(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True); self.href=None; self.links=[]; self.label=[]
+    def handle_starttag(self,tag,attrs):
+        if tag=='a':
+            self.href=dict(attrs).get('href'); self.label=[]
+    def handle_data(self,text):
+        if self.href: self.label.append(text)
+    def handle_endtag(self,tag):
+        if tag=='a' and self.href:
+            self.links.append((self.href,' '.join(self.label))); self.href=None
+
+def syndicated_report(sector,period):
+    index='https://www.prnewswire.com/news/institute-for-supply-management/'
+    p=ReleaseLinks(); p.feed(fetch_html(index))
+    year,month=map(int,period.split('-'))
+    label=f'{calendar.month_name[month]} {year}'
+    for href,title in p.links:
+        url=urllib.parse.urljoin(index,href)
+        if urllib.parse.urlparse(url).hostname!='www.prnewswire.com': continue
+        if f'{sector}-pmi-report-' not in url or f'{calendar.month_name[month].lower()}-{year}-ism-' not in url: continue
+        html=fetch_html(url)
+        if not re.search(r'Institute for Supply Management',html,re.I): continue
+        return parse_ism(html,sector,period),url
+    raise ValueError('Dated syndicated ISM release not available')
 
 def refresh_surveys(surveys, now=None):
     now=now or datetime.now(timezone.utc)
@@ -61,10 +108,10 @@ def refresh_surveys(surveys, now=None):
     for sector,slug,ids in [('manufacturing','pmi',('ismman','ismmanorders')),('services','services',('ismservices','ismservicesorders'))]:
         url=f'https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/{slug}/{calendar.month_name[m].lower()}/'
         try:
-            req=urllib.request.Request(url,headers={'User-Agent':'ECONINTEL research data refresh/2.0'})
-            with urllib.request.urlopen(req,timeout=25) as response:
-                html=response.read(4_000_000).decode('utf-8',errors='replace')
-            vals=parse_ism(html,sector,period)
+            try:
+                vals=parse_ism(fetch_html(url),sector,period)
+            except Exception:
+                vals,url=syndicated_report(sector,period)
             for sid,kind in zip(ids,('pmi','orders')):
                 old=out[sid]; value,previous=vals[kind]
                 if period<old.get('period',''): raise ValueError('Older survey')
