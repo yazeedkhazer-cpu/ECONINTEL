@@ -2348,9 +2348,9 @@
         "long": 131102,
         "short": 15707,
         "net": 115395,
-        "weekly_close_date": "2026-06-26",
-        "weekly_close": 4096.3,
-        "price_match": "friday"
+        "weekly_close_date": null,
+        "weekly_close": null,
+        "price_match": "unavailable"
       },
       {
         "date": "2026-06-30",
@@ -2625,12 +2625,12 @@
     ],
     "audit": {
       "checked_weeks": 262,
-      "matched_closes": 28,
+      "matched_closes": 27,
       "errors": [],
       "warnings": [
         "Price coverage is limited to available reference history."
       ]
     }
   },
-  "generated_at": "2026-12-27T00:52:11.873429+00:00"
+  "generated_at": "2026-12-29T01:02:34.525775+00:00"
 }

@@ -170,12 +170,18 @@
   },
   {
     "date": "2026-12-24",
-    "oi": 371689,
-    "reported_delta": 291,
+    "oi": 371653,
+    "reported_delta": 255,
     "volume": 75247,
     "volume_source": "https://www.cmegroup.com/daily_bulletin/current/Section62_Metals_Futures_Products.pdf",
-    "volume_status": "preliminary",
+    "volume_status": "final",
     "source": "CME PG62 TOTAL GC FUT",
-    "status": "preliminary"
+    "status": "final",
+    "previous_version": {
+      "oi": 371689,
+      "reported_delta": 291,
+      "status": "preliminary",
+      "source": "CME PG62 TOTAL GC FUT"
+    }
   }
 ]
