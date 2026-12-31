@@ -2618,8 +2618,8 @@
         "long": 127759,
         "short": 23286,
         "net": 104473,
-        "weekly_close_date": "2026-12-30",
-        "weekly_close": 3521.6,
+        "weekly_close_date": "2026-12-31",
+        "weekly_close": 3588.9,
         "price_match": "earlier_same_week"
       }
     ],
@@ -2632,5 +2632,5 @@
       ]
     }
   },
-  "generated_at": "2026-12-31T01:43:56.515505+00:00"
+  "generated_at": "2026-12-31T22:37:58.684612+00:00"
 }
