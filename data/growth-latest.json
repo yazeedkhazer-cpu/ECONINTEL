@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T20:24:47.324754+00:00",
+  "generatedAt": "2027-01-02T01:34:45.635950+00:00",
   "mode": "automatic",
   "catalog": [
     {
@@ -8510,7 +8510,7 @@
       "status": "connected",
       "sourceMode": "ISM public report",
       "history": [],
-      "checkedAt": "2027-01-01T20:24:46.784730+00:00"
+      "checkedAt": "2027-01-02T01:34:44.688925+00:00"
     },
     {
       "id": "ismservices",
@@ -8524,7 +8524,7 @@
       "status": "connected",
       "sourceMode": "ISM public report",
       "history": [],
-      "checkedAt": "2027-01-01T20:24:46.784730+00:00"
+      "checkedAt": "2027-01-02T01:34:44.688925+00:00"
     },
     {
       "id": "ismmanorders",
@@ -8532,7 +8532,7 @@
       "ar": "طلبات ISM الصناعية الجديدة",
       "status": "connected",
       "history": [],
-      "checkedAt": "2027-01-01T20:24:46.784730+00:00",
+      "checkedAt": "2027-01-02T01:34:44.688925+00:00",
       "period": "2026-11",
       "value": 56.9,
       "previous": 55.5,
@@ -8546,7 +8546,7 @@
       "ar": "طلبات ISM الخدمية الجديدة",
       "status": "connected",
       "history": [],
-      "checkedAt": "2027-01-01T20:24:46.784730+00:00",
+      "checkedAt": "2027-01-02T01:34:44.688925+00:00",
       "period": "2026-11",
       "value": 61.9,
       "previous": 55.9,
